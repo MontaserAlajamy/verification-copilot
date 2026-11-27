@@ -1,0 +1,122 @@
+{
+  "INST-01": {
+    "pattern": "^ALW\\-\\d{4}\\-\\d{4}$",
+    "example": "ALW-2025-2112"
+  },
+  "INST-02": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 933501/2021"
+  },
+  "INST-03": {
+    "pattern": "^GUL/\\d{2}/\\d{5}$",
+    "example": "GUL/20/80793"
+  },
+  "INST-04": {
+    "pattern": "^SAN\\d{7}$",
+    "example": "SAN1259216"
+  },
+  "INST-05": {
+    "pattern": "^DEL\\-\\d{4}\\-\\d{4}$",
+    "example": "DEL-2016-9109"
+  },
+  "INST-06": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 731248/2015"
+  },
+  "INST-07": {
+    "pattern": "^\\d{2}SIN\\d{6}$",
+    "example": "16SIN595430"
+  },
+  "INST-08": {
+    "pattern": "^\\d{2}KAR\\d{6}$",
+    "example": "11KAR758523"
+  },
+  "INST-09": {
+    "pattern": "^KOR/\\d{2}/\\d{5}$",
+    "example": "KOR/21/47925"
+  },
+  "INST-10": {
+    "pattern": "^ALS\\-\\d{4}\\-\\d{4}$",
+    "example": "ALS-2013-2965"
+  },
+  "INST-11": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 438048/2013"
+  },
+  "INST-12": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 434193/2013"
+  },
+  "INST-13": {
+    "pattern": "^\\d{2}TRI\\d{6}$",
+    "example": "14TRI994303"
+  },
+  "INST-14": {
+    "pattern": "^CYR\\d{7}$",
+    "example": "CYR5078218"
+  },
+  "INST-15": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 947692/2011"
+  },
+  "INST-16": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 181338/2024"
+  },
+  "INST-17": {
+    "pattern": "^\\d{2}RIF\\d{6}$",
+    "example": "13RIF217518"
+  },
+  "INST-18": {
+    "pattern": "^\\d{2}DEC\\d{6}$",
+    "example": "20DEC909110"
+  },
+  "INST-19": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 152875/2009"
+  },
+  "INST-20": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 158336/2014"
+  },
+  "INST-21": {
+    "pattern": "^HIM\\d{7}$",
+    "example": "HIM2449850"
+  },
+  "INST-22": {
+    "pattern": "^IND/\\d{2}/\\d{5}$",
+    "example": "IND/23/28271"
+  },
+  "INST-23": {
+    "pattern": "^MAR\\-\\d{4}\\-\\d{4}$",
+    "example": "MAR-2020-9519"
+  },
+  "INST-24": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 248338/2014"
+  },
+  "INST-25": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 327303/2015"
+  },
+  "INST-26": {
+    "pattern": "^ASH/\\d{2}/\\d{5}$",
+    "example": "ASH/25/34632"
+  },
+  "INST-27": {
+    "pattern": "^WES\\-\\d{4}\\-\\d{4}$",
+    "example": "WES-2015-4366"
+  },
+  "INST-28": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 628544/2022"
+  },
+  "INST-29": {
+    "pattern": "^No\\.\\ \\d{6}/\\d{4}$",
+    "example": "No. 272928/2009"
+  },
+  "INST-30": {
+    "pattern": "^MIN\\-\\d{4}\\-\\d{4}$",
+    "example": "MIN-2021-7624"
+  }
+}
