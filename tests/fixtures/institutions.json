@@ -1,0 +1,13 @@
+[
+  {"id": "INST-A", "name_en": "Sandpiper University", "name_ar": "جامعة طائر الرمل", "aliases": ["Sandpiper Univ."],
+   "country": "UAE", "accredited": true, "verification_email": "registrar@sandpiper.edu.test",
+   "alt_contact_email": "records@sandpiper.edu.test", "typical_response_days": 5, "requires_consent_form": false,
+   "fee_aed": 200},
+  {"id": "INST-B", "name_en": "Nile Bend Institute", "name_ar": "معهد منحنى النيل", "aliases": [],
+   "country": "Egypt", "accredited": true, "verification_email": "verify@nilebend.edu.test",
+   "alt_contact_email": null, "typical_response_days": 3, "requires_consent_form": true, "fee_aed": null},
+  {"id": "INST-C", "name_en": "Harrowgate College", "name_ar": "كلية هاروغيت", "aliases": ["Harrowgate"],
+   "country": "United Kingdom", "accredited": true, "verification_email": "registry@harrowgate.ac.test",
+   "alt_contact_email": "alumni@harrowgate.ac.test", "typical_response_days": 10, "requires_consent_form": false,
+   "fee_aed": null}
+]

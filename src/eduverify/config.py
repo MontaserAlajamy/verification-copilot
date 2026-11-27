@@ -1,0 +1,41 @@
+"""Settings read from the environment (no extra dependency, validated by Pydantic)."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _flag(raw: str) -> bool:
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+class Settings(BaseModel):
+    database_url: str = "sqlite+aiosqlite:///./eduverify.db"
+    llm_provider: str = "fake"
+    llm_model: str = ""
+    openai_base_url: str | None = None
+    data_dir: Path = ROOT / "data"
+    seed_on_start: bool = True
+    polish_drafts: bool = False  # let the model polish draft wording (required fields are re-checked after)
+    match_threshold: float = Field(default=0.85, ge=0.5, le=1.0)
+    today: str | None = None  # ISO date override for demos and evals ("what is due on this day")
+
+    @classmethod
+    def from_env(cls) -> Settings:
+        env = os.environ
+        return cls(
+            database_url=env.get("DATABASE_URL", cls.model_fields["database_url"].default),
+            llm_provider=env.get("LLM_PROVIDER", "fake"),
+            llm_model=env.get("LLM_MODEL", ""),
+            openai_base_url=env.get("OPENAI_BASE_URL") or None,
+            data_dir=Path(env.get("DATA_DIR", str(ROOT / "data"))),
+            seed_on_start=_flag(env.get("SEED_ON_START", "1")),
+            polish_drafts=_flag(env.get("POLISH_DRAFTS", "")),
+            match_threshold=float(env.get("MATCH_THRESHOLD", "0.85")),
+            today=env.get("TODAY") or None,
+        )
