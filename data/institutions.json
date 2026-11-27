@@ -1,0 +1,488 @@
+[
+  {
+    "id": "INST-01",
+    "name_en": "Al Waha University",
+    "name_ar": "جامعة الواحة",
+    "aliases": [
+      "Alwaha Univ.",
+      "جامعة الواحة الدولية",
+      "Oasis University (until 2015)"
+    ],
+    "country": "UAE",
+    "accredited": true,
+    "verification_email": "registrar@alwaha.edu.test",
+    "alt_contact_email": "records@alwaha.edu.test",
+    "typical_response_days": 11,
+    "requires_consent_form": false,
+    "fee_aed": 200
+  },
+  {
+    "id": "INST-02",
+    "name_en": "Emirates Horizon College",
+    "name_ar": "كلية آفاق الإمارات",
+    "aliases": [
+      "EHC",
+      "Horizon Emirates College"
+    ],
+    "country": "UAE",
+    "accredited": true,
+    "verification_email": "registrar@emirateshorizon.edu.test",
+    "alt_contact_email": "records@emirateshorizon.edu.test",
+    "typical_response_days": 4,
+    "requires_consent_form": false,
+    "fee_aed": 200
+  },
+  {
+    "id": "INST-03",
+    "name_en": "Gulf Pearl University",
+    "name_ar": "جامعة لؤلؤة الخليج",
+    "aliases": [
+      "GPU Dubai",
+      "Pearl of the Gulf Univ."
+    ],
+    "country": "UAE",
+    "accredited": false,
+    "verification_email": "registrar@gulfpearl.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 5,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-04",
+    "name_en": "Sandcrest Institute of Technology",
+    "name_ar": "معهد ساندكريست للتكنولوجيا",
+    "aliases": [
+      "SIT",
+      "Sandcrest Technical College (until 2018)",
+      "Sandcrest Inst. of Tech."
+    ],
+    "country": "UAE",
+    "accredited": true,
+    "verification_email": "registrar@sandcrest.edu.test",
+    "alt_contact_email": "records@sandcrest.edu.test",
+    "typical_response_days": 13,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-05",
+    "name_en": "Delta Crescent University",
+    "name_ar": "جامعة دلتا الهلال",
+    "aliases": [
+      "DCU",
+      "Delta Hilal University"
+    ],
+    "country": "Egypt",
+    "accredited": true,
+    "verification_email": "registrar@deltacrescent.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 3,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-06",
+    "name_en": "New Fustat University",
+    "name_ar": "جامعة الفسطاط الجديدة",
+    "aliases": [
+      "NFU",
+      "Fustat Modern University (until 2012)",
+      "جامعة الفسطاط الحديثة"
+    ],
+    "country": "Egypt",
+    "accredited": true,
+    "verification_email": "registrar@newfustat.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 12,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-07",
+    "name_en": "Sinai Heights Institute of Commerce",
+    "name_ar": "معهد مرتفعات سيناء للتجارة",
+    "aliases": [
+      "SHIC",
+      "Sinai Heights Inst."
+    ],
+    "country": "Egypt",
+    "accredited": true,
+    "verification_email": "registrar@sinaiheights.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 7,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-08",
+    "name_en": "Karnak Polytechnic University",
+    "name_ar": "جامعة الكرنك التقنية",
+    "aliases": [
+      "KPU",
+      "Karnak Technical Univ.",
+      "Karnak Polytechnic Institute (until 2009)"
+    ],
+    "country": "Egypt",
+    "accredited": true,
+    "verification_email": "registrar@karnakpoly.edu.test",
+    "alt_contact_email": "records@karnakpoly.edu.test",
+    "typical_response_days": 15,
+    "requires_consent_form": false,
+    "fee_aed": 150
+  },
+  {
+    "id": "INST-09",
+    "name_en": "Kordofan Acacia University",
+    "name_ar": "جامعة أكاسيا كردفان",
+    "aliases": [
+      "KAU",
+      "Acacia University of Kordofan"
+    ],
+    "country": "Sudan",
+    "accredited": true,
+    "verification_email": "registrar@kordofanacacia.edu.test",
+    "alt_contact_email": "verify@kordofanacacia-records.example",
+    "typical_response_days": 7,
+    "requires_consent_form": false,
+    "fee_aed": 150
+  },
+  {
+    "id": "INST-10",
+    "name_en": "Al Salam Institute for Sciences, Khartoum",
+    "name_ar": "معهد السلام للعلوم - الخرطوم",
+    "aliases": [
+      "Alsalam Inst. of Sciences",
+      "ASIS Khartoum"
+    ],
+    "country": "Sudan",
+    "accredited": true,
+    "verification_email": "registrar@alsalamsci.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 6,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-11",
+    "name_en": "Coral Coast University of Port Sudan",
+    "name_ar": "جامعة الساحل المرجاني - بورتسودان",
+    "aliases": [
+      "CCUPS",
+      "Coral Coast Univ."
+    ],
+    "country": "Sudan",
+    "accredited": false,
+    "verification_email": "registrar@coralcoast.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 13,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-12",
+    "name_en": "Baobab College of Darfur",
+    "name_ar": "كلية الباوباب بدارفور",
+    "aliases": [
+      "Baobab College",
+      "BCD"
+    ],
+    "country": "Sudan",
+    "accredited": true,
+    "verification_email": "registrar@baobabcollege.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 8,
+    "requires_consent_form": false,
+    "fee_aed": 150
+  },
+  {
+    "id": "INST-13",
+    "name_en": "Tripoli Lighthouse University",
+    "name_ar": "جامعة فنار طرابلس",
+    "aliases": [
+      "TLU",
+      "Lighthouse University of Tripoli",
+      "Fanar Tripoli University"
+    ],
+    "country": "Libya",
+    "accredited": true,
+    "verification_email": "registrar@tripolilight.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 4,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-14",
+    "name_en": "Cyrene Valley College",
+    "name_ar": "كلية وادي قورينا",
+    "aliases": [
+      "CVC",
+      "Qurina Valley College"
+    ],
+    "country": "Libya",
+    "accredited": false,
+    "verification_email": "registrar@cyrenevalley.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 3,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-15",
+    "name_en": "Petra Crest University",
+    "name_ar": "جامعة قمة البتراء",
+    "aliases": [
+      "PCU",
+      "Batra Crest Univ."
+    ],
+    "country": "Jordan",
+    "accredited": true,
+    "verification_email": "registrar@petracrest.edu.test",
+    "alt_contact_email": "records@petracrest.edu.test",
+    "typical_response_days": 7,
+    "requires_consent_form": true,
+    "fee_aed": 300
+  },
+  {
+    "id": "INST-16",
+    "name_en": "Jabal Amman Institute",
+    "name_ar": "معهد جبل عمان العالي",
+    "aliases": [
+      "JAI",
+      "Jabal Amman Higher Institute"
+    ],
+    "country": "Jordan",
+    "accredited": true,
+    "verification_email": "registrar@jabalamman.edu.test",
+    "alt_contact_email": "records@jabalamman.edu.test",
+    "typical_response_days": 15,
+    "requires_consent_form": false,
+    "fee_aed": 250
+  },
+  {
+    "id": "INST-17",
+    "name_en": "Jordan Rift Technical College",
+    "name_ar": "كلية الأغوار التقنية",
+    "aliases": [
+      "JRTC",
+      "Rift Valley Technical College (until 2016)"
+    ],
+    "country": "Jordan",
+    "accredited": true,
+    "verification_email": "registrar@riftcollege.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 7,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-18",
+    "name_en": "Deccan Lotus Institute of Technology",
+    "name_ar": "معهد ديكان لوتس للتكنولوجيا",
+    "aliases": [
+      "DLIT",
+      "Deccan Lotus Inst. of Tech."
+    ],
+    "country": "India",
+    "accredited": true,
+    "verification_email": "registrar@deccanlotus.edu.test",
+    "alt_contact_email": "records@deccanlotus.edu.test",
+    "typical_response_days": 4,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-19",
+    "name_en": "Sahyadri Ridge University",
+    "name_ar": "جامعة ساهيادري ريدج",
+    "aliases": [
+      "SRU",
+      "Sahyadri Ridge Univ."
+    ],
+    "country": "India",
+    "accredited": true,
+    "verification_email": "registrar@sahyadriridge.edu.test",
+    "alt_contact_email": "records@sahyadriridge.edu.test",
+    "typical_response_days": 12,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-20",
+    "name_en": "Kaveri Delta College of Commerce",
+    "name_ar": "كلية كافيري دلتا للتجارة",
+    "aliases": [
+      "KDCC",
+      "Cauvery Delta College of Commerce"
+    ],
+    "country": "India",
+    "accredited": true,
+    "verification_email": "registrar@kaverideltacom.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 14,
+    "requires_consent_form": false,
+    "fee_aed": 100
+  },
+  {
+    "id": "INST-21",
+    "name_en": "Himavat Open University",
+    "name_ar": "جامعة هيمافات المفتوحة",
+    "aliases": [
+      "HOU",
+      "Himavat Distance University (until 2014)"
+    ],
+    "country": "India",
+    "accredited": false,
+    "verification_email": "registrar@himavatopen.edu.test",
+    "alt_contact_email": "records@himavatopen.edu.test",
+    "typical_response_days": 7,
+    "requires_consent_form": false,
+    "fee_aed": 250
+  },
+  {
+    "id": "INST-22",
+    "name_en": "Indus Crescent University",
+    "name_ar": "جامعة إندوس كريسنت",
+    "aliases": [
+      "ICU Lahore",
+      "Indus Crescent Univ."
+    ],
+    "country": "Pakistan",
+    "accredited": true,
+    "verification_email": "registrar@induscrescent.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 15,
+    "requires_consent_form": false,
+    "fee_aed": 400
+  },
+  {
+    "id": "INST-23",
+    "name_en": "Margalla Heights Institute",
+    "name_ar": "معهد مرغلة هايتس",
+    "aliases": [
+      "MHI",
+      "Margalla Heights Institute of Management Sciences"
+    ],
+    "country": "Pakistan",
+    "accredited": true,
+    "verification_email": "registrar@margallaheights.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 7,
+    "requires_consent_form": true,
+    "fee_aed": 250
+  },
+  {
+    "id": "INST-24",
+    "name_en": "Karakoram Bridge University",
+    "name_ar": "جامعة جسر كاراكورم",
+    "aliases": [
+      "KBU",
+      "Qaraqoram Bridge University"
+    ],
+    "country": "Pakistan",
+    "accredited": true,
+    "verification_email": "registrar@karakorambridge.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 13,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-25",
+    "name_en": "Northmoor University",
+    "name_ar": "جامعة نورثمور",
+    "aliases": [
+      "NMU",
+      "University of Northmoor",
+      "Northmoor Polytechnic (until 1993)"
+    ],
+    "country": "UK",
+    "accredited": true,
+    "verification_email": "registrar@northmoor.edu.test",
+    "alt_contact_email": "records@northmoor.edu.test",
+    "typical_response_days": 12,
+    "requires_consent_form": false,
+    "fee_aed": 400
+  },
+  {
+    "id": "INST-26",
+    "name_en": "Ashgrove College of Management",
+    "name_ar": "كلية آشغروف للإدارة",
+    "aliases": [
+      "ACM",
+      "Ashgrove Management College"
+    ],
+    "country": "UK",
+    "accredited": true,
+    "verification_email": "registrar@ashgrove.edu.test",
+    "alt_contact_email": "verify@ashgrove-records.example",
+    "typical_response_days": 10,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-27",
+    "name_en": "Westerley Business School",
+    "name_ar": "كلية وسترلي للأعمال",
+    "aliases": [
+      "WBS Westerley",
+      "Westerley BS"
+    ],
+    "country": "UK",
+    "accredited": true,
+    "verification_email": "registrar@westerley.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 15,
+    "requires_consent_form": false,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-28",
+    "name_en": "Luzon Pearl University",
+    "name_ar": "جامعة لؤلؤة لوزون",
+    "aliases": [
+      "LPU Manila",
+      "Luzon Pearl Univ."
+    ],
+    "country": "Philippines",
+    "accredited": true,
+    "verification_email": "registrar@luzonpearl.edu.test",
+    "alt_contact_email": "verify@luzonpearl-records.example",
+    "typical_response_days": 15,
+    "requires_consent_form": false,
+    "fee_aed": 100
+  },
+  {
+    "id": "INST-29",
+    "name_en": "Visayas Bay Institute of Technology",
+    "name_ar": "معهد خليج فيسايا للتكنولوجيا",
+    "aliases": [
+      "VBIT",
+      "Bisaya Bay Inst. of Technology"
+    ],
+    "country": "Philippines",
+    "accredited": true,
+    "verification_email": "registrar@visayasbay.edu.test",
+    "alt_contact_email": null,
+    "typical_response_days": 15,
+    "requires_consent_form": true,
+    "fee_aed": null
+  },
+  {
+    "id": "INST-30",
+    "name_en": "Mindanao Sunrise College",
+    "name_ar": "كلية شروق مينداناو",
+    "aliases": [
+      "MSC Davao",
+      "Sunrise College of Mindanao"
+    ],
+    "country": "Philippines",
+    "accredited": true,
+    "verification_email": "registrar@mindanaosunrise.edu.test",
+    "alt_contact_email": "records@mindanaosunrise.edu.test",
+    "typical_response_days": 10,
+    "requires_consent_form": true,
+    "fee_aed": 300
+  }
+]

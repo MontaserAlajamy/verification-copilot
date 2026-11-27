@@ -1,0 +1,1356 @@
+[
+  {
+    "case_id": "EV-2026-0001",
+    "holder_name_en": "Layla Mansour",
+    "holder_name_ar": "ليلى منصور",
+    "institution_id": "INST-01",
+    "degree": "Bachelor of Engineering",
+    "major": "Civil Engineering",
+    "graduation_year": 2025,
+    "certificate_number": "ALW-2025-2112",
+    "opened_at": "2026-10-13",
+    "requests": [
+      {
+        "request_id": "EV-2026-0001-R1",
+        "sent_at": "2026-10-15T11:25:00Z",
+        "to": "registrar@alwaha.edu.test",
+        "subject": "Degree verification request - Layla Mansour - Ref EV-2026-0001",
+        "reference": "Ref EV-2026-0001"
+      },
+      {
+        "request_id": "EV-2026-0001-R2",
+        "sent_at": "2026-10-23T12:25:00Z",
+        "to": "records@alwaha.edu.test",
+        "subject": "Reminder: degree verification - Layla Mansour - Ref EV-2026-0001",
+        "reference": "Ref EV-2026-0001"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0002",
+    "holder_name_en": "Rania Al-Hashimi",
+    "holder_name_ar": "رانيا الهاشمي",
+    "institution_id": "INST-02",
+    "degree": "Bachelor of Arts",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2021,
+    "certificate_number": "No. 933501/2021",
+    "opened_at": "2026-11-08",
+    "requests": [
+      {
+        "request_id": "EV-2026-0002-R1",
+        "sent_at": "2026-11-10T11:00:00Z",
+        "to": "registrar@emirateshorizon.edu.test",
+        "subject": "Degree verification request - Rania Al-Hashimi - Ref EV-2026-0002",
+        "reference": "Ref EV-2026-0002"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0003",
+    "holder_name_en": "Fatima Al-Rashid",
+    "holder_name_ar": "فاطمة الراشد",
+    "institution_id": "INST-03",
+    "degree": "Bachelor of Engineering",
+    "major": "Business Administration",
+    "graduation_year": 2020,
+    "certificate_number": "GUL/20/80793",
+    "opened_at": "2026-11-04",
+    "requests": [
+      {
+        "request_id": "EV-2026-0003-R1",
+        "sent_at": "2026-11-04T08:00:00Z",
+        "to": "registrar@gulfpearl.edu.test",
+        "subject": "Degree verification request - Fatima Al-Rashid - Ref EV-2026-0003",
+        "reference": "Ref EV-2026-0003"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0004",
+    "holder_name_en": "Ibrahim Suleiman",
+    "holder_name_ar": "إبراهيم سليمان",
+    "institution_id": "INST-04",
+    "degree": "Bachelor of Engineering",
+    "major": "Architecture",
+    "graduation_year": 2012,
+    "certificate_number": "SAN1259216",
+    "opened_at": "2026-09-14",
+    "requests": [
+      {
+        "request_id": "EV-2026-0004-R1",
+        "sent_at": "2026-09-16T09:41:00Z",
+        "to": "registrar@sandcrest.edu.test",
+        "subject": "Degree verification request - Ibrahim Suleiman - Ref EV-2026-0004",
+        "reference": "Ref EV-2026-0004"
+      },
+      {
+        "request_id": "EV-2026-0004-R2",
+        "sent_at": "2026-09-27T12:41:00Z",
+        "to": "records@sandcrest.edu.test",
+        "subject": "Reminder: degree verification - Ibrahim Suleiman - Ref EV-2026-0004",
+        "reference": "Ref EV-2026-0004"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0005",
+    "holder_name_en": "Omar Hamdan",
+    "holder_name_ar": "عمر حمدان",
+    "institution_id": "INST-05",
+    "degree": "Bachelor of Engineering",
+    "major": "Economics",
+    "graduation_year": 2016,
+    "certificate_number": "DEL-2016-9109",
+    "opened_at": "2026-10-01",
+    "requests": [
+      {
+        "request_id": "EV-2026-0005-R1",
+        "sent_at": "2026-10-03T15:25:00Z",
+        "to": "registrar@deltacrescent.edu.test",
+        "subject": "Degree verification request - Omar Hamdan - Ref EV-2026-0005",
+        "reference": "Ref EV-2026-0005"
+      },
+      {
+        "request_id": "EV-2026-0005-R2",
+        "sent_at": "2026-10-12T16:25:00Z",
+        "to": "registrar@deltacrescent.edu.test",
+        "subject": "Reminder: degree verification - Omar Hamdan - Ref EV-2026-0005",
+        "reference": "Ref EV-2026-0005"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0006",
+    "holder_name_en": "Dalia Mansour",
+    "holder_name_ar": "داليا منصور",
+    "institution_id": "INST-06",
+    "degree": "Master of Science",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2015,
+    "certificate_number": "No. 731248/2015",
+    "opened_at": "2026-09-25",
+    "requests": [
+      {
+        "request_id": "EV-2026-0006-R1",
+        "sent_at": "2026-09-27T14:00:00Z",
+        "to": "registrar@newfustat.edu.test",
+        "subject": "Degree verification request - Dalia Mansour - Ref EV-2026-0006",
+        "reference": "Ref EV-2026-0006"
+      },
+      {
+        "request_id": "EV-2026-0006-R2",
+        "sent_at": "2026-10-06T17:00:00Z",
+        "to": "registrar@newfustat.edu.test",
+        "subject": "Reminder: degree verification - Dalia Mansour - Ref EV-2026-0006",
+        "reference": "Ref EV-2026-0006"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0007",
+    "holder_name_en": "Sami Abdelrahman",
+    "holder_name_ar": "سامي عبد الرحمن",
+    "institution_id": "INST-07",
+    "degree": "Bachelor of Engineering",
+    "major": "Electrical Engineering",
+    "graduation_year": 2016,
+    "certificate_number": "16SIN595430",
+    "opened_at": "2026-11-19",
+    "requests": [
+      {
+        "request_id": "EV-2026-0007-R1",
+        "sent_at": "2026-11-20T13:41:00Z",
+        "to": "registrar@sinaiheights.edu.test",
+        "subject": "Degree verification request - Sami Abdelrahman - Ref EV-2026-0007",
+        "reference": "Ref EV-2026-0007"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0008",
+    "holder_name_en": "Omar Qasim",
+    "holder_name_ar": "عمر قاسم",
+    "institution_id": "INST-08",
+    "degree": "Bachelor of Science",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2011,
+    "certificate_number": "11KAR758523",
+    "opened_at": "2026-09-09",
+    "requests": [
+      {
+        "request_id": "EV-2026-0008-R1",
+        "sent_at": "2026-09-11T10:41:00Z",
+        "to": "registrar@karnakpoly.edu.test",
+        "subject": "Degree verification request - Omar Qasim - Ref EV-2026-0008",
+        "reference": "Ref EV-2026-0008"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0009",
+    "holder_name_en": "Sami Haddad",
+    "holder_name_ar": "سامي حداد",
+    "institution_id": "INST-09",
+    "degree": "Bachelor of Arts",
+    "major": "Computer Science",
+    "graduation_year": 2021,
+    "certificate_number": "KOR/21/47925",
+    "opened_at": "2026-10-14",
+    "requests": [
+      {
+        "request_id": "EV-2026-0009-R1",
+        "sent_at": "2026-10-15T07:00:00Z",
+        "to": "registrar@kordofanacacia.edu.test",
+        "subject": "Degree verification request - Sami Haddad - Ref EV-2026-0009",
+        "reference": "Ref EV-2026-0009"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0010",
+    "holder_name_en": "Ibrahim Saleh",
+    "holder_name_ar": "إبراهيم صالح",
+    "institution_id": "INST-10",
+    "degree": "Bachelor of Engineering",
+    "major": "Economics",
+    "graduation_year": 2013,
+    "certificate_number": "ALS-2013-2965",
+    "opened_at": "2026-10-13",
+    "requests": [
+      {
+        "request_id": "EV-2026-0010-R1",
+        "sent_at": "2026-10-15T11:12:00Z",
+        "to": "registrar@alsalamsci.edu.test",
+        "subject": "Degree verification request - Ibrahim Saleh - Ref EV-2026-0010",
+        "reference": "Ref EV-2026-0010"
+      },
+      {
+        "request_id": "EV-2026-0010-R2",
+        "sent_at": "2026-10-23T14:12:00Z",
+        "to": "registrar@alsalamsci.edu.test",
+        "subject": "Reminder: degree verification - Ibrahim Saleh - Ref EV-2026-0010",
+        "reference": "Ref EV-2026-0010"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0011",
+    "holder_name_en": "Hassan Qasim",
+    "holder_name_ar": "حسن قاسم",
+    "institution_id": "INST-11",
+    "degree": "Bachelor of Engineering",
+    "major": "Architecture",
+    "graduation_year": 2013,
+    "certificate_number": "No. 438048/2013",
+    "opened_at": "2026-09-26",
+    "requests": [
+      {
+        "request_id": "EV-2026-0011-R1",
+        "sent_at": "2026-09-27T11:00:00Z",
+        "to": "registrar@coralcoast.edu.test",
+        "subject": "Degree verification request - Hassan Qasim - Ref EV-2026-0011",
+        "reference": "Ref EV-2026-0011"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0012",
+    "holder_name_en": "Layla Zaki",
+    "holder_name_ar": "ليلى زكي",
+    "institution_id": "INST-12",
+    "degree": "Bachelor of Engineering",
+    "major": "Pharmacy",
+    "graduation_year": 2013,
+    "certificate_number": "No. 434193/2013",
+    "opened_at": "2026-11-19",
+    "requests": [
+      {
+        "request_id": "EV-2026-0012-R1",
+        "sent_at": "2026-11-21T14:12:00Z",
+        "to": "registrar@baobabcollege.edu.test",
+        "subject": "Degree verification request - Layla Zaki - Ref EV-2026-0012",
+        "reference": "Ref EV-2026-0012"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0013",
+    "holder_name_en": "Aisha Saleh",
+    "holder_name_ar": "عائشة صالح",
+    "institution_id": "INST-13",
+    "degree": "Bachelor of Business Administration",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2014,
+    "certificate_number": "14TRI994303",
+    "opened_at": "2026-11-14",
+    "requests": [
+      {
+        "request_id": "EV-2026-0013-R1",
+        "sent_at": "2026-11-15T13:12:00Z",
+        "to": "registrar@tripolilight.edu.test",
+        "subject": "Degree verification request - Aisha Saleh - Ref EV-2026-0013",
+        "reference": "Ref EV-2026-0013"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0014",
+    "holder_name_en": "Khalid Nasser",
+    "holder_name_ar": "خالد ناصر",
+    "institution_id": "INST-14",
+    "degree": "Bachelor of Science",
+    "major": "Pharmacy",
+    "graduation_year": 2018,
+    "certificate_number": "CYR5078218",
+    "opened_at": "2026-09-10",
+    "requests": [
+      {
+        "request_id": "EV-2026-0014-R1",
+        "sent_at": "2026-09-11T10:52:00Z",
+        "to": "registrar@cyrenevalley.edu.test",
+        "subject": "Degree verification request - Khalid Nasser - Ref EV-2026-0014",
+        "reference": "Ref EV-2026-0014"
+      },
+      {
+        "request_id": "EV-2026-0014-R2",
+        "sent_at": "2026-09-22T10:52:00Z",
+        "to": "registrar@cyrenevalley.edu.test",
+        "subject": "Reminder: degree verification - Khalid Nasser - Ref EV-2026-0014",
+        "reference": "Ref EV-2026-0014"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0015",
+    "holder_name_en": "Yousef Khalil",
+    "holder_name_ar": "يوسف خليل",
+    "institution_id": "INST-15",
+    "degree": "Bachelor of Business Administration",
+    "major": "Architecture",
+    "graduation_year": 2011,
+    "certificate_number": "No. 947692/2011",
+    "opened_at": "2026-09-29",
+    "requests": [
+      {
+        "request_id": "EV-2026-0015-R1",
+        "sent_at": "2026-10-01T15:00:00Z",
+        "to": "registrar@petracrest.edu.test",
+        "subject": "Degree verification request - Yousef Khalil - Ref EV-2026-0015",
+        "reference": "Ref EV-2026-0015"
+      },
+      {
+        "request_id": "EV-2026-0015-R2",
+        "sent_at": "2026-10-14T15:00:00Z",
+        "to": "records@petracrest.edu.test",
+        "subject": "Reminder: degree verification - Yousef Khalil - Ref EV-2026-0015",
+        "reference": "Ref EV-2026-0015"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0016",
+    "holder_name_en": "Ali Mansour",
+    "holder_name_ar": "علي منصور",
+    "institution_id": "INST-16",
+    "degree": "Master of Business Administration",
+    "major": "Electrical Engineering",
+    "graduation_year": 2024,
+    "certificate_number": "No. 181338/2024",
+    "opened_at": "2026-10-30",
+    "requests": [
+      {
+        "request_id": "EV-2026-0016-R1",
+        "sent_at": "2026-10-30T09:41:00Z",
+        "to": "registrar@jabalamman.edu.test",
+        "subject": "Degree verification request - Ali Mansour - Ref EV-2026-0016",
+        "reference": "Ref EV-2026-0016"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0017",
+    "holder_name_en": "Karim Al-Hashimi",
+    "holder_name_ar": "كريم الهاشمي",
+    "institution_id": "INST-17",
+    "degree": "Bachelor of Engineering",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2013,
+    "certificate_number": "13RIF217518",
+    "opened_at": "2026-11-04",
+    "requests": [
+      {
+        "request_id": "EV-2026-0017-R1",
+        "sent_at": "2026-11-06T13:00:00Z",
+        "to": "registrar@riftcollege.edu.test",
+        "subject": "Degree verification request - Karim Al-Hashimi - Ref EV-2026-0017",
+        "reference": "Ref EV-2026-0017"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0018",
+    "holder_name_en": "Sana Malik",
+    "holder_name_ar": "سناء مالك",
+    "institution_id": "INST-18",
+    "degree": "B.Com",
+    "major": "Accounting",
+    "graduation_year": 2020,
+    "certificate_number": "20DEC909110",
+    "opened_at": "2026-10-30",
+    "requests": [
+      {
+        "request_id": "EV-2026-0018-R1",
+        "sent_at": "2026-10-30T14:25:00Z",
+        "to": "registrar@deccanlotus.edu.test",
+        "subject": "Degree verification request - Sana Malik - Ref EV-2026-0018",
+        "reference": "Ref EV-2026-0018"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0019",
+    "holder_name_en": "Vikram Singh",
+    "holder_name_ar": "فيكرام سينغ",
+    "institution_id": "INST-19",
+    "degree": "B.Tech",
+    "major": "Architecture",
+    "graduation_year": 2009,
+    "certificate_number": "No. 152875/2009",
+    "opened_at": "2026-09-14",
+    "requests": [
+      {
+        "request_id": "EV-2026-0019-R1",
+        "sent_at": "2026-09-15T09:41:00Z",
+        "to": "registrar@sahyadriridge.edu.test",
+        "subject": "Degree verification request - Vikram Singh - Ref EV-2026-0019",
+        "reference": "Ref EV-2026-0019"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0020",
+    "holder_name_en": "Hira Khan",
+    "holder_name_ar": "هيرا خان",
+    "institution_id": "INST-20",
+    "degree": "M.Sc.",
+    "major": "Business Administration",
+    "graduation_year": 2014,
+    "certificate_number": "No. 158336/2014",
+    "opened_at": "2026-10-18",
+    "requests": [
+      {
+        "request_id": "EV-2026-0020-R1",
+        "sent_at": "2026-10-18T09:52:00Z",
+        "to": "registrar@kaverideltacom.edu.test",
+        "subject": "Degree verification request - Hira Khan - Ref EV-2026-0020",
+        "reference": "Ref EV-2026-0020"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0021",
+    "holder_name_en": "Arjun Sharma",
+    "holder_name_ar": "أرجون شارما",
+    "institution_id": "INST-21",
+    "degree": "MBA",
+    "major": "Accounting",
+    "graduation_year": 2009,
+    "certificate_number": "HIM2449850",
+    "opened_at": "2026-10-20",
+    "requests": [
+      {
+        "request_id": "EV-2026-0021-R1",
+        "sent_at": "2026-10-21T08:52:00Z",
+        "to": "registrar@himavatopen.edu.test",
+        "subject": "Degree verification request - Arjun Sharma - Ref EV-2026-0021",
+        "reference": "Ref EV-2026-0021"
+      },
+      {
+        "request_id": "EV-2026-0021-R2",
+        "sent_at": "2026-11-04T11:52:00Z",
+        "to": "records@himavatopen.edu.test",
+        "subject": "Reminder: degree verification - Arjun Sharma - Ref EV-2026-0021",
+        "reference": "Ref EV-2026-0021"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0022",
+    "holder_name_en": "Neha Gupta",
+    "holder_name_ar": "نيها غوبتا",
+    "institution_id": "INST-22",
+    "degree": "MS",
+    "major": "English Literature",
+    "graduation_year": 2023,
+    "certificate_number": "IND/23/28271",
+    "opened_at": "2026-10-16",
+    "requests": [
+      {
+        "request_id": "EV-2026-0022-R1",
+        "sent_at": "2026-10-17T07:52:00Z",
+        "to": "registrar@induscrescent.edu.test",
+        "subject": "Degree verification request - Neha Gupta - Ref EV-2026-0022",
+        "reference": "Ref EV-2026-0022"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0023",
+    "holder_name_en": "Imran Qureshi",
+    "holder_name_ar": "عمران قريشي",
+    "institution_id": "INST-23",
+    "degree": "BS",
+    "major": "Civil Engineering",
+    "graduation_year": 2020,
+    "certificate_number": "MAR-2020-9519",
+    "opened_at": "2026-09-27",
+    "requests": [
+      {
+        "request_id": "EV-2026-0023-R1",
+        "sent_at": "2026-09-29T08:52:00Z",
+        "to": "registrar@margallaheights.edu.test",
+        "subject": "Degree verification request - Imran Qureshi - Ref EV-2026-0023",
+        "reference": "Ref EV-2026-0023"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0024",
+    "holder_name_en": "Bilal Chaudhry",
+    "holder_name_ar": "بلال تشودري",
+    "institution_id": "INST-24",
+    "degree": "MBA",
+    "major": "Architecture",
+    "graduation_year": 2014,
+    "certificate_number": "No. 248338/2014",
+    "opened_at": "2026-10-03",
+    "requests": [
+      {
+        "request_id": "EV-2026-0024-R1",
+        "sent_at": "2026-10-03T07:41:00Z",
+        "to": "registrar@karakorambridge.edu.test",
+        "subject": "Degree verification request - Bilal Chaudhry - Ref EV-2026-0024",
+        "reference": "Ref EV-2026-0024"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0025",
+    "holder_name_en": "Grace Holloway",
+    "holder_name_ar": "غريس هولواي",
+    "institution_id": "INST-25",
+    "degree": "MBA",
+    "major": "Finance",
+    "graduation_year": 2015,
+    "certificate_number": "No. 327303/2015",
+    "opened_at": "2026-09-16",
+    "requests": [
+      {
+        "request_id": "EV-2026-0025-R1",
+        "sent_at": "2026-09-18T15:41:00Z",
+        "to": "registrar@northmoor.edu.test",
+        "subject": "Degree verification request - Grace Holloway - Ref EV-2026-0025",
+        "reference": "Ref EV-2026-0025"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0026",
+    "holder_name_en": "Emily Carter",
+    "holder_name_ar": "إميلي كارتر",
+    "institution_id": "INST-26",
+    "degree": "MSc",
+    "major": "Pharmacy",
+    "graduation_year": 2025,
+    "certificate_number": "ASH/25/34632",
+    "opened_at": "2026-09-12",
+    "requests": [
+      {
+        "request_id": "EV-2026-0026-R1",
+        "sent_at": "2026-09-14T09:52:00Z",
+        "to": "registrar@ashgrove.edu.test",
+        "subject": "Degree verification request - Emily Carter - Ref EV-2026-0026",
+        "reference": "Ref EV-2026-0026"
+      },
+      {
+        "request_id": "EV-2026-0026-R2",
+        "sent_at": "2026-09-24T10:52:00Z",
+        "to": "verify@ashgrove-records.example",
+        "subject": "Reminder: degree verification - Emily Carter - Ref EV-2026-0026",
+        "reference": "Ref EV-2026-0026"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0027",
+    "holder_name_en": "James Whitfield",
+    "holder_name_ar": "جيمس ويتفيلد",
+    "institution_id": "INST-27",
+    "degree": "BA (Hons)",
+    "major": "Architecture",
+    "graduation_year": 2015,
+    "certificate_number": "WES-2015-4366",
+    "opened_at": "2026-09-08",
+    "requests": [
+      {
+        "request_id": "EV-2026-0027-R1",
+        "sent_at": "2026-09-09T12:00:00Z",
+        "to": "registrar@westerley.edu.test",
+        "subject": "Degree verification request - James Whitfield - Ref EV-2026-0027",
+        "reference": "Ref EV-2026-0027"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0028",
+    "holder_name_en": "Joanna Bautista",
+    "holder_name_ar": "جوانا باوتيستا",
+    "institution_id": "INST-28",
+    "degree": "Bachelor of Science",
+    "major": "Civil Engineering",
+    "graduation_year": 2022,
+    "certificate_number": "No. 628544/2022",
+    "opened_at": "2026-10-07",
+    "requests": [
+      {
+        "request_id": "EV-2026-0028-R1",
+        "sent_at": "2026-10-07T12:41:00Z",
+        "to": "registrar@luzonpearl.edu.test",
+        "subject": "Degree verification request - Joanna Bautista - Ref EV-2026-0028",
+        "reference": "Ref EV-2026-0028"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0029",
+    "holder_name_en": "Maria Santos",
+    "holder_name_ar": "ماريا سانتوس",
+    "institution_id": "INST-29",
+    "degree": "Bachelor of Arts",
+    "major": "Pharmacy",
+    "graduation_year": 2009,
+    "certificate_number": "No. 272928/2009",
+    "opened_at": "2026-10-13",
+    "requests": [
+      {
+        "request_id": "EV-2026-0029-R1",
+        "sent_at": "2026-10-13T08:25:00Z",
+        "to": "registrar@visayasbay.edu.test",
+        "subject": "Degree verification request - Maria Santos - Ref EV-2026-0029",
+        "reference": "Ref EV-2026-0029"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0030",
+    "holder_name_en": "Jose Reyes",
+    "holder_name_ar": "خوسيه رييس",
+    "institution_id": "INST-30",
+    "degree": "Bachelor of Science in Nursing",
+    "major": "Accounting",
+    "graduation_year": 2021,
+    "certificate_number": "MIN-2021-7624",
+    "opened_at": "2026-09-28",
+    "requests": [
+      {
+        "request_id": "EV-2026-0030-R1",
+        "sent_at": "2026-09-29T12:25:00Z",
+        "to": "registrar@mindanaosunrise.edu.test",
+        "subject": "Degree verification request - Jose Reyes - Ref EV-2026-0030",
+        "reference": "Ref EV-2026-0030"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0031",
+    "holder_name_en": "Amal Al-Hashimi",
+    "holder_name_ar": "أمل الهاشمي",
+    "institution_id": "INST-06",
+    "degree": "Master of Business Administration",
+    "major": "Business Administration",
+    "graduation_year": 2012,
+    "certificate_number": "No. 284656/2012",
+    "opened_at": "2026-09-03",
+    "requests": [
+      {
+        "request_id": "EV-2026-0031-R1",
+        "sent_at": "2026-09-05T13:52:00Z",
+        "to": "registrar@newfustat.edu.test",
+        "subject": "Degree verification request - Amal Al-Hashimi - Ref EV-2026-0031",
+        "reference": "Ref EV-2026-0031"
+      },
+      {
+        "request_id": "EV-2026-0031-R2",
+        "sent_at": "2026-09-16T14:52:00Z",
+        "to": "registrar@newfustat.edu.test",
+        "subject": "Reminder: degree verification - Amal Al-Hashimi - Ref EV-2026-0031",
+        "reference": "Ref EV-2026-0031"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0032",
+    "holder_name_en": "Kabir Mehta",
+    "holder_name_ar": "كبير ميهتا",
+    "institution_id": "INST-21",
+    "degree": "MBA",
+    "major": "Information Technology",
+    "graduation_year": 2017,
+    "certificate_number": "HIM8070608",
+    "opened_at": "2026-09-08",
+    "requests": [
+      {
+        "request_id": "EV-2026-0032-R1",
+        "sent_at": "2026-09-08T10:25:00Z",
+        "to": "registrar@himavatopen.edu.test",
+        "subject": "Degree verification request - Kabir Mehta - Ref EV-2026-0032",
+        "reference": "Ref EV-2026-0032"
+      },
+      {
+        "request_id": "EV-2026-0032-R2",
+        "sent_at": "2026-09-20T13:25:00Z",
+        "to": "records@himavatopen.edu.test",
+        "subject": "Reminder: degree verification - Kabir Mehta - Ref EV-2026-0032",
+        "reference": "Ref EV-2026-0032"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0033",
+    "holder_name_en": "Ahmed Zaki",
+    "holder_name_ar": "أحمد زكي",
+    "institution_id": "INST-13",
+    "degree": "Bachelor of Science",
+    "major": "Computer Science",
+    "graduation_year": 2010,
+    "certificate_number": "10TRI955356",
+    "opened_at": "2026-10-11",
+    "requests": [
+      {
+        "request_id": "EV-2026-0033-R1",
+        "sent_at": "2026-10-12T14:00:00Z",
+        "to": "registrar@tripolilight.edu.test",
+        "subject": "Degree verification request - Ahmed Zaki - Ref EV-2026-0033",
+        "reference": "Ref EV-2026-0033"
+      },
+      {
+        "request_id": "EV-2026-0033-R2",
+        "sent_at": "2026-10-25T15:00:00Z",
+        "to": "registrar@tripolilight.edu.test",
+        "subject": "Reminder: degree verification - Ahmed Zaki - Ref EV-2026-0033",
+        "reference": "Ref EV-2026-0033"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0034",
+    "holder_name_en": "Sami Al-Hashimi",
+    "holder_name_ar": "سامي الهاشمي",
+    "institution_id": "INST-16",
+    "degree": "Bachelor of Arts",
+    "major": "Pharmacy",
+    "graduation_year": 2022,
+    "certificate_number": "No. 106247/2022",
+    "opened_at": "2026-10-19",
+    "requests": [
+      {
+        "request_id": "EV-2026-0034-R1",
+        "sent_at": "2026-10-19T14:25:00Z",
+        "to": "registrar@jabalamman.edu.test",
+        "subject": "Degree verification request - Sami Al-Hashimi - Ref EV-2026-0034",
+        "reference": "Ref EV-2026-0034"
+      },
+      {
+        "request_id": "EV-2026-0034-R2",
+        "sent_at": "2026-11-02T14:25:00Z",
+        "to": "records@jabalamman.edu.test",
+        "subject": "Reminder: degree verification - Sami Al-Hashimi - Ref EV-2026-0034",
+        "reference": "Ref EV-2026-0034"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0035",
+    "holder_name_en": "Omar Farouk",
+    "holder_name_ar": "عمر فاروق",
+    "institution_id": "INST-09",
+    "degree": "Bachelor of Science",
+    "major": "Pharmacy",
+    "graduation_year": 2010,
+    "certificate_number": "KOR/10/82997",
+    "opened_at": "2026-11-17",
+    "requests": [
+      {
+        "request_id": "EV-2026-0035-R1",
+        "sent_at": "2026-11-17T10:12:00Z",
+        "to": "registrar@kordofanacacia.edu.test",
+        "subject": "Degree verification request - Omar Farouk - Ref EV-2026-0035",
+        "reference": "Ref EV-2026-0035"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0036",
+    "holder_name_en": "Amal Farouk",
+    "holder_name_ar": "أمل فاروق",
+    "institution_id": "INST-01",
+    "degree": "Bachelor of Science",
+    "major": "Finance",
+    "graduation_year": 2019,
+    "certificate_number": "ALW-2019-5940",
+    "opened_at": "2026-10-26",
+    "requests": [
+      {
+        "request_id": "EV-2026-0036-R1",
+        "sent_at": "2026-10-27T11:25:00Z",
+        "to": "registrar@alwaha.edu.test",
+        "subject": "Degree verification request - Amal Farouk - Ref EV-2026-0036",
+        "reference": "Ref EV-2026-0036"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0037",
+    "holder_name_en": "Zainab Rizvi",
+    "holder_name_ar": "زينب رضوي",
+    "institution_id": "INST-20",
+    "degree": "M.Sc.",
+    "major": "Pharmacy",
+    "graduation_year": 2024,
+    "certificate_number": "No. 346630/2024",
+    "opened_at": "2026-10-15",
+    "requests": [
+      {
+        "request_id": "EV-2026-0037-R1",
+        "sent_at": "2026-10-17T07:00:00Z",
+        "to": "registrar@kaverideltacom.edu.test",
+        "subject": "Degree verification request - Zainab Rizvi - Ref EV-2026-0037",
+        "reference": "Ref EV-2026-0037"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0038",
+    "holder_name_en": "Mahmoud Darwish",
+    "holder_name_ar": "محمود درويش",
+    "institution_id": "INST-09",
+    "degree": "Master of Business Administration",
+    "major": "Architecture",
+    "graduation_year": 2016,
+    "certificate_number": "KOR/16/47269",
+    "opened_at": "2026-10-13",
+    "requests": [
+      {
+        "request_id": "EV-2026-0038-R1",
+        "sent_at": "2026-10-15T11:12:00Z",
+        "to": "registrar@kordofanacacia.edu.test",
+        "subject": "Degree verification request - Mahmoud Darwish - Ref EV-2026-0038",
+        "reference": "Ref EV-2026-0038"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0039",
+    "holder_name_en": "Aisha Hamdan",
+    "holder_name_ar": "عائشة حمدان",
+    "institution_id": "INST-10",
+    "degree": "Bachelor of Arts",
+    "major": "English Literature",
+    "graduation_year": 2011,
+    "certificate_number": "ALS-2011-8710",
+    "opened_at": "2026-10-11",
+    "requests": [
+      {
+        "request_id": "EV-2026-0039-R1",
+        "sent_at": "2026-10-13T12:41:00Z",
+        "to": "registrar@alsalamsci.edu.test",
+        "subject": "Degree verification request - Aisha Hamdan - Ref EV-2026-0039",
+        "reference": "Ref EV-2026-0039"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0040",
+    "holder_name_en": "Khalid Zaki",
+    "holder_name_ar": "خالد زكي",
+    "institution_id": "INST-07",
+    "degree": "Master of Business Administration",
+    "major": "Information Technology",
+    "graduation_year": 2025,
+    "certificate_number": "25SIN257791",
+    "opened_at": "2026-09-16",
+    "requests": [
+      {
+        "request_id": "EV-2026-0040-R1",
+        "sent_at": "2026-09-18T11:12:00Z",
+        "to": "registrar@sinaiheights.edu.test",
+        "subject": "Degree verification request - Khalid Zaki - Ref EV-2026-0040",
+        "reference": "Ref EV-2026-0040"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0041",
+    "holder_name_en": "Aisha Al-Hashimi",
+    "holder_name_ar": "عائشة الهاشمي",
+    "institution_id": "INST-06",
+    "degree": "Bachelor of Engineering",
+    "major": "Information Technology",
+    "graduation_year": 2011,
+    "certificate_number": "No. 571724/2011",
+    "opened_at": "2026-10-26",
+    "requests": [
+      {
+        "request_id": "EV-2026-0041-R1",
+        "sent_at": "2026-10-26T11:52:00Z",
+        "to": "registrar@newfustat.edu.test",
+        "subject": "Degree verification request - Aisha Al-Hashimi - Ref EV-2026-0041",
+        "reference": "Ref EV-2026-0041"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0042",
+    "holder_name_en": "Salma Al-Rashid",
+    "holder_name_ar": "سلمى الراشد",
+    "institution_id": "INST-08",
+    "degree": "Bachelor of Arts",
+    "major": "Civil Engineering",
+    "graduation_year": 2023,
+    "certificate_number": "23KAR246592",
+    "opened_at": "2026-09-11",
+    "requests": [
+      {
+        "request_id": "EV-2026-0042-R1",
+        "sent_at": "2026-09-11T08:41:00Z",
+        "to": "registrar@karnakpoly.edu.test",
+        "subject": "Degree verification request - Salma Al-Rashid - Ref EV-2026-0042",
+        "reference": "Ref EV-2026-0042"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0043",
+    "holder_name_en": "Angelica Cruz",
+    "holder_name_ar": "أنجيليكا كروز",
+    "institution_id": "INST-29",
+    "degree": "Bachelor of Science in Nursing",
+    "major": "Information Technology",
+    "graduation_year": 2014,
+    "certificate_number": "No. 402406/2014",
+    "opened_at": "2026-09-24",
+    "requests": [
+      {
+        "request_id": "EV-2026-0043-R1",
+        "sent_at": "2026-09-24T11:52:00Z",
+        "to": "registrar@visayasbay.edu.test",
+        "subject": "Degree verification request - Angelica Cruz - Ref EV-2026-0043",
+        "reference": "Ref EV-2026-0043"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0044",
+    "holder_name_en": "Noor Saleh",
+    "holder_name_ar": "نور صالح",
+    "institution_id": "INST-08",
+    "degree": "Master of Business Administration",
+    "major": "English Literature",
+    "graduation_year": 2009,
+    "certificate_number": "09KAR863487",
+    "opened_at": "2026-10-12",
+    "requests": [
+      {
+        "request_id": "EV-2026-0044-R1",
+        "sent_at": "2026-10-13T09:52:00Z",
+        "to": "registrar@karnakpoly.edu.test",
+        "subject": "Degree verification request - Noor Saleh - Ref EV-2026-0044",
+        "reference": "Ref EV-2026-0044"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0045",
+    "holder_name_en": "Sophie Marlow",
+    "holder_name_ar": "صوفي مارلو",
+    "institution_id": "INST-27",
+    "degree": "LLB (Hons)",
+    "major": "Pharmacy",
+    "graduation_year": 2025,
+    "certificate_number": "WES-2025-9574",
+    "opened_at": "2026-09-21",
+    "requests": [
+      {
+        "request_id": "EV-2026-0045-R1",
+        "sent_at": "2026-09-23T08:12:00Z",
+        "to": "registrar@westerley.edu.test",
+        "subject": "Degree verification request - Sophie Marlow - Ref EV-2026-0045",
+        "reference": "Ref EV-2026-0045"
+      },
+      {
+        "request_id": "EV-2026-0045-R2",
+        "sent_at": "2026-10-01T09:12:00Z",
+        "to": "registrar@westerley.edu.test",
+        "subject": "Reminder: degree verification - Sophie Marlow - Ref EV-2026-0045",
+        "reference": "Ref EV-2026-0045"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0046",
+    "holder_name_en": "Rahul Verma",
+    "holder_name_ar": "راهول فيرما",
+    "institution_id": "INST-18",
+    "degree": "MBA",
+    "major": "Pharmacy",
+    "graduation_year": 2011,
+    "certificate_number": "11DEC835424",
+    "opened_at": "2026-09-14",
+    "requests": [
+      {
+        "request_id": "EV-2026-0046-R1",
+        "sent_at": "2026-09-16T10:52:00Z",
+        "to": "registrar@deccanlotus.edu.test",
+        "subject": "Degree verification request - Rahul Verma - Ref EV-2026-0046",
+        "reference": "Ref EV-2026-0046"
+      },
+      {
+        "request_id": "EV-2026-0046-R2",
+        "sent_at": "2026-09-30T11:52:00Z",
+        "to": "records@deccanlotus.edu.test",
+        "subject": "Reminder: degree verification - Rahul Verma - Ref EV-2026-0046",
+        "reference": "Ref EV-2026-0046"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0047",
+    "holder_name_en": "Layla Darwish",
+    "holder_name_ar": "ليلى درويش",
+    "institution_id": "INST-08",
+    "degree": "Bachelor of Engineering",
+    "major": "Civil Engineering",
+    "graduation_year": 2024,
+    "certificate_number": "24KAR473834",
+    "opened_at": "2026-10-17",
+    "requests": [
+      {
+        "request_id": "EV-2026-0047-R1",
+        "sent_at": "2026-10-19T08:00:00Z",
+        "to": "registrar@karnakpoly.edu.test",
+        "subject": "Degree verification request - Layla Darwish - Ref EV-2026-0047",
+        "reference": "Ref EV-2026-0047"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0048",
+    "holder_name_en": "Daniel Pritchard",
+    "holder_name_ar": "دانيال بريتشارد",
+    "institution_id": "INST-26",
+    "degree": "MSc",
+    "major": "Mechanical Engineering",
+    "graduation_year": 2010,
+    "certificate_number": "ASH/10/81229",
+    "opened_at": "2026-10-19",
+    "requests": [
+      {
+        "request_id": "EV-2026-0048-R1",
+        "sent_at": "2026-10-20T13:52:00Z",
+        "to": "registrar@ashgrove.edu.test",
+        "subject": "Degree verification request - Daniel Pritchard - Ref EV-2026-0048",
+        "reference": "Ref EV-2026-0048"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0049",
+    "holder_name_en": "Amal Al-Rashid",
+    "holder_name_ar": "أمل الراشد",
+    "institution_id": "INST-07",
+    "degree": "Bachelor of Business Administration",
+    "major": "Economics",
+    "graduation_year": 2019,
+    "certificate_number": "19SIN501332",
+    "opened_at": "2026-11-10",
+    "requests": [
+      {
+        "request_id": "EV-2026-0049-R1",
+        "sent_at": "2026-11-12T14:25:00Z",
+        "to": "registrar@sinaiheights.edu.test",
+        "subject": "Degree verification request - Amal Al-Rashid - Ref EV-2026-0049",
+        "reference": "Ref EV-2026-0049"
+      },
+      {
+        "request_id": "EV-2026-0049-R2",
+        "sent_at": "2026-11-26T17:25:00Z",
+        "to": "registrar@sinaiheights.edu.test",
+        "subject": "Reminder: degree verification - Amal Al-Rashid - Ref EV-2026-0049",
+        "reference": "Ref EV-2026-0049"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0050",
+    "holder_name_en": "Ibrahim Hamdan",
+    "holder_name_ar": "إبراهيم حمدان",
+    "institution_id": "INST-17",
+    "degree": "Master of Business Administration",
+    "major": "English Literature",
+    "graduation_year": 2015,
+    "certificate_number": "15RIF180674",
+    "opened_at": "2026-11-10",
+    "requests": [
+      {
+        "request_id": "EV-2026-0050-R1",
+        "sent_at": "2026-11-11T08:12:00Z",
+        "to": "registrar@riftcollege.edu.test",
+        "subject": "Degree verification request - Ibrahim Hamdan - Ref EV-2026-0050",
+        "reference": "Ref EV-2026-0050"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0051",
+    "holder_name_en": "Sami Suleiman",
+    "holder_name_ar": "سامي سليمان",
+    "institution_id": "INST-02",
+    "degree": "Bachelor of Business Administration",
+    "major": "Electrical Engineering",
+    "graduation_year": 2020,
+    "certificate_number": "No. 658583/2020",
+    "opened_at": "2026-09-27",
+    "requests": [
+      {
+        "request_id": "EV-2026-0051-R1",
+        "sent_at": "2026-09-27T15:52:00Z",
+        "to": "registrar@emirateshorizon.edu.test",
+        "subject": "Degree verification request - Sami Suleiman - Ref EV-2026-0051",
+        "reference": "Ref EV-2026-0051"
+      },
+      {
+        "request_id": "EV-2026-0051-R2",
+        "sent_at": "2026-10-11T17:52:00Z",
+        "to": "records@emirateshorizon.edu.test",
+        "subject": "Reminder: degree verification - Sami Suleiman - Ref EV-2026-0051",
+        "reference": "Ref EV-2026-0051"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0052",
+    "holder_name_en": "Sami Farouk",
+    "holder_name_ar": "سامي فاروق",
+    "institution_id": "INST-11",
+    "degree": "Bachelor of Science",
+    "major": "Computer Science",
+    "graduation_year": 2023,
+    "certificate_number": "No. 353732/2023",
+    "opened_at": "2026-10-10",
+    "requests": [
+      {
+        "request_id": "EV-2026-0052-R1",
+        "sent_at": "2026-10-12T08:52:00Z",
+        "to": "registrar@coralcoast.edu.test",
+        "subject": "Degree verification request - Sami Farouk - Ref EV-2026-0052",
+        "reference": "Ref EV-2026-0052"
+      },
+      {
+        "request_id": "EV-2026-0052-R2",
+        "sent_at": "2026-10-20T09:52:00Z",
+        "to": "registrar@coralcoast.edu.test",
+        "subject": "Reminder: degree verification - Sami Farouk - Ref EV-2026-0052",
+        "reference": "Ref EV-2026-0052"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0053",
+    "holder_name_en": "Hannah Ellis",
+    "holder_name_ar": "هانا إليس",
+    "institution_id": "INST-25",
+    "degree": "LLB (Hons)",
+    "major": "English Literature",
+    "graduation_year": 2023,
+    "certificate_number": "No. 432655/2023",
+    "opened_at": "2026-09-05",
+    "requests": [
+      {
+        "request_id": "EV-2026-0053-R1",
+        "sent_at": "2026-09-07T15:25:00Z",
+        "to": "registrar@northmoor.edu.test",
+        "subject": "Degree verification request - Hannah Ellis - Ref EV-2026-0053",
+        "reference": "Ref EV-2026-0053"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0054",
+    "holder_name_en": "Usman Ali",
+    "holder_name_ar": "عثمان علي",
+    "institution_id": "INST-22",
+    "degree": "MBA",
+    "major": "Business Administration",
+    "graduation_year": 2021,
+    "certificate_number": "IND/21/66108",
+    "opened_at": "2026-09-13",
+    "requests": [
+      {
+        "request_id": "EV-2026-0054-R1",
+        "sent_at": "2026-09-15T13:12:00Z",
+        "to": "registrar@induscrescent.edu.test",
+        "subject": "Degree verification request - Usman Ali - Ref EV-2026-0054",
+        "reference": "Ref EV-2026-0054"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0055",
+    "holder_name_en": "Ali Abdelrahman",
+    "holder_name_ar": "علي عبد الرحمن",
+    "institution_id": "INST-05",
+    "degree": "Bachelor of Engineering",
+    "major": "Electrical Engineering",
+    "graduation_year": 2022,
+    "certificate_number": "DEL-2022-4444",
+    "opened_at": "2026-11-17",
+    "requests": [
+      {
+        "request_id": "EV-2026-0055-R1",
+        "sent_at": "2026-11-19T07:41:00Z",
+        "to": "registrar@deltacrescent.edu.test",
+        "subject": "Degree verification request - Ali Abdelrahman - Ref EV-2026-0055",
+        "reference": "Ref EV-2026-0055"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0056",
+    "holder_name_en": "Priya Nair",
+    "holder_name_ar": "بريا ناير",
+    "institution_id": "INST-19",
+    "degree": "M.Sc.",
+    "major": "Information Technology",
+    "graduation_year": 2021,
+    "certificate_number": "No. 651402/2021",
+    "opened_at": "2026-11-09",
+    "requests": [
+      {
+        "request_id": "EV-2026-0056-R1",
+        "sent_at": "2026-11-09T07:25:00Z",
+        "to": "registrar@sahyadriridge.edu.test",
+        "subject": "Degree verification request - Priya Nair - Ref EV-2026-0056",
+        "reference": "Ref EV-2026-0056"
+      },
+      {
+        "request_id": "EV-2026-0056-R2",
+        "sent_at": "2026-11-23T09:25:00Z",
+        "to": "records@sahyadriridge.edu.test",
+        "subject": "Reminder: degree verification - Priya Nair - Ref EV-2026-0056",
+        "reference": "Ref EV-2026-0056"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0057",
+    "holder_name_en": "Mustafa Zaki",
+    "holder_name_ar": "مصطفى زكي",
+    "institution_id": "INST-03",
+    "degree": "Bachelor of Science",
+    "major": "Architecture",
+    "graduation_year": 2008,
+    "certificate_number": "GUL/08/42448",
+    "opened_at": "2026-09-06",
+    "requests": [
+      {
+        "request_id": "EV-2026-0057-R1",
+        "sent_at": "2026-09-08T08:12:00Z",
+        "to": "registrar@gulfpearl.edu.test",
+        "subject": "Degree verification request - Mustafa Zaki - Ref EV-2026-0057",
+        "reference": "Ref EV-2026-0057"
+      },
+      {
+        "request_id": "EV-2026-0057-R2",
+        "sent_at": "2026-09-21T08:12:00Z",
+        "to": "registrar@gulfpearl.edu.test",
+        "subject": "Reminder: degree verification - Mustafa Zaki - Ref EV-2026-0057",
+        "reference": "Ref EV-2026-0057"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0058",
+    "holder_name_en": "Mustafa Suleiman",
+    "holder_name_ar": "مصطفى سليمان",
+    "institution_id": "INST-03",
+    "degree": "Bachelor of Science",
+    "major": "Finance",
+    "graduation_year": 2021,
+    "certificate_number": "GUL/21/33821",
+    "opened_at": "2026-10-31",
+    "requests": [
+      {
+        "request_id": "EV-2026-0058-R1",
+        "sent_at": "2026-11-02T13:41:00Z",
+        "to": "registrar@gulfpearl.edu.test",
+        "subject": "Degree verification request - Mustafa Suleiman - Ref EV-2026-0058",
+        "reference": "Ref EV-2026-0058"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0059",
+    "holder_name_en": "Ali Saleh",
+    "holder_name_ar": "علي صالح",
+    "institution_id": "INST-18",
+    "degree": "M.Sc.",
+    "major": "Accounting",
+    "graduation_year": 2012,
+    "certificate_number": "12DEC301257",
+    "opened_at": "2026-09-02",
+    "requests": [
+      {
+        "request_id": "EV-2026-0059-R1",
+        "sent_at": "2026-09-03T11:12:00Z",
+        "to": "registrar@deccanlotus.edu.test",
+        "subject": "Degree verification request - Ali Saleh - Ref EV-2026-0059",
+        "reference": "Ref EV-2026-0059"
+      },
+      {
+        "request_id": "EV-2026-0059-R2",
+        "sent_at": "2026-09-14T13:12:00Z",
+        "to": "records@deccanlotus.edu.test",
+        "subject": "Reminder: degree verification - Ali Saleh - Ref EV-2026-0059",
+        "reference": "Ref EV-2026-0059"
+      }
+    ]
+  },
+  {
+    "case_id": "EV-2026-0060",
+    "holder_name_en": "Aisha Al-Rashid",
+    "holder_name_ar": "عائشة الراشد",
+    "institution_id": "INST-10",
+    "degree": "Bachelor of Business Administration",
+    "major": "Information Technology",
+    "graduation_year": 2020,
+    "certificate_number": "ALS-2020-6782",
+    "opened_at": "2026-09-27",
+    "requests": [
+      {
+        "request_id": "EV-2026-0060-R1",
+        "sent_at": "2026-09-29T09:52:00Z",
+        "to": "registrar@alsalamsci.edu.test",
+        "subject": "Degree verification request - Aisha Al-Rashid - Ref EV-2026-0060",
+        "reference": "Ref EV-2026-0060"
+      },
+      {
+        "request_id": "EV-2026-0060-R2",
+        "sent_at": "2026-10-09T11:52:00Z",
+        "to": "registrar@alsalamsci.edu.test",
+        "subject": "Reminder: degree verification - Aisha Al-Rashid - Ref EV-2026-0060",
+        "reference": "Ref EV-2026-0060"
+      }
+    ]
+  }
+]
