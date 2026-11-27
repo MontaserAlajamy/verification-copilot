@@ -10,6 +10,7 @@
     dTitle: $("#drawer-h"), dId: $("#drawer-id"), dClose: $("#drawer-close"), measured: $("#measured"), foot: $("#foot"),
   };
   const flow = window.CopilotFlow || null;   // the live flow diagram (flow.js); the page works without it
+  const docs = window.CopilotDocs || null;   // the documents section of the case drawer (docs.js)
   const DECIDER = "Verification officer (demo)";
   const DESKTOP = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -490,6 +491,11 @@
     if (c.wait_until) add("Paused until", c.wait_until);
     const pend = c.actions.filter((a) => a.status === "pending");
     const parts = [facts];
+    if (docs) {
+      const slot = el("div", { class: "docs-slot" });
+      parts.push(slot);
+      docs.section(c).then((node) => slot.replaceWith(node)).catch(() => slot.remove());
+    }
     if (pend.length) {
       parts.push(el("h3", { class: "sec", text: "Waiting for you (" + pend.length + ")" }));
       pend.slice().reverse().forEach((a) => parts.push(pendingBlock(a, async () => { await refreshBoard(c.case_id); if (!els.drawer.hidden) openCase(c.case_id, opener); })));
@@ -513,6 +519,8 @@
     if (a) parts.push(pendingBlock(a, async () => { await refreshBoard(); closeDrawer(); }));
     els.dBody.replaceChildren(...parts);
   }
+
+  if (docs) docs.init({ el, api, headers, parseSSE });
 
   // ---------------------------------------------------------------- boot
   (async function boot() {

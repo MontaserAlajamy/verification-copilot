@@ -3,6 +3,10 @@
 With DEMO_MODE=1 it is a public "try it" demo (the chase board at /): every visitor sees only their own work
 (X-Demo-Session), the seeded cases are shared read-only and seen as the visitor's own actions changed them, each
 visitor has a simulated "today" they can move forward to watch the chaser, and in-memory abuse limits apply.
+
+Documents (milestone 3): a certificate or transcript uploaded to a case (or one of the synthetic samples) is read
+by a vision model, then checked against the case by code. The answer is "consistent with the case" or "needs a
+person", never "verified": only a person verifies a degree.
 """
 
 from __future__ import annotations
@@ -18,13 +22,13 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
 
-from . import __version__, chaser, seed, service
+from . import __version__, chaser, documents, seed, service
 from .config import ROOT, Settings
 from .db import (
     Action,
@@ -32,6 +36,7 @@ from .db import (
     CaseEvent,
     CaseOverlay,
     DemoVisitor,
+    Document,
     Institution,
     Message,
     ReplyAnalysis,
@@ -40,9 +45,11 @@ from .db import (
     make_sessionmaker,
 )
 from .db import Request as SentRequest
+from .extractor import MAX_BYTES, DocumentError, prepare_image, rasterise_pdf, sniff
 from .llm import LLM, build_llm
 from .reader import LABELS, EmailIn
 from .service import scoped
+from .storage import LocalStorage, Storage
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 SESSION_RE = re.compile(r"[A-Za-z0-9_-]{8,64}")
@@ -100,7 +107,9 @@ class RateLimiter:
     """In-memory sliding windows: per client IP per hour, and a global cap per day. `clock` is injectable."""
 
     def __init__(self, per_ip: int = 30, per_ip_window_s: float = 3600, global_cap: int = 500,
-                 global_window_s: float = 86400, clock: Callable[[], float] = time.monotonic) -> None:
+                 global_window_s: float = 86400, clock: Callable[[], float] = time.monotonic,
+                 noun: str = "emails", verb: str = "read") -> None:
+        self.noun, self.verb = noun, verb
         self.per_ip, self.per_ip_window_s = per_ip, per_ip_window_s
         self.global_cap, self.global_window_s = global_cap, global_window_s
         self.clock = clock
@@ -116,10 +125,10 @@ class RateLimiter:
         while q and now - q[0] >= self.per_ip_window_s:
             q.popleft()
         if len(self.all) >= self.global_cap:
-            return "The demo has read all the emails it can for today. Please come back tomorrow."
+            return f"The demo has {self.verb} all the {self.noun} it can for today. Please come back tomorrow."
         if len(q) >= self.per_ip:
             wait = max(1, round((self.per_ip_window_s - (now - q[0])) / 60))
-            return (f"You have sent {self.per_ip} emails this hour, the most this demo allows. "
+            return (f"You have sent {self.per_ip} {self.noun} this hour, the most this demo allows. "
                     f"Please try again in about {wait} min.")
         q.append(now)
         self.all.append(now)
@@ -203,9 +212,12 @@ def add_weekdays(d: date, n: int) -> date:
 
 
 def create_app(settings: Settings | None = None, llm: LLM | None = None,
-               limiter: RateLimiter | None = None) -> FastAPI:
+               limiter: RateLimiter | None = None, vision: LLM | None = None,
+               doc_limiter: RateLimiter | None = None, storage: Storage | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     limiter = limiter or RateLimiter()
+    doc_limiter = doc_limiter or RateLimiter(per_ip=20, global_cap=300, noun="documents")
+    storage = storage or LocalStorage(settings.storage_dir)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -219,6 +231,11 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
         app.state.llm = llm
         app.state.samples = load_samples(ROOT / "evals" / "replies.jsonl")
         app.state.eval = latest_eval(ROOT / "evals" / "history")
+        app.state.vision = vision
+        app.state.manifest = {r["doc_id"]: r for r in documents.load_manifest(settings.data_dir)}
+        app.state.doc_samples = documents.pick_samples(list(app.state.manifest.values()))
+        app.state.cert_formats = documents.load_cert_formats(settings.data_dir)
+        app.state.thumbs = {}
         try:
             yield
         finally:
@@ -234,6 +251,19 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
             except Exception as e:  # missing key or model
                 raise HTTPException(503, f"LLM not configured: {e}") from e
         return request.app.state.llm
+
+    def get_vision(request: Request) -> LLM:
+        if request.app.state.vision is None:
+            if settings.llm_provider == "fake":
+                request.app.state.vision = documents.build_fake_vision(settings.data_dir)
+            else:
+                try:
+                    request.app.state.vision = build_llm(settings.llm_provider,
+                                                         settings.vision_model or settings.llm_model,
+                                                         settings.openai_base_url)
+                except Exception as e:
+                    raise HTTPException(503, f"Vision model not configured: {e}") from e
+        return request.app.state.vision
 
     def model_label() -> str:
         if settings.llm_provider == "fake":
@@ -387,6 +417,8 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
                                     .order_by(Action.id))).all()
             msgs = (await s.scalars(select(Message).where(Message.case_id == case_id, scoped(Message.owner, owner))
                                     .order_by(Message.id))).all()
+            docs = (await s.scalars(select(Document).where(Document.case_id == case_id, scoped(Document.owner, owner))
+                                    .order_by(Document.id))).all()
             return {**_case_out(c),
                     "institution": None if inst is None else {
                         "id": inst.id, "name_en": inst.name_en, "name_ar": inst.name_ar, "country": inst.country,
@@ -395,7 +427,8 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
                     "timeline": [{"at": ev.at, "kind": ev.kind, "text": ev.text, "data": ev.data} for ev in events],
                     "actions": [_action_out(a) for a in acts],
                     "messages": [{"id": m.id, "from": m.from_addr, "subject": m.subject, "body": m.body,
-                                  "received_at": m.received_at} for m in msgs]}
+                                  "received_at": m.received_at} for m in msgs],
+                    "documents": [documents.document_out(d) for d in docs]}
 
     @app.get("/v1/board")
     async def board(request: Request, owner: Owner, on: str | None = None) -> dict:
@@ -496,9 +529,15 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
             raise HTTPException(409, "Reset is only for demo mode.")
         async with request.app.state.sessions() as s:
             removed = 0
-            for model in (CaseEvent, SentRequest, Action, ReplyAnalysis, Message, CaseOverlay):
+            keys = set((await s.scalars(select(Document.storage_key).where(
+                Document.owner == owner, Document.storage_key.is_not(None)))).all())
+            for model in (CaseEvent, SentRequest, Action, ReplyAnalysis, Message, CaseOverlay, Document):
                 res = await s.execute(delete(model).where(model.owner == owner))
                 removed += res.rowcount or 0
+            still = set((await s.scalars(select(Document.storage_key).where(Document.storage_key.in_(keys)))).all()) \
+                if keys else set()
+            for k in keys - still:  # files no other visitor's document points to
+                storage.delete(k)
             await s.execute(delete(DemoVisitor).where(DemoVisitor.id == owner))
             await s.commit()
         return {"reset": True, "rows_removed": removed, "today": settings.demo_today}
@@ -533,6 +572,151 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
     @app.post("/v1/actions/{action_id}/reject")
     async def reject(action_id: int, body: DecisionBody, request: Request, owner: Owner) -> dict:
         return await _decide(request, action_id, False, body, owner)
+
+    # ------------------------------------------------------------ documents (milestone 3)
+
+    async def _doc_input(request: Request, file: UploadFile | None, sample_id: str | None
+                         ) -> tuple[bytes, str, str, str | None]:
+        """(original bytes, file name, MIME type, sample id): checks size and type before any model call."""
+        if (file is None) == (not sample_id):
+            raise HTTPException(422, "Send either a file (multipart field `file`) or a `sample_id`, not both.")
+        if sample_id:
+            row = request.app.state.manifest.get(sample_id)
+            path = documents.sample_path(settings.data_dir, row) if row else None
+            if path is None:
+                raise HTTPException(404, "sample not found")
+            data, name = path.read_bytes(), path.name
+        else:
+            data = await file.read(MAX_BYTES + 1)
+            name = (file.filename or "upload").split("/")[-1].split("\\")[-1]
+            if len(data) > MAX_BYTES:
+                raise HTTPException(413, "The file is larger than 8 MB.")
+            if not data:
+                raise HTTPException(422, "The file is empty.")
+        mime = sniff(data)
+        if mime is None:
+            raise HTTPException(415, "Only JPG, PNG or PDF files can be read.")
+        return data, name, mime, sample_id
+
+    def check_doc_demo(request: Request) -> None:
+        if settings.demo_mode:
+            refusal = doc_limiter.hit(client_ip(request))
+            if refusal:
+                raise HTTPException(429, refusal)
+
+    async def _prepare(request: Request, case_id: str, owner: str | None, file: UploadFile | None,
+                       sample_id: str | None):
+        data, name, mime, sid = await _doc_input(request, file, sample_id)
+        try:
+            image = prepare_image(data)
+        except DocumentError as e:
+            raise HTTPException(415 if "only" in str(e).lower() else 422, str(e)) from e
+        async with request.app.state.sessions() as s:
+            if await service.get_case(s, case_id, owner) is None:
+                raise HTTPException(404, "case not found")
+        check_doc_demo(request)
+        return data, name, mime, sid, image
+
+    async def _intake(request: Request, case_id: str, owner: str | None, prepared, on_event=None) -> dict[str, Any]:
+        data, name, mime, sid, image = prepared
+        vision_ = get_vision(request)
+        async with request.app.state.sessions() as s:
+            now = await now_for(s, owner)
+            return await documents.intake(s, vision_, case_id, data, image, name, mime, storage=storage, owner=owner,
+                                          cert_formats=request.app.state.cert_formats, sample_id=sid,
+                                          on_event=on_event, now=now, prices=(settings.price_in, settings.price_out))
+
+    @app.post("/v1/cases/{case_id}/documents")
+    async def upload_document(case_id: str, request: Request, owner: Owner,
+                              file: Annotated[UploadFile | None, File()] = None,
+                              sample_id: Annotated[str | None, Form(max_length=32)] = None) -> dict:
+        """Upload a certificate/transcript (JPG, PNG or PDF, up to 8 MB), or name a sample. Returns what was read,
+        the checks and the decision: consistent with the case, or needs a person. Never "verified"."""
+        prepared = await _prepare(request, case_id, owner, file, sample_id)
+        get_vision(request)
+        return await _intake(request, case_id, owner, prepared)
+
+    @app.post("/v1/cases/{case_id}/documents/stream")
+    async def upload_document_stream(case_id: str, request: Request, owner: Owner,
+                                     file: Annotated[UploadFile | None, File()] = None,
+                                     sample_id: Annotated[str | None, Form(max_length=32)] = None
+                                     ) -> StreamingResponse:
+        """Server-Sent Events: upload, extract_start, field…, extract, resolve, checks, decision (or error)."""
+        prepared = await _prepare(request, case_id, owner, file, sample_id)
+        get_vision(request)
+        queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
+
+        async def work() -> None:
+            try:
+                await _intake(request, case_id, owner, prepared, on_event=queue.put)
+            except Exception as ex:
+                await queue.put({"type": "error", "detail": f"The model call failed: {type(ex).__name__}: {ex}"[:300]})
+            finally:
+                await queue.put(None)
+
+        async def events() -> AsyncIterator[str]:
+            task = asyncio.create_task(work())
+            try:
+                while (event := await queue.get()) is not None:
+                    yield f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False, default=str)}\n\n"
+            finally:
+                if not task.done():
+                    task.cancel()
+
+        return StreamingResponse(events(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.get("/v1/documents/samples")
+    async def document_samples(request: Request, case_id: str | None = None) -> list[dict]:
+        """About ten synthetic sample documents (every quality and language, clean and planted issues), plus every
+        sample that belongs to `case_id`."""
+        rows = list(request.app.state.doc_samples)
+        if case_id:
+            rows += [r for r in request.app.state.manifest.values() if r.get("case_id") == case_id and r not in rows]
+        return [documents.sample_out(r) for r in rows]
+
+    @app.get("/v1/documents/samples/{doc_id}/image")
+    async def document_sample_image(doc_id: str, request: Request,
+                                    size: Literal["full", "thumb"] = "full") -> Response:
+        row = request.app.state.manifest.get(doc_id)
+        path = documents.sample_path(settings.data_dir, row) if row else None
+        if path is None:
+            raise HTTPException(404, "sample not found")
+        data = path.read_bytes()
+        if size == "thumb":
+            thumbs = request.app.state.thumbs
+            if doc_id not in thumbs:
+                thumbs[doc_id] = documents.thumbnail(data)
+            data = thumbs[doc_id]
+        return Response(data, media_type=sniff(data) or "application/octet-stream",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+    @app.get("/v1/documents/{document_id}")
+    async def document(document_id: int, request: Request, owner: Owner) -> dict:
+        async with request.app.state.sessions() as s:
+            d = await s.get(Document, document_id)
+            if d is None or d.owner != owner:
+                raise HTTPException(404, "document not found")
+            return documents.document_out(d)
+
+    @app.get("/v1/documents/{document_id}/image")
+    async def document_image(document_id: int, request: Request, owner: Owner) -> Response:
+        async with request.app.state.sessions() as s:
+            d = await s.get(Document, document_id)
+        if d is None or d.owner != owner:  # a demo visitor sees only their own uploads
+            raise HTTPException(404, "document not found")
+        if d.sample_id:
+            return await document_sample_image(d.sample_id, request)
+        try:
+            data = storage.get(d.storage_key) if d.storage_key else b""
+        except (OSError, ValueError):
+            data = b""
+        if not data:
+            raise HTTPException(404, "the file is no longer stored")
+        if d.mime == "application/pdf":
+            data = rasterise_pdf(data)
+        return Response(data, media_type=sniff(data) or "application/octet-stream",
+                        headers={"Cache-Control": "private, max-age=3600"})
 
     if WEB_DIR.is_dir():  # the chase board page; mounted last so the API routes win
         app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

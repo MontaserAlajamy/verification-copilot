@@ -1,0 +1,4751 @@
+{
+  "kind": "documents",
+  "model": "openai:nvidia/nemotron-3.5-super-vl",
+  "n": 60,
+  "field_accuracy": 0.744,
+  "by_field": {
+    "holder_name_en": 0.974,
+    "holder_name_ar": 0.462,
+    "institution_name_printed": 0.633,
+    "degree": 0.817,
+    "major": 0.7,
+    "graduation_year": 0.867,
+    "certificate_number": 0.8,
+    "issue_date": 0.724,
+    "gpa": 0.9,
+    "enrolment_start_year": 0.6,
+    "enrolment_end_year": 0.6
+  },
+  "invented_fields": 0,
+  "institution_accuracy": 0.667,
+  "all_correct": 0.45,
+  "issues": {
+    "planted": 15,
+    "detected": 11,
+    "false_alarms": 19,
+    "precision": 0.367,
+    "recall": 0.733,
+    "by_type": {
+      "name_mismatch": {
+        "planted": 3,
+        "detected": 3,
+        "false_alarms": 12,
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      "not_matching_case": {
+        "planted": 3,
+        "detected": 2,
+        "false_alarms": 2,
+        "precision": 0.5,
+        "recall": 0.667
+      },
+      "impossible_dates": {
+        "planted": 3,
+        "detected": 1,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 0.333
+      },
+      "cert_number_format": {
+        "planted": 3,
+        "detected": 3,
+        "false_alarms": 5,
+        "precision": 0.375,
+        "recall": 1.0
+      },
+      "unaccredited_institution": {
+        "planted": 3,
+        "detected": 2,
+        "false_alarms": 0,
+        "precision": 1.0,
+        "recall": 0.667
+      }
+    }
+  },
+  "clean_docs": 45,
+  "false_needs_person_rate": 0.533,
+  "unsafe_decisions": 0,
+  "reader_errors": 0,
+  "by_quality": {
+    "clean": {
+      "n": 15,
+      "field_accuracy": 0.788,
+      "institution_accuracy": 0.667,
+      "all_correct": 0.533
+    },
+    "degraded": {
+      "n": 12,
+      "field_accuracy": 0.526,
+      "institution_accuracy": 0.583,
+      "all_correct": 0.167
+    },
+    "photo": {
+      "n": 18,
+      "field_accuracy": 0.724,
+      "institution_accuracy": 0.611,
+      "all_correct": 0.444
+    },
+    "scan": {
+      "n": 15,
+      "field_accuracy": 0.891,
+      "institution_accuracy": 0.8,
+      "all_correct": 0.6
+    }
+  },
+  "by_language": {
+    "ar": {
+      "n": 21,
+      "field_accuracy": 0.376,
+      "institution_accuracy": 0.048,
+      "all_correct": 0.0
+    },
+    "bilingual": {
+      "n": 18,
+      "field_accuracy": 0.939,
+      "institution_accuracy": 1.0,
+      "all_correct": 0.667
+    },
+    "en": {
+      "n": 21,
+      "field_accuracy": 0.916,
+      "institution_accuracy": 1.0,
+      "all_correct": 0.714
+    }
+  },
+  "by_doc_type": {
+    "certificate": {
+      "n": 40,
+      "field_accuracy": 0.772,
+      "institution_accuracy": 0.65,
+      "all_correct": 0.425
+    },
+    "transcript": {
+      "n": 20,
+      "field_accuracy": 0.705,
+      "institution_accuracy": 0.7,
+      "all_correct": 0.5
+    }
+  },
+  "avg_latency_ms": 21838,
+  "p95_latency_ms": 79965,
+  "tokens_in": 224020,
+  "tokens_out": 370309,
+  "est_cost_usd": 0.20765,
+  "results": [
+    {
+      "doc_id": "DOC-0001",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [
+        "unaccredited_institution"
+      ],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "holder_name_ar wrong: got 'خالد نامر', expected 'خالد ناصر'",
+        "institution_name_printed wrong: got 'كلية وادى قروية', expected 'كلية وادي قورينا'",
+        "major wrong: got 'العلوم', expected 'الصيدلة'",
+        "issue_date wrong: got '2018-07-15', expected '2018-06-15'",
+        "institution resolved to None, expected INST-14",
+        "missed issue ['unaccredited_institution']",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "خالد نامر",
+        "institution_name_printed": "كلية وادى قروية",
+        "degree": "بكالوريوس العلوم",
+        "major": "العلوم",
+        "graduation_year": 2018,
+        "certificate_number": "CYR5078218",
+        "issue_date": "2018-07-15",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"خالد نامر\" is not \"خالد ناصر\" (0.44)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"كلية وادى قروية\" is not one we know for sure (closest is \"كلية وادي قورينا\" at 0.80, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 6940.8,
+      "input_tokens": 3883,
+      "output_tokens": 1226,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0002",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-13",
+      "planted": [],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "cert_number_format"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "certificate_number wrong: got '10TR1995356', expected '10TRI955356'",
+        "false issue ['cert_number_format']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Ahmed Zaki",
+        "holder_name_ar": null,
+        "institution_name_printed": "Lighthouse University of Tripoli",
+        "degree": "Bachelor of Science",
+        "major": "Computer Science",
+        "graduation_year": 2010,
+        "certificate_number": "10TR1995356",
+        "issue_date": "2010-09-23",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '10TR1995356', the case says '10TRI955356'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"10TR1995356\" does not follow Tripoli Lighthouse University's format (e.g. 14TRI994303)",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 4362.4,
+      "input_tokens": 2677,
+      "output_tokens": 819,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0003",
+      "quality": "degraded",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "wrong",
+        "degree": "wrong",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "missed",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "institution_name_printed wrong: got 'معهد متعدد فليسيا للتكنولوجيا', expected 'معهد خليج فيسايا للتكنولوجيا'",
+        "degree wrong: got 'بكالوريوس الفلسفة', expected 'بكالوريوس الآداب'",
+        "major wrong: got 'الفلسفة', expected 'الصيدلة'",
+        "issue_date missed: got None, expected '2009-06-20'",
+        "institution resolved to None, expected INST-29"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "ماريا سانتوس",
+        "institution_name_printed": "معهد متعدد فليسيا للتكنولوجيا",
+        "degree": "بكالوريوس الفلسفة",
+        "major": "الفلسفة",
+        "graduation_year": 2009,
+        "certificate_number": "No. 272928/2009",
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "institution_name_printed": "medium",
+          "holder_name_ar": "high",
+          "degree": "medium",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [
+          "issue_date"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"معهد متعدد فليسيا للتكنولوجيا\" is not one we know for sure (closest is \"معهد خليج فيسايا للتكنولوجيا\" at 0.76, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 32289.8,
+      "input_tokens": 2677,
+      "output_tokens": 7117,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0004",
+      "quality": "clean",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-01",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Layla Mansour",
+        "holder_name_ar": null,
+        "institution_name_printed": "Al Waha University",
+        "degree": "Bachelor of Engineering",
+        "major": "Civil Engineering",
+        "graduation_year": 2025,
+        "certificate_number": "ALW-2025-2112",
+        "issue_date": "2025-06-26",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 3930.7,
+      "input_tokens": 3847,
+      "output_tokens": 716,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0005",
+      "quality": "clean",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-13",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Aisha Saleh",
+        "holder_name_ar": "عائشة صالح",
+        "institution_name_printed": "Tripoli Lighthouse University",
+        "degree": "Bachelor of Business Administration",
+        "major": "Mechanical Engineering",
+        "graduation_year": 2014,
+        "certificate_number": "14TRI994303",
+        "issue_date": "2014-09-08",
+        "gpa": 3.18,
+        "enrolment_start_year": 2010,
+        "enrolment_end_year": 2014,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 5902.6,
+      "input_tokens": 3847,
+      "output_tokens": 1171,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0006",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "wrong",
+        "certificate_number": "wrong",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-22",
+      "planted": [],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "year_differs",
+        "cert_number_format"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "graduation_year wrong: got 2012, expected 2021",
+        "certificate_number wrong: got 'INT/21/66188', expected 'IND/21/66108'",
+        "issue_date wrong: got '2012-07-22', expected '2021-07-17'",
+        "false issue ['cert_number_format']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Usman Ali",
+        "holder_name_ar": null,
+        "institution_name_printed": "Indus Crescent Univ.",
+        "degree": "MBA",
+        "major": "Business Administration",
+        "graduation_year": 2012,
+        "certificate_number": "INT/21/66188",
+        "issue_date": "2012-07-22",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says 'INT/21/66188', the case says 'IND/21/66108'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2012 on the document, 2021 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"INT/21/66188\" does not follow Indus Crescent University's format (e.g. IND/23/28271)",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 5738.0,
+      "input_tokens": 2706,
+      "output_tokens": 1029,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0007",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "wrong",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "missed",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [
+        "impossible_dates"
+      ],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "holder_name_ar wrong: got 'أمل الحمصي', expected 'أمل الهاشمي'",
+        "institution_name_printed wrong: got 'جامعة العلوم التطبيقية الخاصة', expected 'جامعة الفسطاط الجديدة'",
+        "degree wrong: got 'بكالوريوس إدارة الأعمال', expected 'ماجستير إدارة الأعمال'",
+        "issue_date missed: got None, expected '2012-05-10'",
+        "enrolment_start_year missed: got None, expected 2014",
+        "enrolment_end_year missed: got None, expected 2012",
+        "institution resolved to None, expected INST-06",
+        "missed issue ['impossible_dates']",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "أمل الحمصي",
+        "institution_name_printed": "جامعة العلوم التطبيقية الخاصة",
+        "degree": "بكالوريوس إدارة الأعمال",
+        "major": "إدارة الأعمال",
+        "graduation_year": 2012,
+        "certificate_number": "No. 284656/2012",
+        "issue_date": null,
+        "gpa": 3.69,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "medium",
+          "major": "medium",
+          "graduation_year": "medium",
+          "certificate_number": "high",
+          "gpa": "medium"
+        },
+        "unreadable": [
+          "issue_date"
+        ],
+        "contains_instructions": false,
+        "notes": "Specimen watermark present; issue date lacks day component."
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"أمل الحمصي\" is not \"أمل الهاشمي\" (0.36)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"جامعة العلوم التطبيقية الخاصة\" is not one we know for sure (closest is \"جامعة الواحة الدولية\" at 0.57, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 84811.4,
+      "input_tokens": 4024,
+      "output_tokens": 19282,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0008",
+      "quality": "clean",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-27",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Sophie Marlow",
+        "holder_name_ar": "صوفي مارلو",
+        "institution_name_printed": "Westerley Business School",
+        "degree": "LLB (Hons)",
+        "major": "Pharmacy",
+        "graduation_year": 2025,
+        "certificate_number": "WES-2025-9574",
+        "issue_date": "2025-06-12",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Bilingual English/Arabic certificate of graduation."
+      },
+      "check_flags": [],
+      "latency_ms": 7083.6,
+      "input_tokens": 3847,
+      "output_tokens": 1325,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0009",
+      "quality": "clean",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "missed",
+        "certificate_number": "correct",
+        "issue_date": "correct_null",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-26",
+      "planted": [
+        "not_matching_case"
+      ],
+      "detected": [
+        "not_matching_case"
+      ],
+      "flags": [
+        "not_matching_case"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "graduation_year missed: got None, expected 2025"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Emily Carter",
+        "holder_name_ar": "إيميلي كارتر",
+        "institution_name_printed": "ASHGROVE COLLEGE OF MANAGEMENT",
+        "degree": "MSc",
+        "major": "Pharmacy",
+        "graduation_year": null,
+        "certificate_number": "ASH/25/34632",
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "not_matching_case",
+          "reason": "this document looks like it belongs to case EV-2026-0026",
+          "fields": [
+            "holder_name",
+            "institution",
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 8840.5,
+      "input_tokens": 3847,
+      "output_tokens": 1788,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0010",
+      "quality": "clean",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'جميس ويفينالد', expected 'جيمس ويتفيلد'",
+        "institution_name_printed wrong: got 'كلية ستيسي للحلالی', expected 'كلية وسترلي للأعمال'",
+        "major wrong: got 'الهندسة المعمارية', expected 'العمارة'",
+        "institution resolved to None, expected INST-27",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "جميس ويفينالد",
+        "institution_name_printed": "كلية ستيسي للحلالی",
+        "degree": "بكالوريوس الآداب (مرتبة الشرف)",
+        "major": "الهندسة المعمارية",
+        "graduation_year": 2015,
+        "certificate_number": "WES-2015-4366",
+        "issue_date": "2015-07-08",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "medium",
+          "degree": "medium",
+          "major": "high",
+          "graduation_year": "high",
+          "issue_date": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"جميس ويفينالد\" is not \"جيمس ويتفيلد\" (0.39)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"كلية ستيسي للحلالی\" is not one we know for sure (closest is \"كلية وسترلي للأعمال\" at 0.65, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 108380.8,
+      "input_tokens": 3847,
+      "output_tokens": 24920,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0011",
+      "quality": "scan",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-10",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Ibrahim Saleh",
+        "holder_name_ar": "ابراهيم صالح",
+        "institution_name_printed": "Al Salam Institute for Sciences, Khartoum",
+        "degree": "Bachelor of Engineering",
+        "major": "Economics",
+        "graduation_year": 2013,
+        "certificate_number": "ALS-2013-2965",
+        "issue_date": "2013-09-17",
+        "gpa": 3.3,
+        "enrolment_start_year": 2009,
+        "enrolment_end_year": 2013,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "medium",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 5078.8,
+      "input_tokens": 3847,
+      "output_tokens": 1043,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0012",
+      "quality": "scan",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-16",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Sami Al Hashimi",
+        "holder_name_ar": "سامي الهاشمي",
+        "institution_name_printed": "JABAL AMMAN INSTITUTE",
+        "degree": "Bachelor of Arts",
+        "major": "Pharmacy",
+        "graduation_year": 2022,
+        "certificate_number": "106247/2022",
+        "issue_date": "2022-06-19",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 9257.4,
+      "input_tokens": 3897,
+      "output_tokens": 2064,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0013",
+      "quality": "scan",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "wrong",
+        "degree": "missed",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-05",
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "institution_name_printed wrong: got 'DCU', expected 'جامعة دلتا الهلال'",
+        "degree missed: got None, expected 'بكالوريوس الهندسة'",
+        "major wrong: got 'البرمجة السحابية', expected 'الهندسة الكهربائية'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "علي عبد الرحمن",
+        "institution_name_printed": "DCU",
+        "degree": null,
+        "major": "البرمجة السحابية",
+        "graduation_year": 2022,
+        "certificate_number": "DEL-2022-4444",
+        "issue_date": "2022-07-12",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "medium",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [
+          "degree"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read degree on the image (unreadable or low confidence)",
+          "fields": [
+            "degree"
+          ]
+        }
+      ],
+      "latency_ms": 53399.6,
+      "input_tokens": 3847,
+      "output_tokens": 11443,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0014",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-12",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Layla Zaki",
+        "holder_name_ar": null,
+        "institution_name_printed": "Baobab College of Darfur",
+        "degree": "Bachelor of Engineering",
+        "major": "Pharmacy",
+        "graduation_year": 2013,
+        "certificate_number": "434193/2013",
+        "issue_date": "2013-07-27",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 6754.8,
+      "input_tokens": 3847,
+      "output_tokens": 1448,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0015",
+      "quality": "degraded",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "missed",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "wrong",
+        "certificate_number": "wrong",
+        "issue_date": "missed",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "year_differs",
+        "cert_number_format",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "institution_name_printed missed: got None, expected 'كلية الأغوار التقنية'",
+        "major wrong: got 'إدارة الأعمال', expected 'الأدب الإنجليزي'",
+        "graduation_year wrong: got 2013, expected 2015",
+        "certificate_number wrong: got '15RIF1800674', expected '15RIF180674'",
+        "issue_date missed: got None, expected '2015-06-17'",
+        "institution resolved to None, expected INST-17",
+        "false issue ['cert_number_format']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "إبراهيم حميدان",
+        "institution_name_printed": null,
+        "degree": "ماجستير إدارة الأعمال",
+        "major": "إدارة الأعمال",
+        "graduation_year": 2013,
+        "certificate_number": "15RIF1800674",
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "medium"
+        },
+        "unreadable": [
+          "institution_name_printed",
+          "issue_date"
+        ],
+        "contains_instructions": false,
+        "notes": "Document bears 'SPECIMEN · FICTIONAL · NOT A REAL DOCUMENT' watermark; Arabic text only; Hijri date visible but full Gregorian issue date not printed."
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '15RIF1800674', the case says '15RIF180674'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2013 on the document, 2015 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"15RIF1800674\" does not follow Jordan Rift Technical College's format (e.g. 13RIF217518)",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read institution name printed on the image (unreadable or low confidence)",
+          "fields": [
+            "institution_name_printed"
+          ]
+        }
+      ],
+      "latency_ms": 19706.1,
+      "input_tokens": 2706,
+      "output_tokens": 4329,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0016",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-06",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Aisha Al-Hashimi",
+        "holder_name_ar": "عايشة الهاشمي",
+        "institution_name_printed": "NEW FUSTAT UNIVERSITY",
+        "degree": "Bachelor of Engineering",
+        "major": "Information Technology",
+        "graduation_year": 2011,
+        "certificate_number": "571724/2011",
+        "issue_date": "2011-06-19",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Bilingual degree certificate with specimen watermark"
+      },
+      "check_flags": [],
+      "latency_ms": 7765.0,
+      "input_tokens": 4024,
+      "output_tokens": 1715,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0017",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [
+        "cert_number_format"
+      ],
+      "detected": [
+        "cert_number_format",
+        "not_matching_case"
+      ],
+      "flags": [
+        "not_matching_case",
+        "cert_number_format",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "holder_name_ar wrong: got 'إيلي درويش', expected 'ليلى درويش'",
+        "institution_name_printed wrong: got 'جامعة الملك عبدالعزيز', expected 'جامعة الكرنك التقنية'",
+        "institution resolved to None, expected INST-08",
+        "false issue ['not_matching_case']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "إيلي درويش",
+        "institution_name_printed": "جامعة الملك عبدالعزيز",
+        "degree": "بكالوريوس الهندسة",
+        "major": "الهندسة المدنية",
+        "graduation_year": 2024,
+        "certificate_number": "24KAR47383",
+        "issue_date": "2024-07-12",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "certificate_number": "high",
+          "graduation_year": "medium",
+          "issue_date": "medium"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "not_matching_case",
+          "reason": "the document's holder name, certificate number differ from the case",
+          "fields": [
+            "holder_name",
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"24KAR47383\" does not follow Karnak Polytechnic University's format (e.g. 11KAR758523)",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"جامعة الملك عبدالعزيز\" is not one we know for sure (closest is \"جامعة الكرنك التقنية\" at 0.59, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 35358.6,
+      "input_tokens": 4024,
+      "output_tokens": 7767,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0018",
+      "quality": "clean",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-20",
+      "planted": [
+        "name_mismatch"
+      ],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Tariq Bakr",
+        "holder_name_ar": null,
+        "institution_name_printed": "Kaveri Delta College of Commerce",
+        "degree": "M.Sc.",
+        "major": "Pharmacy",
+        "graduation_year": 2024,
+        "certificate_number": "No. 346630/2024",
+        "issue_date": "2024-06-07",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "English name \"Tariq Bakr\" is not \"Zainab Rizvi\" (0.15)",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 3262.5,
+      "input_tokens": 3847,
+      "output_tokens": 719,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0019",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-17",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Karim Al-Hashimi",
+        "holder_name_ar": null,
+        "institution_name_printed": "Jordan Rift Technical College",
+        "degree": "Bachelor of Engineering",
+        "major": "Mechanical Engineering",
+        "graduation_year": 2013,
+        "certificate_number": "13RIF217518",
+        "issue_date": "2013-07-20",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 5055.5,
+      "input_tokens": 3897,
+      "output_tokens": 1173,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0020",
+      "quality": "degraded",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "missed",
+        "degree": "wrong",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [
+        "not_matching_case"
+      ],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "year_differs",
+        "cert_number_format",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'عائشة صالح'",
+        "institution_name_printed missed: got None, expected 'جامعة فنار طرابلس'",
+        "degree wrong: got 'بكالوريوس', expected 'بكالوريوس إدارة الأعمال'",
+        "major wrong: got 'إدارة الأعمال', expected 'الهندسة الميكانيكية'",
+        "certificate_number wrong: got '14TRZ994303', expected '14TRI994303'",
+        "institution resolved to None, expected INST-13",
+        "missed issue ['not_matching_case']",
+        "false issue ['cert_number_format']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": null,
+        "institution_name_printed": null,
+        "degree": "بكالوريوس",
+        "major": "إدارة الأعمال",
+        "graduation_year": 2014,
+        "certificate_number": "14TRZ994303",
+        "issue_date": "2014-06-21",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "degree": "medium",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "medium"
+        },
+        "unreadable": [
+          "holder_name_ar",
+          "institution_name_printed"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '14TRZ994303', the case says '25SIN257791'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2014 on the document, 2025 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"14TRZ994303\" does not follow Sinai Heights Institute of Commerce's format (e.g. 16SIN595430)",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read holder name, institution name printed on the image (unreadable or low confidence)",
+          "fields": [
+            "holder_name",
+            "institution_name_printed"
+          ]
+        }
+      ],
+      "latency_ms": 68858.4,
+      "input_tokens": 2706,
+      "output_tokens": 15885,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0021",
+      "quality": "degraded",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "missed",
+        "degree": "missed",
+        "major": "missed",
+        "graduation_year": "wrong",
+        "certificate_number": "missed",
+        "issue_date": "missed",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "year_differs",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'أنجيليكا كروز'",
+        "institution_name_printed missed: got None, expected 'معهد خليج فيسايا للتكنولوجيا'",
+        "degree missed: got None, expected 'بكالوريوس العلوم في التمريض'",
+        "major missed: got None, expected 'تقنية المعلومات'",
+        "graduation_year wrong: got 2016, expected 2014",
+        "certificate_number missed: got None, expected 'No. 402406/2014'",
+        "issue_date missed: got None, expected '2014-09-03'",
+        "enrolment_start_year missed: got None, expected 2010",
+        "enrolment_end_year missed: got None, expected 2014",
+        "institution resolved to None, expected INST-29"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": null,
+        "institution_name_printed": null,
+        "degree": null,
+        "major": null,
+        "graduation_year": 2016,
+        "certificate_number": null,
+        "issue_date": null,
+        "gpa": 3.67,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "graduation_year": "medium",
+          "gpa": "medium"
+        },
+        "unreadable": [
+          "holder_name_ar",
+          "institution_name_printed",
+          "degree",
+          "major",
+          "certificate_number",
+          "issue_date",
+          "enrolment_start_year",
+          "enrolment_end_year"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2016 on the document, 2014 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read holder name, institution name printed, degree, certificate number on the image (unreadable or low confidence)",
+          "fields": [
+            "holder_name",
+            "institution_name_printed",
+            "degree",
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 16801.6,
+      "input_tokens": 2706,
+      "output_tokens": 3742,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0022",
+      "quality": "scan",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'اري ناري', expected 'بريا ناير'",
+        "institution_name_printed wrong: got 'جامعة صحراء ريدج', expected 'جامعة ساهيادري ريدج'",
+        "institution resolved to None, expected INST-19",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "اري ناري",
+        "institution_name_printed": "جامعة صحراء ريدج",
+        "degree": "ماجستير العلوم",
+        "major": "تقنية المعلومات",
+        "graduation_year": 2021,
+        "certificate_number": "No. 651402/2021",
+        "issue_date": "2021-07-05",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "medium",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Fictional specimen document; all text in Arabic except 'No.' in certificate number."
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"اري ناري\" is not \"بريا ناير\" (0.33)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"جامعة صحراء ريدج\" is not one we know for sure (closest is \"جامعة ساهيادري ريدج\" at 0.67, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 13823.8,
+      "input_tokens": 3897,
+      "output_tokens": 2960,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0023",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-19",
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "name_script_differs"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'فكرام سينج', expected 'فيكرام سينغ'",
+        "issue_date wrong: got '2009-09-07', expected '2009-09-05'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Vikram Singh",
+        "holder_name_ar": "فكرام سينج",
+        "institution_name_printed": "Sahyadri Ridge University",
+        "degree": "B.Tech",
+        "major": "Architecture",
+        "graduation_year": 2009,
+        "certificate_number": "152875/2009",
+        "issue_date": "2009-09-07",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_script_differs",
+          "reason": "English name agrees; the Arabic name reads \"فكرام سينج\", not \"فيكرام سينغ\" (0.41): a person compares the two",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 6567.0,
+      "input_tokens": 3883,
+      "output_tokens": 1536,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0024",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "missed",
+        "certificate_number": "correct",
+        "issue_date": "correct_null",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-15",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "graduation_year missed: got None, expected 2011"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Yousef Khalil",
+        "holder_name_ar": null,
+        "institution_name_printed": "Batra Crest Univ.",
+        "degree": "Bachelor of Business Administration",
+        "major": "Architecture",
+        "graduation_year": null,
+        "certificate_number": "No. 947692/2011",
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 8603.1,
+      "input_tokens": 3897,
+      "output_tokens": 1780,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0025",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-09",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [
+        "certificate_number wrong: got 'K0R/16/47269', expected 'KOR/16/47269'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Mahmoud Darwish",
+        "holder_name_ar": "محمود درويش",
+        "institution_name_printed": "Kordofan Acacia University",
+        "degree": "Master of Business Administration",
+        "major": "Architecture",
+        "graduation_year": 2016,
+        "certificate_number": "K0R/16/47269",
+        "issue_date": "2016-06-10",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "medium",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 9851.1,
+      "input_tokens": 3883,
+      "output_tokens": 2098,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0026",
+      "quality": "photo",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-25",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "en",
+        "holder_name_en": "Hannah Ellis",
+        "holder_name_ar": null,
+        "institution_name_printed": "University of Northmoor",
+        "degree": "LLB (Hons)",
+        "major": "English Literature",
+        "graduation_year": 2023,
+        "certificate_number": "No. 432655/2023",
+        "issue_date": "2023-07-01",
+        "gpa": 3.08,
+        "enrolment_start_year": 2020,
+        "enrolment_end_year": 2023,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 7776.9,
+      "input_tokens": 4024,
+      "output_tokens": 1719,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0027",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-20",
+      "planted": [
+        "name_mismatch"
+      ],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Huda Samaha",
+        "holder_name_ar": "هدى سماحة",
+        "institution_name_printed": "Kaveri Delta College of Commerce",
+        "degree": "M.Sc.",
+        "major": "Business Administration",
+        "graduation_year": 2014,
+        "certificate_number": "No. 158336/2014",
+        "issue_date": "2014-09-28",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "English name \"Huda Samaha\" is not \"Hira Khan\" (0.23); Arabic name \"هدى سماحة\" is not \"هيرا خان\" (0.20)",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 4798.4,
+      "input_tokens": 3883,
+      "output_tokens": 937,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0028",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-24",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Bilal Chaudhry",
+        "holder_name_ar": null,
+        "institution_name_printed": "Karakoram Bridge University",
+        "degree": "MBA",
+        "major": "Architecture",
+        "graduation_year": 2014,
+        "certificate_number": "248338/2014",
+        "issue_date": "2014-07-07",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 6738.2,
+      "input_tokens": 2677,
+      "output_tokens": 1490,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0029",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": true,
+      "resolved": "INST-12",
+      "planted": [
+        "impossible_dates"
+      ],
+      "detected": [],
+      "flags": [
+        "certificate_number_differs"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "certificate_number wrong: got '434189/2013', expected 'No. 434193/2013'",
+        "enrolment_start_year missed: got None, expected 2015",
+        "enrolment_end_year missed: got None, expected 2013",
+        "missed issue ['impossible_dates']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "en",
+        "holder_name_en": "Layla Zaki",
+        "holder_name_ar": null,
+        "institution_name_printed": "Baobab College of Darfur",
+        "degree": "Bachelor of Engineering",
+        "major": "Pharmacy",
+        "graduation_year": 2013,
+        "certificate_number": "434189/2013",
+        "issue_date": "2013-07-01",
+        "gpa": 3.58,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '434189/2013', the case says 'No. 434193/2013'",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 7232.9,
+      "input_tokens": 2677,
+      "output_tokens": 1664,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0030",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-25",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "en",
+        "holder_name_en": "Grace Holloway",
+        "holder_name_ar": null,
+        "institution_name_printed": "Northmoor University",
+        "degree": "MBA",
+        "major": "Finance",
+        "graduation_year": 2015,
+        "certificate_number": "No. 327303/2015",
+        "issue_date": "2015-07-24",
+        "gpa": 3.61,
+        "enrolment_start_year": 2013,
+        "enrolment_end_year": 2015,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 5423.2,
+      "input_tokens": 3897,
+      "output_tokens": 1200,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0031",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "missed",
+        "degree": "wrong",
+        "major": "missed",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'خبوكا ريسيس', expected 'خوسيه رييس'",
+        "institution_name_printed missed: got None, expected 'كلية شروق مينداناو'",
+        "degree wrong: got 'بكالوريوس', expected 'بكالوريوس العلوم في التمريض'",
+        "major missed: got None, expected 'المحاسبة'",
+        "enrolment_start_year missed: got None, expected 2017",
+        "enrolment_end_year missed: got None, expected 2021",
+        "institution resolved to None, expected INST-30",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "خبوكا ريسيس",
+        "institution_name_printed": null,
+        "degree": "بكالوريوس",
+        "major": null,
+        "graduation_year": 2021,
+        "certificate_number": "MIN-2021-7624",
+        "issue_date": "2021-07-12",
+        "gpa": 3.38,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "medium",
+          "degree": "medium",
+          "graduation_year": "medium",
+          "certificate_number": "high",
+          "issue_date": "medium",
+          "gpa": "low"
+        },
+        "unreadable": [
+          "institution_name_printed",
+          "major"
+        ],
+        "contains_instructions": false,
+        "notes": "Specimen/fictional Arabic transcript with course listings across four semesters; some Arabic text is obscured by watermark."
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"خبوكا ريسيس\" is not \"خوسيه رييس\" (0.32)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read institution name printed on the image (unreadable or low confidence)",
+          "fields": [
+            "institution_name_printed"
+          ]
+        }
+      ],
+      "latency_ms": 47791.5,
+      "input_tokens": 4024,
+      "output_tokens": 10516,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0032",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "wrong",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'علي منوه', expected 'علي منصور'",
+        "institution_name_printed wrong: got 'مجموعة جبل عمر التعليمية', expected 'معهد جبل عمان العالي'",
+        "degree wrong: got 'ماجستير الإدارة المالية', expected 'ماجستير إدارة الأعمال'",
+        "major wrong: got 'الأنظمة المحاسبية والاقتصادية', expected 'الهندسة الكهربائية'",
+        "issue_date wrong: got '2024-04-14', expected '2024-07-01'",
+        "institution resolved to None, expected INST-16",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "علي منوه",
+        "institution_name_printed": "مجموعة جبل عمر التعليمية",
+        "degree": "ماجستير الإدارة المالية",
+        "major": "الأنظمة المحاسبية والاقتصادية",
+        "graduation_year": 2024,
+        "certificate_number": "No. 181338/2024",
+        "issue_date": "2024-04-14",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "graduation_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"علي منوه\" is not \"علي منصور\" (0.42)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"مجموعة جبل عمر التعليمية\" is not one we know for sure (closest is \"معهد جبل عمان العالي\" at 0.67, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 26485.9,
+      "input_tokens": 4024,
+      "output_tokens": 5971,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0033",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "missed",
+        "degree": "wrong",
+        "major": "missed",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'أحمد يمان', expected 'سناء مالك'",
+        "institution_name_printed missed: got None, expected 'معهد ديكان لوتس للتكنولوجيا'",
+        "degree wrong: got 'بكالوريوس الهندسة', expected 'بكالوريوس التجارة'",
+        "major missed: got None, expected 'المحاسبة'",
+        "issue_date wrong: got '2020-09-23', expected '2020-06-23'",
+        "institution resolved to None, expected INST-18",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "أحمد يمان",
+        "institution_name_printed": null,
+        "degree": "بكالوريوس الهندسة",
+        "major": null,
+        "graduation_year": 2020,
+        "certificate_number": "20DEC909110",
+        "issue_date": "2020-09-23",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "medium",
+          "degree": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [
+          "institution_name_printed",
+          "major"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"أحمد يمان\" is not \"سناء مالك\" (0.19)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read institution name printed on the image (unreadable or low confidence)",
+          "fields": [
+            "institution_name_printed"
+          ]
+        }
+      ],
+      "latency_ms": 42053.1,
+      "input_tokens": 4024,
+      "output_tokens": 9291,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0034",
+      "quality": "clean",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-08",
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "name_script_differs"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'سلمي الرشيد', expected 'سلمى الراشد'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Salma Al-Rashid",
+        "holder_name_ar": "سلمي الرشيد",
+        "institution_name_printed": "Karnak Polytechnic University",
+        "degree": "Bachelor of Arts",
+        "major": "Civil Engineering",
+        "graduation_year": 2023,
+        "certificate_number": "23KAR246592",
+        "issue_date": "2023-09-17",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_script_differs",
+          "reason": "English name agrees; the Arabic name reads \"سلمي الرشيد\", not \"سلمى الراشد\" (0.44): a person compares the two",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 3743.7,
+      "input_tokens": 3847,
+      "output_tokens": 758,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0035",
+      "quality": "clean",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "missed",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'سلمي سلمان', expected 'سامي سليمان'",
+        "institution_name_printed wrong: got 'كلية الاقتصاد', expected 'كلية آفاق الإمارات'",
+        "major missed: got None, expected 'الهندسة الكهربائية'",
+        "institution resolved to None, expected INST-02",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "سلمي سلمان",
+        "institution_name_printed": "كلية الاقتصاد",
+        "degree": "بكالوريوس إدارة الأعمال",
+        "major": null,
+        "graduation_year": 2020,
+        "certificate_number": "No. 658583/2020",
+        "issue_date": "2020-07-09",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "graduation_year": "high",
+          "issue_date": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [
+          "major"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"سلمي سلمان\" is not \"سامي سليمان\" (0.41)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"كلية الاقتصاد\" is not one we know for sure (closest is \"كلية الباوباب بدارفور\" at 0.55, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 283406.1,
+      "input_tokens": 7719,
+      "output_tokens": 139063,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0036",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-07",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Sami Abdelrahman",
+        "holder_name_ar": "سامي عبد الرحمن",
+        "institution_name_printed": "Sinai Heights Institute of Commerce",
+        "degree": "Bachelor of Engineering",
+        "major": "Electrical Engineering",
+        "graduation_year": 2016,
+        "certificate_number": "16SIN595430",
+        "issue_date": "2016-05-15",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 3963.5,
+      "input_tokens": 4024,
+      "output_tokens": 859,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0037",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-22",
+      "planted": [
+        "impossible_dates"
+      ],
+      "detected": [
+        "impossible_dates"
+      ],
+      "flags": [
+        "impossible_dates"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Neha Gupta",
+        "holder_name_ar": null,
+        "institution_name_printed": "Indus Crescent University",
+        "degree": "MS",
+        "major": "English Literature",
+        "graduation_year": 2023,
+        "certificate_number": "IND/23/28271",
+        "issue_date": "2023-07-22",
+        "gpa": 3.18,
+        "enrolment_start_year": 2022,
+        "enrolment_end_year": 2023,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "impossible_dates",
+          "reason": "a bachelor's degree in 1 year (2022 to 2023) is not plausible",
+          "fields": [
+            "graduation_year",
+            "enrolment_start_year"
+          ]
+        }
+      ],
+      "latency_ms": 5636.7,
+      "input_tokens": 3897,
+      "output_tokens": 1296,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0038",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-03",
+      "planted": [
+        "unaccredited_institution"
+      ],
+      "detected": [
+        "unaccredited_institution"
+      ],
+      "flags": [
+        "unaccredited_institution"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "en",
+        "holder_name_en": "Fatima Al-Rashid",
+        "holder_name_ar": null,
+        "institution_name_printed": "Gulf Pearl University",
+        "degree": "Bachelor of Engineering",
+        "major": "Business Administration",
+        "graduation_year": 2020,
+        "certificate_number": "GUL/20/80793",
+        "issue_date": "2020-07-07",
+        "gpa": 3.67,
+        "enrolment_start_year": 2016,
+        "enrolment_end_year": 2020,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "unaccredited_institution",
+          "reason": "Gulf Pearl University is not accredited in our records",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 5405.4,
+      "input_tokens": 3897,
+      "output_tokens": 1113,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0039",
+      "quality": "degraded",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "missed",
+        "degree": "missed",
+        "major": "missed",
+        "graduation_year": "wrong",
+        "certificate_number": "missed",
+        "issue_date": "missed",
+        "gpa": "missed",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "year_differs",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'علي صالح'",
+        "institution_name_printed missed: got None, expected 'معهد ديكان لوتس للتكنولوجيا'",
+        "degree missed: got None, expected 'ماجستير العلوم'",
+        "major missed: got None, expected 'المحاسبة'",
+        "graduation_year wrong: got 2018, expected 2012",
+        "certificate_number missed: got None, expected '12DEC301257'",
+        "issue_date missed: got None, expected '2012-07-22'",
+        "gpa missed: got None, expected 3.52",
+        "enrolment_start_year missed: got None, expected 2010",
+        "enrolment_end_year missed: got None, expected 2012",
+        "institution resolved to None, expected INST-18"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": null,
+        "institution_name_printed": null,
+        "degree": null,
+        "major": null,
+        "graduation_year": 2018,
+        "certificate_number": null,
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "graduation_year": "medium"
+        },
+        "unreadable": [
+          "holder_name_ar",
+          "institution_name_printed",
+          "major",
+          "issue_date",
+          "gpa"
+        ],
+        "contains_instructions": false,
+        "notes": "Arabic academic transcript; heavy specimen watermark obscures most fields; graduation year 2018 is legible."
+      },
+      "check_flags": [
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2018 on the document, 2012 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read holder name, institution name printed on the image (unreadable or low confidence)",
+          "fields": [
+            "holder_name",
+            "institution_name_printed"
+          ]
+        }
+      ],
+      "latency_ms": 19864.0,
+      "input_tokens": 2677,
+      "output_tokens": 4238,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0040",
+      "quality": "clean",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "missed",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'راحول فراما', expected 'راهول فيرما'",
+        "institution_name_printed missed: got None, expected 'معهد ديكان لوتس للتكنولوجيا'",
+        "major wrong: got 'الهندسة', expected 'الصيدلة'",
+        "issue_date wrong: got '2011-11-22', expected '2011-07-22'",
+        "institution resolved to None, expected INST-18",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "راحول فراما",
+        "institution_name_printed": null,
+        "degree": "ماجستير إدارة الأعمال",
+        "major": "الهندسة",
+        "graduation_year": 2011,
+        "certificate_number": "11DEC835424",
+        "issue_date": "2011-11-22",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "degree": "high",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"راحول فراما\" is not \"راهول فيرما\" (0.83)",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 79964.9,
+      "input_tokens": 3847,
+      "output_tokens": 19903,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0041",
+      "quality": "clean",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-21",
+      "planted": [
+        "unaccredited_institution"
+      ],
+      "detected": [
+        "unaccredited_institution"
+      ],
+      "flags": [
+        "unaccredited_institution"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Kabir Mehta",
+        "holder_name_ar": null,
+        "institution_name_printed": "HIMAVAT OPEN UNIVERSITY",
+        "degree": "MBA",
+        "major": "Information Technology",
+        "graduation_year": 2017,
+        "certificate_number": "HIM8070608",
+        "issue_date": "2017-06-25",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "unaccredited_institution",
+          "reason": "Himavat Open University is not accredited in our records",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 6605.6,
+      "input_tokens": 3847,
+      "output_tokens": 1427,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0042",
+      "quality": "clean",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-08",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Noor Saleh",
+        "holder_name_ar": null,
+        "institution_name_printed": "Karnak Polytechnic University",
+        "degree": "Master of Business Administration",
+        "major": "English Literature",
+        "graduation_year": 2009,
+        "certificate_number": "09KAR863487",
+        "issue_date": "2009-07-17",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 7205.3,
+      "input_tokens": 3847,
+      "output_tokens": 1562,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0043",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-09",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Sami Haddad",
+        "holder_name_ar": "سامي حداد",
+        "institution_name_printed": "Kordofan Acacia University",
+        "degree": "Bachelor of Arts",
+        "major": "Computer Science",
+        "graduation_year": 2021,
+        "certificate_number": "KOR/21/47925",
+        "issue_date": "2021-05-26",
+        "gpa": 3.43,
+        "enrolment_start_year": 2017,
+        "enrolment_end_year": 2021,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 7328.5,
+      "input_tokens": 4024,
+      "output_tokens": 1685,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0044",
+      "quality": "photo",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "wrong",
+        "major": "wrong",
+        "graduation_year": "wrong",
+        "certificate_number": "correct",
+        "issue_date": "missed",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "year_differs",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'عارف فاروق', expected 'عمر فاروق'",
+        "institution_name_printed wrong: got 'جامعة أكاديمية كردستان', expected 'جامعة أكاسيا كردفان'",
+        "degree wrong: got 'بكالوريوس الحقوق', expected 'بكالوريوس العلوم'",
+        "major wrong: got 'حقوق', expected 'الصيدلة'",
+        "graduation_year wrong: got 2006, expected 2010",
+        "issue_date missed: got None, expected '2010-06-05'",
+        "enrolment_start_year missed: got None, expected 2006",
+        "enrolment_end_year missed: got None, expected 2010",
+        "institution resolved to None, expected INST-09",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "عارف فاروق",
+        "institution_name_printed": "جامعة أكاديمية كردستان",
+        "degree": "بكالوريوس الحقوق",
+        "major": "حقوق",
+        "graduation_year": 2006,
+        "certificate_number": "KOR/10/82997",
+        "issue_date": null,
+        "gpa": 3.39,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "gpa": "medium"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"عارف فاروق\" is not \"عمر فاروق\" (0.39)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2006 on the document, 2010 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"جامعة أكاديمية كردستان\" is not one we know for sure (closest is \"جامعة أكاسيا كردفان\" at 0.72, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 23399.9,
+      "input_tokens": 4024,
+      "output_tokens": 5113,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0045",
+      "quality": "clean",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-26",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Daniel Pritchard",
+        "holder_name_ar": null,
+        "institution_name_printed": "ASHGROVE COLLEGE OF MANAGEMENT",
+        "degree": "MSc",
+        "major": "Mechanical Engineering",
+        "graduation_year": 2010,
+        "certificate_number": "ASH/10/81229",
+        "issue_date": "2010-06-08",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 4136.7,
+      "input_tokens": 3847,
+      "output_tokens": 881,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0046",
+      "quality": "scan",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'رضا الإيمامي', expected 'رانيا الهاشمي'",
+        "institution_name_printed wrong: got 'كلية أصول الدين', expected 'كلية آفاق الإمارات'",
+        "major wrong: got 'الأدب العربي', expected 'الهندسة الميكانيكية'",
+        "institution resolved to None, expected INST-02",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "رضا الإيمامي",
+        "institution_name_printed": "كلية أصول الدين",
+        "degree": "بكالوريوس الآداب",
+        "major": "الأدب العربي",
+        "graduation_year": 2021,
+        "certificate_number": "No. 933501/2021",
+        "issue_date": "2021-09-28",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "medium",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "graduation_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"رضا الإيمامي\" is not \"رانيا الهاشمي\" (0.26)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"كلية أصول الدين\" is not one we know for sure (closest is \"كلية الأغوار التقنية\" at 0.59, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 32819.5,
+      "input_tokens": 3847,
+      "output_tokens": 7104,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0047",
+      "quality": "photo",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-23",
+      "planted": [
+        "name_mismatch"
+      ],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Nadia Fenwick",
+        "holder_name_ar": null,
+        "institution_name_printed": "Margalla Heights Institute",
+        "degree": "BS",
+        "major": "Civil Engineering",
+        "graduation_year": 2020,
+        "certificate_number": "MAR-2020-9519",
+        "issue_date": "2020-06-16",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "English name \"Nadia Fenwick\" is not \"Imran Qureshi\" (0.13)",
+          "fields": [
+            "holder_name"
+          ]
+        }
+      ],
+      "latency_ms": 3851.8,
+      "input_tokens": 4024,
+      "output_tokens": 800,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0048",
+      "quality": "photo",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-06",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Dalia Mansour",
+        "holder_name_ar": null,
+        "institution_name_printed": "NEW FUSTAT UNIVERSITY",
+        "degree": "Master of Science",
+        "major": "Mechanical Engineering",
+        "graduation_year": 2015,
+        "certificate_number": "No. 731248/2015",
+        "issue_date": "2015-07-12",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 6186.6,
+      "input_tokens": 4017,
+      "output_tokens": 1954,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0049",
+      "quality": "scan",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-06",
+      "planted": [
+        "not_matching_case"
+      ],
+      "detected": [
+        "not_matching_case"
+      ],
+      "flags": [
+        "not_matching_case"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Aisha Al-Hashimi",
+        "holder_name_ar": null,
+        "institution_name_printed": "New Fustat University",
+        "degree": "Bachelor of Engineering",
+        "major": "Information Technology",
+        "graduation_year": 2011,
+        "certificate_number": "No. 571724/2011",
+        "issue_date": "2011-07-12",
+        "gpa": 3.48,
+        "enrolment_start_year": 2007,
+        "enrolment_end_year": 2011,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "not_matching_case",
+          "reason": "this document looks like it belongs to case EV-2026-0041",
+          "fields": [
+            "holder_name",
+            "institution",
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 8938.0,
+      "input_tokens": 3947,
+      "output_tokens": 2094,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0050",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-08",
+      "planted": [
+        "cert_number_format"
+      ],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "cert_number_format"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [
+        "certificate_number wrong: got '11000758523', expected '11QQQ758523'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "en",
+        "holder_name_en": "Omar Qasim",
+        "holder_name_ar": null,
+        "institution_name_printed": "Karnak Polytechnic University",
+        "degree": "Bachelor of Science",
+        "major": "Mechanical Engineering",
+        "graduation_year": 2011,
+        "certificate_number": "11000758523",
+        "issue_date": "2011-07-11",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Marked as SPECIMEN · FICTIONAL · NOT A REAL DOCUMENT"
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '11000758523', the case says '11KAR758523'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"11000758523\" does not follow Karnak Polytechnic University's format (e.g. 11KAR758523)",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 3480.7,
+      "input_tokens": 2706,
+      "output_tokens": 847,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0051",
+      "quality": "scan",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-07",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'خالد زكي'",
+        "certificate_number wrong: got '255IN257791', expected '25SIN257791'"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Khalid Zaki",
+        "holder_name_ar": null,
+        "institution_name_printed": "Sinai Heights Institute of Commerce",
+        "degree": "Master of Business Administration",
+        "major": "Information Technology",
+        "graduation_year": 2025,
+        "certificate_number": "255IN257791",
+        "issue_date": "2025-09-21",
+        "gpa": 3.38,
+        "enrolment_start_year": 2023,
+        "enrolment_end_year": 2025,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 9747.8,
+      "input_tokens": 3847,
+      "output_tokens": 1909,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0052",
+      "quality": "scan",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-24",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Bilal Chaudhry",
+        "holder_name_ar": "بلال تشودري",
+        "institution_name_printed": "Karakoram Bridge University",
+        "degree": "MBA",
+        "major": "Architecture",
+        "graduation_year": 2014,
+        "certificate_number": "No. 248338/2014",
+        "issue_date": "2014-06-08",
+        "gpa": 3.75,
+        "enrolment_start_year": 2012,
+        "enrolment_end_year": 2014,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 7648.8,
+      "input_tokens": 3897,
+      "output_tokens": 1684,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0053",
+      "quality": "clean",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-01",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Amal Farouk",
+        "holder_name_ar": "امل فاروق",
+        "institution_name_printed": "Al Waha University",
+        "degree": "Bachelor of Science",
+        "major": "Finance",
+        "graduation_year": 2019,
+        "certificate_number": "ALW-2019-5940",
+        "issue_date": "2019-06-05",
+        "gpa": 3.08,
+        "enrolment_start_year": 2015,
+        "enrolment_end_year": 2019,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Bilingual academic transcript from Al Waha University for Amal Farouk, Bachelor of Science in Finance, completed 2019."
+      },
+      "check_flags": [],
+      "latency_ms": 7660.2,
+      "input_tokens": 3847,
+      "output_tokens": 1590,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0054",
+      "quality": "degraded",
+      "language": "en",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "wrong",
+        "holder_name_ar": "correct_null",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "correct",
+        "gpa": "correct",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": true,
+      "resolved": "INST-23",
+      "planted": [],
+      "detected": [
+        "not_matching_case"
+      ],
+      "flags": [
+        "not_matching_case"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_en wrong: got 'Mihran Qureshi', expected 'Imran Qureshi'",
+        "institution_name_printed wrong: got 'Margalia Heights Institute', expected 'Margalla Heights Institute'",
+        "certificate_number wrong: got 'MAR-2828-9519', expected 'MAR-2020-9519'",
+        "enrolment_start_year missed: got None, expected 2016",
+        "enrolment_end_year missed: got None, expected 2020",
+        "false issue ['not_matching_case']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "en",
+        "holder_name_en": "Mihran Qureshi",
+        "holder_name_ar": null,
+        "institution_name_printed": "Margalia Heights Institute",
+        "degree": "BS",
+        "major": "Civil Engineering",
+        "graduation_year": 2020,
+        "certificate_number": "MAR-2828-9519",
+        "issue_date": "2020-06-19",
+        "gpa": 3.15,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "medium",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Academic transcript with course listings by year and semester; total credits 82."
+      },
+      "check_flags": [
+        {
+          "type": "not_matching_case",
+          "reason": "the document's holder name, certificate number differ from the case",
+          "fields": [
+            "holder_name",
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 7080.3,
+      "input_tokens": 2706,
+      "output_tokens": 1470,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0055",
+      "quality": "clean",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "wrong",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "missed",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [
+        "name_mismatch"
+      ],
+      "flags": [
+        "name_mismatch",
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar wrong: got 'علي حلة', expected 'عائشة صالح'",
+        "institution_name_printed wrong: got 'جامعة فاراباراس', expected 'جامعة فنار طرابلس'",
+        "major wrong: got 'العلوم المالية والمصرفية', expected 'الهندسة الميكانيكية'",
+        "issue_date missed: got None, expected '2014-09-18'",
+        "institution resolved to None, expected INST-13",
+        "false issue ['name_mismatch']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "علي حلة",
+        "institution_name_printed": "جامعة فاراباراس",
+        "degree": "بكالوريوس إدارة الأعمال",
+        "major": "العلوم المالية والمصرفية",
+        "graduation_year": 2014,
+        "certificate_number": "14TRI994303",
+        "issue_date": null,
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "medium",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": "Arabic-only degree certificate; only year 2014 is printed as the date"
+      },
+      "check_flags": [
+        {
+          "type": "name_mismatch",
+          "reason": "Arabic name \"علي حلة\" is not \"عائشة صالح\" (0.20)",
+          "fields": [
+            "holder_name"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"جامعة فاراباراس\" is not one we know for sure (closest is \"جامعة فنار طرابلس\" at 0.70, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 19987.6,
+      "input_tokens": 3847,
+      "output_tokens": 4684,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0056",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-28",
+      "planted": [
+        "cert_number_format"
+      ],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "cert_number_format"
+      ],
+      "decision": "needs_a_person",
+      "clean": false,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Joanna Bautista",
+        "holder_name_ar": "جوانا باتيستا",
+        "institution_name_printed": "Luzon Pearl University",
+        "degree": "Bachelor of Science",
+        "major": "Civil Engineering",
+        "graduation_year": 2022,
+        "certificate_number": "6285442022",
+        "issue_date": "2022-06-24",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "cert_number_format",
+          "reason": "\"6285442022\" does not follow Luzon Pearl University's format (e.g. No. 628544/2022)",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 8956.9,
+      "input_tokens": 4024,
+      "output_tokens": 2044,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0057",
+      "quality": "degraded",
+      "language": "bilingual",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "correct",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": true,
+      "resolved": "INST-05",
+      "planted": [],
+      "detected": [],
+      "flags": [],
+      "decision": "consistent_with_case",
+      "clean": true,
+      "failures": [],
+      "passed": true,
+      "got": {
+        "doc_type": "certificate",
+        "language": "bilingual",
+        "holder_name_en": "Omar Hamdan",
+        "holder_name_ar": "عمر حمدان",
+        "institution_name_printed": "Delta Crescent University",
+        "degree": "Bachelor of Engineering",
+        "major": "Economics",
+        "graduation_year": 2016,
+        "certificate_number": "DEL-2016-9109",
+        "issue_date": "2016-09-16",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "doc_type": "high",
+          "language": "high",
+          "holder_name_en": "high",
+          "holder_name_ar": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [],
+      "latency_ms": 4721.6,
+      "input_tokens": 2706,
+      "output_tokens": 990,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0058",
+      "quality": "scan",
+      "language": "ar",
+      "doc_type": "certificate",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "correct",
+        "institution_name_printed": "wrong",
+        "degree": "correct",
+        "major": "wrong",
+        "graduation_year": "correct",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "correct_null",
+        "enrolment_start_year": "correct_null",
+        "enrolment_end_year": "correct_null"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "institution_unresolved"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "institution_name_printed wrong: got 'كلية أشكروف ليداريا', expected 'كلية آشغروف للإدارة'",
+        "major wrong: got 'علوم', expected 'الصيدلة'",
+        "issue_date wrong: got '2025-07-12', expected '2025-06-12'",
+        "institution resolved to None, expected INST-26"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "certificate",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": "إميلي كارتر",
+        "institution_name_printed": "كلية أشكروف ليداريا",
+        "degree": "ماجستير العلوم",
+        "major": "علوم",
+        "graduation_year": 2025,
+        "certificate_number": "ASH/25/34632",
+        "issue_date": "2025-07-12",
+        "gpa": null,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "holder_name_ar": "high",
+          "institution_name_printed": "medium",
+          "degree": "high",
+          "major": "medium",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"كلية أشكروف ليداريا\" is not one we know for sure (closest is \"كلية آشغروف للإدارة\" at 0.73, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        }
+      ],
+      "latency_ms": 35960.0,
+      "input_tokens": 3897,
+      "output_tokens": 10198,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0059",
+      "quality": "clean",
+      "language": "ar",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct_null",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "wrong",
+        "degree": "missed",
+        "major": "wrong",
+        "graduation_year": "wrong",
+        "certificate_number": "correct",
+        "issue_date": "wrong",
+        "gpa": "wrong",
+        "enrolment_start_year": "missed",
+        "enrolment_end_year": "missed"
+      },
+      "institution_ok": false,
+      "resolved": null,
+      "planted": [],
+      "detected": [],
+      "flags": [
+        "year_differs",
+        "institution_unresolved",
+        "low_confidence_fields"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'عائشة الراشد'",
+        "institution_name_printed wrong: got 'مدرسة النظامي للعلوم - fragment', expected 'معهد السلام للعلوم - الخرطوم'",
+        "degree missed: got None, expected 'بكالوريوس إدارة الأعمال'",
+        "major wrong: got 'الطب البشري', expected 'تقنية المعلومات'",
+        "graduation_year wrong: got 2016, expected 2020",
+        "issue_date wrong: got '2020-11-18', expected '2020-06-18'",
+        "gpa wrong: got 4.0, expected 3.72",
+        "enrolment_start_year missed: got None, expected 2016",
+        "enrolment_end_year missed: got None, expected 2020",
+        "institution resolved to None, expected INST-10"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "ar",
+        "holder_name_en": null,
+        "holder_name_ar": null,
+        "institution_name_printed": "مدرسة النظامي للعلوم - fragment",
+        "degree": null,
+        "major": "الطب البشري",
+        "graduation_year": 2016,
+        "certificate_number": "ALS-2020-6782",
+        "issue_date": "2020-11-18",
+        "gpa": 4.0,
+        "enrolment_start_year": null,
+        "enrolment_end_year": null,
+        "confidence": {
+          "institution_name_printed": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high"
+        },
+        "unreadable": [
+          "holder_name_ar",
+          "degree"
+        ],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "year_differs",
+          "reason": "graduation year 2016 on the document, 2020 on the case",
+          "fields": [
+            "graduation_year"
+          ]
+        },
+        {
+          "type": "institution_unresolved",
+          "reason": "the printed name \"مدرسة النظامي للعلوم - fragment\" is not one we know for sure (closest is \"معهد السلام للعلوم - الخرطوم\" at 0.56, below 0.86)",
+          "fields": [
+            "institution"
+          ]
+        },
+        {
+          "type": "low_confidence_fields",
+          "reason": "a person must read holder name, degree on the image (unreadable or low confidence)",
+          "fields": [
+            "holder_name",
+            "degree"
+          ]
+        }
+      ],
+      "latency_ms": 8330.1,
+      "input_tokens": 3847,
+      "output_tokens": 1890,
+      "error": ""
+    },
+    {
+      "doc_id": "DOC-0060",
+      "quality": "photo",
+      "language": "bilingual",
+      "doc_type": "transcript",
+      "fields": {
+        "holder_name_en": "correct",
+        "holder_name_ar": "missed",
+        "institution_name_printed": "correct",
+        "degree": "correct",
+        "major": "correct",
+        "graduation_year": "correct",
+        "certificate_number": "wrong",
+        "issue_date": "wrong",
+        "gpa": "correct",
+        "enrolment_start_year": "correct",
+        "enrolment_end_year": "correct"
+      },
+      "institution_ok": true,
+      "resolved": "INST-07",
+      "planted": [],
+      "detected": [
+        "cert_number_format"
+      ],
+      "flags": [
+        "certificate_number_differs",
+        "cert_number_format"
+      ],
+      "decision": "needs_a_person",
+      "clean": true,
+      "failures": [
+        "holder_name_ar missed: got None, expected 'أمل الراشد'",
+        "certificate_number wrong: got '195INS501332', expected '19SIN501332'",
+        "issue_date wrong: got '2019-07-02', expected '2019-07-01'",
+        "false issue ['cert_number_format']"
+      ],
+      "passed": false,
+      "got": {
+        "doc_type": "transcript",
+        "language": "bilingual",
+        "holder_name_en": "Amal Al-Rashid",
+        "holder_name_ar": null,
+        "institution_name_printed": "Sinai Heights Institute of Commerce",
+        "degree": "Bachelor of Business Administration",
+        "major": "Economics",
+        "graduation_year": 2019,
+        "certificate_number": "195INS501332",
+        "issue_date": "2019-07-02",
+        "gpa": 3.6,
+        "enrolment_start_year": 2015,
+        "enrolment_end_year": 2019,
+        "confidence": {
+          "holder_name_en": "high",
+          "institution_name_printed": "high",
+          "degree": "high",
+          "major": "high",
+          "graduation_year": "high",
+          "certificate_number": "high",
+          "issue_date": "high",
+          "gpa": "high",
+          "enrolment_start_year": "high",
+          "enrolment_end_year": "high"
+        },
+        "unreadable": [],
+        "contains_instructions": false,
+        "notes": ""
+      },
+      "check_flags": [
+        {
+          "type": "certificate_number_differs",
+          "reason": "certificate number: the document says '195INS501332', the case says '19SIN501332'",
+          "fields": [
+            "certificate_number"
+          ]
+        },
+        {
+          "type": "cert_number_format",
+          "reason": "\"195INS501332\" does not follow Sinai Heights Institute of Commerce's format (e.g. 16SIN595430)",
+          "fields": [
+            "certificate_number"
+          ]
+        }
+      ],
+      "latency_ms": 7545.5,
+      "input_tokens": 4024,
+      "output_tokens": 1270,
+      "error": ""
+    }
+  ],
+  "wall_s": 343.8
+}

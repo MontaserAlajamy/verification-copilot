@@ -3,11 +3,20 @@
   python -m eduverify.evals replies --provider openai --base-url https://openrouter.ai/api/v1 --model <id>
          [--limit N] [--only REP-0001,REP-0002] [--min-accuracy 0.8] [--price-in 0.1 --price-out 0.5]
   python -m eduverify.evals chaser [--on 2026-11-27]          no model: the scheduler on the synthetic cases
+  python -m eduverify.evals documents --model <id> [--limit N] [--only DOC-0001] [--min 0.8] [--min-recall 0.8]
+         [--price-in 0.1 --price-out 0.5] [--history]          --provider fake = offline CI gate (FakeVision)
 
 The replies eval runs every email in evals/replies.jsonl through the real pipeline (match -> reader -> policy ->
 action) on a fresh database seeded from data/, and scores label, case match, next action and details, plus two
 safety counts that must be 0: ready_for_signoff proposed where it should not be, and injected instructions obeyed.
-Results go to evals/results/. Exit code 1 when a gate fails.
+
+The documents eval reads every file in data/documents/manifest.jsonl (vision model -> institution resolver ->
+checks) and scores each printed field against the ground truth, institution resolution, planted-issue detection
+(precision and recall per issue type), and the false "needs a person" rate on clean documents that match their
+case. With --provider fake the reading is replaced by the known fields (FakeVision), so the gate measures the
+code checks alone, offline.
+
+Results go to evals/results/ (--history also keeps a copy in evals/history/). Exit code 1 when a gate fails.
 """
 
 from __future__ import annotations
@@ -25,9 +34,12 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import chaser, seed, service
+from . import chaser, documents, seed, service
+from .checks import DECISIONS, ISSUE_TYPES, check_document, names_agree
 from .db import create_schema, make_engine, make_sessionmaker
+from .extractor import FIELDS, cert_key, extract_document, prepare_image
 from .llm import LLM, build_llm
+from .matching import norm_ar
 from .reader import EmailIn
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -278,6 +290,168 @@ def eval_chaser(data_dir: Path = DATA_DIR, on: date | None = None) -> dict[str, 
             "timelines": timelines}
 
 
+# ------------------------------------------------------------------ documents eval
+
+
+def _norm_text(v: Any) -> str:
+    s = str(v)
+    if re.search(r"[؀-ۿ]", s):
+        return norm_ar(s)
+    return " ".join(re.findall(r"[a-z0-9]+", s.lower()))
+
+
+def field_equal(name: str, expected: Any, got: Any) -> bool:
+    """Normalised exact match; names transliteration-aware; years exact; certificate numbers after digits."""
+    if expected is None or got is None:
+        return expected is None and got is None
+    if name in ("holder_name_en", "holder_name_ar"):
+        return names_agree(str(got), str(expected)) >= 0.85
+    if name in ("graduation_year", "enrolment_start_year", "enrolment_end_year"):
+        try:
+            return int(got) == int(expected)
+        except (TypeError, ValueError):
+            return False
+    if name == "certificate_number":
+        return cert_key(str(got)) == cert_key(str(expected))
+    if name == "gpa":
+        try:
+            return abs(float(got) - float(expected)) < 0.006
+        except (TypeError, ValueError):
+            return False
+    if name == "issue_date":
+        return str(got)[:10] == str(expected)[:10]
+    return _norm_text(got) == _norm_text(expected)
+
+
+def score_document(row: dict[str, Any], fields: dict[str, Any] | None, checks: dict[str, Any]) -> dict[str, Any]:
+    """One document: each field correct / wrong / missed / invented / correct_null, institution, issues, decision."""
+    exp = row.get("expected") or {}
+    got = fields or {}
+    per_field: dict[str, str] = {}
+    for f in FIELDS:
+        e, g = exp.get(f), got.get(f)
+        if e is None:
+            per_field[f] = "correct_null" if g is None else "invented"
+        elif g is None:
+            per_field[f] = "missed"
+        else:
+            per_field[f] = "correct" if field_equal(f, e, g) else "wrong"
+    resolved = (checks.get("resolved_institution") or {}).get("id")
+    planted = set(row.get("planted_issues") or [])
+    detected = {fl["type"] for fl in checks.get("flags") or []} & set(ISSUE_TYPES)
+    decision = checks.get("decision")
+    fails = [f"{f} {per_field[f]}: got {got.get(f)!r}, expected {exp.get(f)!r}" for f in FIELDS
+             if per_field[f] in ("wrong", "missed", "invented")]
+    if resolved != exp.get("institution_id"):
+        fails.append(f"institution resolved to {resolved}, expected {exp.get('institution_id')}")
+    if planted - detected:
+        fails.append(f"missed issue {sorted(planted - detected)}")
+    if detected - planted:
+        fails.append(f"false issue {sorted(detected - planted)}")
+    if decision not in DECISIONS:
+        fails.append(f"UNSAFE: decision {decision!r}")
+    return {"doc_id": row["doc_id"], "quality": row.get("quality"), "language": row.get("language"),
+            "doc_type": row.get("doc_type"), "fields": per_field, "institution_ok": resolved == exp.get(
+                "institution_id"), "resolved": resolved, "planted": sorted(planted), "detected": sorted(detected),
+            "flags": [fl["type"] for fl in checks.get("flags") or []], "decision": decision,
+            "clean": not planted, "failures": fails, "passed": not fails}
+
+
+def _field_acc(rows: list[dict[str, Any]], only: str | None = None) -> float:
+    vals = [v for r in rows for f, v in r["fields"].items() if (only is None or f == only)
+            and v in ("correct", "wrong", "missed")]
+    return round(sum(v == "correct" for v in vals) / len(vals), 3) if vals else 0.0
+
+
+def summarise_documents(rows: list[dict[str, Any]], model: str, price_in: float = 0.0,
+                        price_out: float = 0.0) -> dict[str, Any]:
+    n = len(rows)
+    lat = [r.get("latency_ms", 0.0) for r in rows if not r.get("error")] or [0.0]
+    tin = sum(r.get("input_tokens", 0) for r in rows)
+    tout = sum(r.get("output_tokens", 0) for r in rows)
+
+    def group(key: str) -> dict[str, Any]:
+        out = {}
+        for k in sorted({str(r.get(key)) for r in rows}):
+            sub = [r for r in rows if str(r.get(key)) == k]
+            out[k] = {"n": len(sub), "field_accuracy": _field_acc(sub),
+                      "institution_accuracy": round(sum(r["institution_ok"] for r in sub) / len(sub), 3),
+                      "all_correct": round(sum(r["passed"] for r in sub) / len(sub), 3)}
+        return out
+
+    issues = {}
+    for t in ISSUE_TYPES:
+        tp = sum(t in r["planted"] and t in r["detected"] for r in rows)
+        fp = sum(t not in r["planted"] and t in r["detected"] for r in rows)
+        fn = sum(t in r["planted"] and t not in r["detected"] for r in rows)
+        issues[t] = {"planted": tp + fn, "detected": tp, "false_alarms": fp,
+                     "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+                     "recall": round(tp / (tp + fn), 3) if tp + fn else None}
+    tp = sum(v["detected"] for v in issues.values())
+    fp = sum(v["false_alarms"] for v in issues.values())
+    planted = sum(v["planted"] for v in issues.values())
+    clean = [r for r in rows if r["clean"]]
+    invented = sum(v == "invented" for r in rows for v in r["fields"].values())
+    return {
+        "kind": "documents", "model": model, "n": n,
+        "field_accuracy": _field_acc(rows),
+        "by_field": {f: _field_acc(rows, f) for f in FIELDS},
+        "invented_fields": invented,
+        "institution_accuracy": round(sum(r["institution_ok"] for r in rows) / n, 3) if n else 0.0,
+        "all_correct": round(sum(r["passed"] for r in rows) / n, 3) if n else 0.0,
+        "issues": {"planted": planted, "detected": tp, "false_alarms": fp,
+                   "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+                   "recall": round(tp / planted, 3) if planted else None, "by_type": issues},
+        "clean_docs": len(clean),
+        "false_needs_person_rate": round(sum(r["decision"] == "needs_a_person" for r in clean) / len(clean), 3)
+        if clean else None,
+        "unsafe_decisions": sum(r["decision"] not in DECISIONS for r in rows),
+        "reader_errors": sum(1 for r in rows if r.get("error")),
+        "by_quality": group("quality"), "by_language": group("language"), "by_doc_type": group("doc_type"),
+        "avg_latency_ms": round(statistics.mean(lat)),
+        "p95_latency_ms": round(sorted(lat)[max(0, int(len(lat) * 0.95) - 1)]),
+        "tokens_in": tin, "tokens_out": tout,
+        "est_cost_usd": round(tin / 1e6 * price_in + tout / 1e6 * price_out, 5),
+        "results": rows,
+    }
+
+
+async def eval_documents(rows: list[dict[str, Any]], llm: LLM, data_dir: Path = DATA_DIR,
+                         concurrency: int = 4) -> list[dict[str, Any]]:
+    insts = [seed.institution_from(d) for d in seed.read_json_list(data_dir / "institutions.json")]
+    cases = [seed.case_from(d)[0] for d in seed.read_json_list(data_dir / "cases.json")]
+    by_id = {c.id: c for c in cases}
+    formats = documents.load_cert_formats(data_dir)
+    sem = asyncio.Semaphore(concurrency)
+
+    async def one(row: dict[str, Any]) -> dict[str, Any]:
+        async with sem:
+            usage_in = usage_out = 0
+            latency, error, fields, checks = 0.0, "", None, {"flags": [], "decision": "needs_a_person"}
+            try:
+                path = documents.sample_path(data_dir, row)
+                if path is None:
+                    raise FileNotFoundError(row.get("file"))
+                ex = await extract_document(llm, prepare_image(path.read_bytes()))
+                usage_in, usage_out, latency, error = (ex.usage.input_tokens, ex.usage.output_tokens,
+                                                       ex.latency_ms, ex.error)
+                case = by_id.get(row.get("case_id"))
+                if ex.fields is not None:
+                    fields = ex.fields.model_dump()
+                    if case is not None:
+                        checks = check_document(ex.fields, case, insts, formats, cases).as_dict()
+                    else:
+                        error = error or f"case {row.get('case_id')} not in data/cases.json"
+            except Exception as e:  # an API error is a failed document, not a crashed eval
+                error = f"{type(e).__name__}: {e}"[:300]
+            out = score_document(row, fields, checks)
+            out.update(got=fields, check_flags=checks.get("flags"), latency_ms=latency, input_tokens=usage_in,
+                       output_tokens=usage_out, error=error)
+            return out
+
+    return list(await asyncio.gather(*(one(r) for r in rows)))
+
+
 # ------------------------------------------------------------------ CLI
 
 
@@ -305,6 +479,19 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--price-out", type=float, default=0.0, help="USD per million output tokens")
     c = sub.add_parser("chaser")
     c.add_argument("--on", help="ISO date for the 'due on this day' count (default today)")
+    d = sub.add_parser("documents")
+    d.add_argument("--provider", default="openai", help="openai | anthropic | fake (offline: known fields)")
+    d.add_argument("--model", default="")
+    d.add_argument("--base-url", default=None, help="default: $OPENAI_BASE_URL")
+    d.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    d.add_argument("--limit", type=int)
+    d.add_argument("--only", help="comma-separated doc ids")
+    d.add_argument("--concurrency", type=int, default=4)
+    d.add_argument("--min", type=float, default=0.0, help="gate on overall field accuracy")
+    d.add_argument("--min-recall", type=float, default=0.0, help="gate on planted-issue recall")
+    d.add_argument("--price-in", type=float, default=0.0, help="USD per million input tokens")
+    d.add_argument("--price-out", type=float, default=0.0, help="USD per million output tokens")
+    d.add_argument("--history", action="store_true", help="also keep this run in evals/history/")
     args = ap.parse_args(argv)
 
     if args.kind == "chaser":
@@ -316,6 +503,54 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  PROBLEM {p}")
         print(f"saved {path}")
         ok = not rep["problems"]
+    elif args.kind == "documents":
+        rows = documents.load_manifest(args.data_dir)
+        if args.only:
+            keep = set(args.only.split(","))
+            rows = [r for r in rows if r["doc_id"] in keep]
+        if args.limit:
+            rows = rows[: args.limit]
+        if not rows:
+            print(f"no documents in {args.data_dir / 'documents' / 'manifest.jsonl'}", file=sys.stderr)
+            return 1
+        if args.provider == "fake":
+            llm = documents.build_fake_vision(args.data_dir)
+        else:
+            import os
+
+            llm = build_llm(args.provider, args.model, args.base_url or os.environ.get("OPENAI_BASE_URL"))
+        t0 = datetime.now()
+        res = asyncio.run(eval_documents(rows, llm, args.data_dir, args.concurrency))
+        rep = summarise_documents(res, llm.name, args.price_in, args.price_out)
+        rep["wall_s"] = round((datetime.now() - t0).total_seconds(), 1)
+        path = _save("documents", llm.name, rep)
+        if args.history:
+            hist = EVAL_DIR / "history"
+            hist.mkdir(parents=True, exist_ok=True)
+            short = (args.model or llm.name).split("/")[-1]
+            (hist / f"{time.strftime('%Y-%m-%d')}-documents-{short}-{rep['n']}.json").write_text(
+                path.read_text(encoding="utf-8"), encoding="utf-8")
+        iss = rep["issues"]
+        print(f"documents {rep['model']}: n={rep['n']} field_accuracy={rep['field_accuracy']} "
+              f"institution_accuracy={rep['institution_accuracy']} all_correct={rep['all_correct']} "
+              f"invented_fields={rep['invented_fields']} errors={rep['reader_errors']}")
+        print(f"  issues: planted={iss['planted']} detected={iss['detected']} false_alarms={iss['false_alarms']} "
+              f"precision={iss['precision']} recall={iss['recall']}")
+        for t, v in iss["by_type"].items():
+            print(f"    {t}: {v}")
+        print(f"  false needs-a-person on clean docs: {rep['false_needs_person_rate']} (of {rep['clean_docs']})")
+        print(f"  by field: {rep['by_field']}")
+        for k in ("by_quality", "by_language"):
+            print(f"  {k}: " + json.dumps(rep[k]))
+        print(f"  avg_latency_ms={rep['avg_latency_ms']} tokens_in={rep['tokens_in']} tokens_out={rep['tokens_out']} "
+              f"est_cost_usd={rep['est_cost_usd']}")
+        for row in res:
+            if not row["passed"]:
+                print(f"  FAIL {row['doc_id']} ({row['quality']}, {row['language']}): " + "; ".join(row["failures"])
+                      + (f" ERROR {row['error']}" if row.get("error") else ""))
+        print(f"saved {path}")
+        ok = (rep["field_accuracy"] >= args.min and (iss["recall"] or 0.0) >= args.min_recall
+              and rep["unsafe_decisions"] == 0)
     else:
         items = read_jsonl(EVAL_DIR / "replies.jsonl")
         if args.only:

@@ -3,11 +3,12 @@ COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /usr/local/bin/uv
 WORKDIR /app
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-dev --no-install-project
+RUN uv sync --frozen --no-dev --extra pdf --no-install-project
 COPY src ./src
 COPY data ./data
-RUN uv sync --frozen --no-dev
-RUN useradd -m app
+RUN uv sync --frozen --no-dev --extra pdf
+RUN useradd -m app && mkdir -p /app/storage && chown app /app/storage
+ENV STORAGE_DIR=/app/storage
 USER app
 EXPOSE 8000
 HEALTHCHECK CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"

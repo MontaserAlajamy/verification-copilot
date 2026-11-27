@@ -9,6 +9,7 @@ Action       a proposed next step (usually a drafted email). Only a person moves
 CaseEvent    the case timeline
 CaseOverlay  demo mode: one visitor's view of a shared case (status set by their own actions)
 DemoVisitor  demo mode: a visitor's simulated "today"
+Document     an uploaded certificate/transcript: where the file is, what the model read, what the checks found
 
 Demo isolation: rows a visitor creates carry `owner` (their X-Demo-Session). The seeded cases, institutions and
 first requests have owner NULL and are shared read-only; each visitor sees them as changed by their own actions.
@@ -173,6 +174,30 @@ class DemoVisitor(Base):
     __tablename__ = "demo_visitors"
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     today: Mapped[date] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+class Document(Base):
+    """A certificate or transcript filed on a case. `decision` is never "verified": only a person verifies."""
+
+    __tablename__ = "documents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(32), index=True)
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
+    filename: Mapped[str] = mapped_column(String(255), default="")
+    mime: Mapped[str] = mapped_column(String(64), default="")
+    size: Mapped[int] = mapped_column(Integer, default=0)
+    storage_key: Mapped[str | None] = mapped_column(String(200), nullable=True)  # None: a sample (served from data/)
+    sample_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    sha256: Mapped[str] = mapped_column(String(64), index=True)
+    doc_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    extraction: Mapped[dict] = mapped_column(JSON, default=dict)
+    checks: Mapped[dict] = mapped_column(JSON, default=dict)
+    decision: Mapped[str] = mapped_column(String(32), default="needs_a_person")  # consistent_with_case|needs_a_person
+    model: Mapped[str] = mapped_column(String(120), default="")
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
 
 

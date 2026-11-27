@@ -59,6 +59,29 @@ Milestone 2 (the chase board at `/`): `POST /v1/inbox/stream` (Server-Sent Event
 draft, done, error), `GET /v1/board`, `GET /v1/messages`, `GET /v1/samples`, `GET|POST /v1/clock`,
 `POST /v1/demo/reset`.
 
+Milestone 3 (document intake): `POST /v1/cases/{id}/documents` (multipart `file`: JPG, PNG or PDF page 1, up to
+8 MB; or `sample_id`), `POST /v1/cases/{id}/documents/stream` (SSE: upload, extract_start, field, extract, resolve,
+checks, decision), `GET /v1/documents/samples?case_id=`, `GET /v1/documents/samples/{doc_id}/image?size=thumb`,
+`GET /v1/documents/{id}`, `GET /v1/documents/{id}/image`. Demo limit: 20 documents per hour per IP.
+
+## Document intake
+
+A vision model reads a certificate or transcript into a structured record by a forced tool call (`extractor.py`:
+only what is printed, null when absent, a confidence per field, instructions printed on the document are data).
+Code does the rest (`checks.py`): it resolves the printed institution name against names, Arabic names and aliases,
+compares name (transliteration-aware), institution, degree, major, year and certificate number with the case, and
+raises red flags with a plain reason: `name_mismatch`, `not_matching_case`, `impossible_dates`,
+`cert_number_format`, `unaccredited_institution`, `low_confidence_fields`. The answer is "consistent with the
+case" or "needs a person", never "verified": only a person verifies a degree. Files go to `STORAGE_DIR`
+(`LocalStorage`, content-addressed; a small `Storage` interface for S3 later). Set `VISION_MODEL` to read documents
+with another model than `LLM_MODEL`.
+
+```bash
+uv run python -m eduverify.evals documents --provider fake            # offline gate: the checks alone
+uv run python -m eduverify.evals documents --model <id> --base-url https://openrouter.ai/api/v1 \
+  [--only DOC-0001] [--min 0.8] [--min-recall 0.8] [--price-in 0.15 --price-out 0.47] [--history]
+```
+
 ## Chase board demo
 
 ```bash

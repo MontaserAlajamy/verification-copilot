@@ -28,6 +28,8 @@ class Settings(BaseModel):
     demo_today: str = "2026-11-27"  # each demo visitor's simulated date starts here
     price_in: float = 0.0  # USD per million input tokens (cost estimate only)
     price_out: float = 0.0  # USD per million output tokens
+    storage_dir: Path = ROOT / "storage"  # uploaded documents (LocalStorage; S3 later)
+    vision_model: str = ""  # the model that reads documents; empty = llm_model
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -46,4 +48,6 @@ class Settings(BaseModel):
             demo_today=env.get("DEMO_TODAY") or "2026-11-27",
             price_in=float(env.get("PRICE_IN", "0") or 0),
             price_out=float(env.get("PRICE_OUT", "0") or 0),
+            storage_dir=Path(env.get("STORAGE_DIR", str(ROOT / "storage"))),
+            vision_model=env.get("VISION_MODEL", ""),
         )

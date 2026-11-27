@@ -1,0 +1,14 @@
+{
+ "INST-A": {
+  "pattern": "SPU-\\d{4}-\\d{4}",
+  "example": "SPU-2021-4471"
+ },
+ "INST-B": {
+  "pattern": "No\\. \\d{6}/\\d{4}",
+  "example": "No. 558120/2018"
+ },
+ "INST-C": {
+  "pattern": "HGC/\\d{2}/\\d{5}",
+  "example": "HGC/15/22871"
+ }
+}

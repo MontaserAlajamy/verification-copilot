@@ -1,12 +1,19 @@
 """A small provider-neutral interface for tool-calling chat models.
 
 Two real adapters (Anthropic Messages API, and any OpenAI-compatible Chat Completions endpoint: OpenAI,
-OpenRouter, vLLM, Ollama), one test double (ScriptedLLM) that replays fixed responses, and an offline keyword
-stand-in (FakeReader, LLM_PROVIDER=fake) for demos and pipeline smoke runs. Every call forces a tool call.
+OpenRouter, vLLM, Ollama), one test double (ScriptedLLM) that replays fixed responses, and offline stand-ins
+for demos and pipeline smoke runs (LLM_PROVIDER=fake): FakeReader for emails, FakeVision for documents.
+Every call forces a tool call.
+
+A user message may carry images (`Message.images`, bytes + MIME type): they travel as content parts, an
+`image_url` with a base64 data: URL for OpenAI-compatible endpoints, an `image` block for Anthropic. A message
+without images is sent exactly as before (plain string content).
 """
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -31,11 +38,22 @@ class Usage:
 
 
 @dataclass
+class Image:
+    data: bytes
+    mime: str = "image/jpeg"  # image/jpeg | image/png | image/webp
+    detail: str = "high"  # OpenAI-compatible endpoints: ask for the full-resolution reading of the image
+
+    def data_url(self) -> str:
+        return f"data:{self.mime};base64,{base64.b64encode(self.data).decode('ascii')}"
+
+
+@dataclass
 class Message:
     role: Literal["user", "assistant", "tool"]
     content: str = ""
     tool_calls: list[ToolCall] = field(default_factory=list)  # assistant only
     tool_call_id: str = ""  # tool only
+    images: list[Image] = field(default_factory=list)  # user only
 
 
 @dataclass
@@ -69,7 +87,13 @@ class AnthropicLLM:
     def to_wire(messages: Sequence[Message]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for m in messages:
-            if m.role == "user":
+            if m.role == "user" and m.images:
+                parts: list[dict[str, Any]] = [
+                    {"type": "image", "source": {"type": "base64", "media_type": im.mime,
+                                                 "data": base64.b64encode(im.data).decode("ascii")}}
+                    for im in m.images]
+                out.append({"role": "user", "content": [*parts, {"type": "text", "text": m.content}]})
+            elif m.role == "user":
                 out.append({"role": "user", "content": m.content})
             elif m.role == "assistant":
                 blocks: list[dict[str, Any]] = [{"type": "text", "text": m.content}] if m.content else []
@@ -116,7 +140,11 @@ class OpenAICompatLLM:
     def to_wire(system: str, messages: Sequence[Message]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = [{"role": "system", "content": system}]
         for m in messages:
-            if m.role == "user":
+            if m.role == "user" and m.images:
+                parts = [{"type": "image_url", "image_url": {"url": im.data_url(), "detail": im.detail}}
+                         for im in m.images]
+                out.append({"role": "user", "content": [{"type": "text", "text": m.content}, *parts]})
+            elif m.role == "user":
                 out.append({"role": "user", "content": m.content})
             elif m.role == "assistant":
                 msg: dict[str, Any] = {"role": "assistant", "content": m.content or None}
@@ -252,6 +280,41 @@ class FakeReader:
 
 
 KeywordLLM = FakeReader  # the v0.1 name
+
+
+class FakeVision:
+    """Offline stand-in for a vision model reading a document (LLM_PROVIDER=fake). Not a model.
+
+    `answers` maps the sha256 of an image to the fields it should "read" (the sample documents' known values, so
+    the demo and the offline CI gate run the whole intake without a key). Any other image gets a plausible but
+    deliberately unsure extraction (every field low confidence), so the checks always send it to a person.
+    """
+
+    name = "fake vision (offline demo)"
+
+    def __init__(self, answers: dict[str, dict[str, Any]] | None = None) -> None:
+        self.answers = dict(answers or {})
+        self.calls = 0
+
+    GENERIC: dict[str, Any] = {
+        "doc_type": "certificate", "language": "en", "holder_name_en": "Sample Holder", "holder_name_ar": None,
+        "institution_name_printed": "Unrecognised Institution", "degree": "Bachelor of Science", "major": None,
+        "graduation_year": None, "certificate_number": None, "issue_date": None, "gpa": None,
+        "enrolment_start_year": None, "enrolment_end_year": None,
+        "confidence": {"holder_name_en": "low", "institution_name_printed": "low", "degree": "low"},
+        "unreadable": ["graduation_year", "certificate_number"],
+        "notes": "offline stand-in: this image is not one of the known samples, so nothing was really read",
+    }
+
+    async def complete(self, system: str, messages: Sequence[Message], tools: list[dict[str, Any]]) -> LLMResponse:
+        self.calls += 1
+        images = [im for m in messages for im in m.images]
+        known = self.answers.get(hashlib.sha256(images[0].data).hexdigest()) if images else None
+        args = dict(known) if known is not None else dict(self.GENERIC)
+        if known is not None:
+            args.setdefault("confidence", {k: "high" for k, v in known.items() if v is not None})
+        name = tools[0]["name"] if tools else "record_document"
+        return LLMResponse("", [ToolCall("fv-1", name, args)], Usage(1200, 150))
 
 
 def build_llm(provider: str, model: str, base_url: str | None = None) -> LLM:
