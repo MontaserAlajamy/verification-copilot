@@ -41,8 +41,9 @@ class AnalysisArgs(BaseModel):
     summary: str = Field(default="", max_length=400, description="One short sentence: what the email says")
     new_contact: str | None = Field(default=None, description="forwarded: the new email address to write to")
     back_on: str | None = Field(default=None, description="auto_reply: the date the sender is back, YYYY-MM-DD")
-    requested: list[str] = Field(default_factory=list, description=("needs_info: each item they ask for, short, always written in English even if "
-                                       "the email is Arabic (e.g. 'copy of passport', 'years of enrolment')"))
+    requested: list[str] = Field(default_factory=list, description=(
+        "needs_info: each item they ask for, short, always written in English even if the email is Arabic "
+        "(e.g. 'copy of passport', 'years of enrolment')"))
     amount: float | None = Field(default=None, description="fee_required: the amount asked")
     currency: str | None = Field(default=None, description="fee_required: ISO currency code, e.g. USD, AED")
     reason: str | None = Field(default=None, description="denied: the reason they give, short")
