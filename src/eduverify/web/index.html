@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification Copilot: chase board</title>
+<meta name="description" content="Reads university replies, matches them to cases and drafts the follow-ups. A person approves every step.">
+<meta name="theme-color" content="#0a2540">
+<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="flow.css?v=1">
+</head>
+<body>
+<a class="skip" href="#samples-h">Skip to the sample replies</a>
+
+<header class="top">
+  <div class="brand">
+    <h1>Verification Copilot</h1>
+    <p class="tag">Reads university replies, matches them to cases and drafts the follow-ups. A person approves every step.</p>
+  </div>
+  <div class="top-right">
+    <span class="model" title="The model reading replies in this demo">model <code id="model-name">…</code></span>
+    <div class="clock" id="clock" role="group" aria-label="Simulated date">
+      <span class="clock-label">Today <time id="today" datetime="">…</time></span>
+      <button type="button" class="ctl" data-advance="1">+1 day</button>
+      <button type="button" class="ctl" data-advance="3">+3 days</button>
+      <button type="button" class="ctl" data-advance="7">+7 days</button>
+    </div>
+    <nav class="links" aria-label="Page">
+      <button type="button" class="linkbtn" id="reset">Reset demo</button>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- ============================================================ INBOX -->
+  <section class="col inbox-col" aria-labelledby="inbox-h">
+    <div class="card inbox-card">
+      <h2 id="inbox-h" class="card-h">Inbox</h2>
+      <h3 class="sub-h" id="samples-h" tabindex="-1">Try a reply from a university</h3>
+      <div class="samples" id="samples" role="group" aria-labelledby="samples-h">
+        <span class="empty">Loading samples…</span>
+      </div>
+      <details class="paste" id="paste">
+        <summary>Paste an email</summary>
+        <form id="paste-form" autocomplete="off">
+          <label for="p-from">From</label>
+          <input id="p-from" name="from" type="email" required maxlength="200" placeholder="registrar@university.edu.test" dir="ltr">
+          <label for="p-subject">Subject</label>
+          <input id="p-subject" name="subject" maxlength="500" dir="auto" placeholder="Re: Degree verification - Ref EV-2026-0055">
+          <label for="p-body">Body</label>
+          <textarea id="p-body" name="body" rows="5" maxlength="6000" dir="auto" required placeholder="We confirm that…"></textarea>
+          <div class="form-row">
+            <button type="submit" class="btn primary" id="p-send">Read it</button>
+            <span class="kbd-hint">Synthetic data only, up to 6,000 characters.</span>
+          </div>
+        </form>
+      </details>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <h3 class="sub-h">Read in this visit</h3>
+      <ul id="inbox" class="rows inbox-rows" aria-live="polite" aria-relevant="additions">
+        <li class="empty">Nothing read yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ LIVE FLOW -->
+  <section class="col flow-col" aria-labelledby="flow-h">
+    <div class="card flow-card" id="flow-card">
+      <div class="panel-head">
+        <h2 class="card-h" id="flow-h">Live flow</h2>
+        <span class="present-title" aria-hidden="true">Verification Copilot <span>· live flow of the reply agent</span></span>
+        <div class="flow-ctrls">
+          <button type="button" class="ctl" id="flow-replay" disabled title="Play the last email again">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4.5H9"/></svg>Replay</button>
+          <div class="seg" role="group" aria-label="Playback speed">
+            <button type="button" class="ctl" data-speed="0.5" aria-pressed="false">0.5×</button>
+            <button type="button" class="ctl" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" class="ctl" data-speed="2" aria-pressed="false">2×</button>
+          </div>
+          <button type="button" class="ctl" id="flow-full" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+        </div>
+      </div>
+      <div class="pane-flow">
+        <p class="flow-caption" id="flow-caption" data-tone="sky"><span class="cap-k">Ready</span><span class="cap-t"></span></p>
+        <div class="flow-stage" id="flow-stage"></div>
+        <p class="sr-only" id="flow-log" aria-live="polite"></p>
+        <div class="flow-dock" id="flow-dock"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CHASE BOARD -->
+  <section class="col board-col" aria-labelledby="board-h">
+    <div class="card board-card">
+      <div class="board-head">
+        <h2 id="board-h" class="card-h">Chase board</h2>
+        <span class="board-date" id="board-date"></span>
+      </div>
+      <div class="tally" id="tally" aria-live="polite"></div>
+      <div id="board" class="board"><p class="empty">Loading cases…</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================ CASE DRAWER -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="drawer-id" id="drawer-id"></p>
+      <h2 id="drawer-h">Case</h2>
+    </div>
+    <button type="button" class="ctl close" id="drawer-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- ============================================================ HOW IT WORKS -->
+<section id="how" class="how" aria-labelledby="how-h" tabindex="-1">
+  <h2 id="how-h">How it works</h2>
+  <div class="how-grid">
+    <article class="card how-card"><h3>Match in code first</h3><p>Our reference, then the certificate number, then the holder's name in English or Arabic (Mohamed = محمد). The model only breaks a tie it is shown, and a weak match is never forced.</p></article>
+    <article class="card how-card"><h3>The model only describes</h3><p>One forced tool call says what the email is: confirmed, fee, documents, forwarded, out of office… The email is untrusted data; instructions inside it are noted, never followed.</p></article>
+    <article class="card how-card"><h3>The code decides</h3><p>A readable rule table picks the next step. A confirmation reaches sign-off only when the case matched and the sender's domain is on file. Otherwise a person checks it.</p></article>
+    <article class="card how-card"><h3>Nothing is sent</h3><p>Every step is a pending action. A person approves, edits or rejects it, then sends from their own mailbox. The chaser counts business days and proposes reminders, never sends them.</p></article>
+    <article class="card how-card measured"><h3>Measured</h3><p id="measured">Loading the latest exam…</p></article>
+  </div>
+  <p class="foot" id="foot">Synthetic data only: fictional universities, people and addresses. Your emails, decisions and date stay in your browser session.</p>
+</section>
+
+<script src="flow.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

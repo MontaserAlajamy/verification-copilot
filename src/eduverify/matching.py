@@ -196,6 +196,23 @@ def name_score(name: str, text_tokens: Sequence[str]) -> float:
     return round(0.85 * min(first, last) + 0.15 * mid, 3)
 
 
+def spelled_as(name: str, text: str) -> str:
+    """How the email spells a holder name (for display: "Leila Mansour" for the case's "Layla Mansour")."""
+    toks = name_tokens(name)
+    words = re.findall(r"[\w'’-]+", text)
+    found: list[str] = []
+    for t in toks:
+        best, best_w = 0.0, ""
+        for w in words:
+            for wt in name_tokens(w):
+                sim = _tok_sim(t, wt)
+                if sim > best:
+                    best, best_w = sim, w
+        if best >= 0.8 and best_w not in found:
+            found.append(best_w)
+    return " ".join(found)
+
+
 # ------------------------------------------------------------------ the match
 
 

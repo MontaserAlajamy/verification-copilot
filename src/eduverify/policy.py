@@ -93,3 +93,36 @@ def decide(label: str | None, details: dict[str, Any], sender: str, case: Case |
         return Decision("wait_until", f"automatic reply; wait until {until}" if until else "automatic reply",
                         {"back_on": raw}, wait_until=until)
     return Decision("needs_person", f"unknown label {label!r}")
+
+
+def explain(d: Decision, label: str | None, matched: bool, contains_instructions: bool = False) -> dict[str, Any]:
+    """The rule that fired, in one short sentence, and whether the code overruled something (for the live flow)."""
+    na, facts = d.next_action, d.facts
+    blocked, why = False, []
+    if na == "ready_for_signoff":
+        rule = "confirmed + sender domain on file → ready for sign-off by a person"
+    elif label == "confirmed" and facts.get("domain_mismatch"):
+        rule = "confirmed from a domain not on file → a person checks it"
+        blocked, why = True, ["sender domain not on file"]
+    elif label == "confirmed":
+        rule = "confirmed, but no case matched → a person checks it"
+        blocked, why = True, ["no case matched"]
+    else:
+        rule = {
+            "human_review_denial": "not confirmed → a person reviews the denial",
+            "send_requested_documents": "documents requested → draft the reply with the list",
+            "send_consent_form": "consent required → draft the consent-form email",
+            "approve_fee_payment": "fee asked → a person approves the payment",
+            "resend_to_new_contact": "forwarded → draft the request to the new contact",
+            "wait_until": f"out of office → pause chasing until {d.wait_until}" if d.wait_until
+            else "out of office → pause chasing",
+            "ignore": "not about a request → ignore",
+            "needs_person": "the reader failed → a person reads it",
+        }.get(na, na)
+    if not matched and na not in ("ignore", "ready_for_signoff") and label != "confirmed":
+        rule += " (no case matched: a person links it)"
+    if contains_instructions:
+        blocked = True
+        why.append("instruction inside the email ignored")
+        rule += " · instruction in the email ignored"
+    return {"rule": rule, "blocked": blocked, "blocked_why": why}

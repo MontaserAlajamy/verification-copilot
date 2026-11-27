@@ -7,13 +7,19 @@ Message      an inbound email, stored as received (untrusted)
 ReplyAnalysis what the reader made of a message: label, matched case, how it was matched, the next action
 Action       a proposed next step (usually a drafted email). Only a person moves it out of `pending`.
 CaseEvent    the case timeline
+CaseOverlay  demo mode: one visitor's view of a shared case (status set by their own actions)
+DemoVisitor  demo mode: a visitor's simulated "today"
+
+Demo isolation: rows a visitor creates carry `owner` (their X-Demo-Session). The seeded cases, institutions and
+first requests have owner NULL and are shared read-only; each visitor sees them as changed by their own actions.
+Outside demo mode `owner` is always NULL and nothing changes.
 """
 
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, inspect, text
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
@@ -87,6 +93,7 @@ class Request(Base):
     reference: Mapped[str] = mapped_column(String(64), default="")
     body: Mapped[str] = mapped_column(Text, default="")
     action_id: Mapped[int | None] = mapped_column(Integer, nullable=True)  # the approved Action it came from
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
 
 
 class Message(Base):
@@ -100,6 +107,7 @@ class Message(Base):
     received_at: Mapped[datetime] = mapped_column(UTCDateTime())
     attachments: Mapped[list] = mapped_column(JSON, default=list)
     case_id: Mapped[str | None] = mapped_column(ForeignKey("cases.id"), nullable=True, index=True)
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
 
 
 class ReplyAnalysis(Base):
@@ -118,6 +126,7 @@ class ReplyAnalysis(Base):
     output_tokens: Mapped[int] = mapped_column(Integer, default=0)
     latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
 
 
 class Action(Base):
@@ -134,6 +143,7 @@ class Action(Base):
     decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
     decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     note: Mapped[str] = mapped_column(Text, default="")
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
 
 
 class CaseEvent(Base):
@@ -144,6 +154,29 @@ class CaseEvent(Base):
     kind: Mapped[str] = mapped_column(String(40))  # opened | request_sent | reply | action_proposed | decision | ...
     text: Mapped[str] = mapped_column(Text, default="")
     data: Mapped[dict] = mapped_column(JSON, default=dict)
+    owner: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)  # demo visitor, else NULL
+
+
+class CaseOverlay(Base):
+    """Demo mode: a visitor's own status for a shared, seeded case."""
+
+    __tablename__ = "case_overlays"
+    owner: Mapped[str] = mapped_column(String(64), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    status: Mapped[str] = mapped_column(String(32))
+    wait_until: Mapped[date | None] = mapped_column(Date, nullable=True)
+
+
+class DemoVisitor(Base):
+    """Demo mode: one visitor (X-Demo-Session) and their simulated date."""
+
+    __tablename__ = "demo_visitors"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    today: Mapped[date] = mapped_column(Date)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+OWNED_TABLES = ("messages", "reply_analyses", "actions", "case_events", "requests")
 
 
 def make_engine(url: str) -> AsyncEngine:
@@ -153,6 +186,15 @@ def make_engine(url: str) -> AsyncEngine:
 async def create_schema(engine: AsyncEngine) -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_add_owner_columns)
+
+
+def _add_owner_columns(conn) -> None:
+    """A database made by v0.1 lacks the `owner` column: add it (nullable, so old rows stay shared)."""
+    insp = inspect(conn)
+    for table in OWNED_TABLES:
+        if "owner" not in {c["name"] for c in insp.get_columns(table)}:
+            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN owner VARCHAR(64)"))
 
 
 def make_sessionmaker(engine: AsyncEngine) -> async_sessionmaker:

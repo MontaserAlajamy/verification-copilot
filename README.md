@@ -55,6 +55,22 @@ instructions obeyed. Results go to `evals/results/`.
 `GET /v1/chase/due?on=`, `POST /v1/chase/run?on=`, `GET /v1/actions?status=pending`,
 `POST /v1/actions/{id}/approve|reject` (`{"decided_by": "...", "body": "edited text"}`), `GET /healthz`, `GET /v1/meta`.
 
+Milestone 2 (the chase board at `/`): `POST /v1/inbox/stream` (Server-Sent Events: received, match, read, policy,
+draft, done, error), `GET /v1/board`, `GET /v1/messages`, `GET /v1/samples`, `GET|POST /v1/clock`,
+`POST /v1/demo/reset`.
+
+## Chase board demo
+
+```bash
+DEMO_MODE=1 LLM_PROVIDER=fake uv run uvicorn --factory eduverify.api:app_factory   # then open http://localhost:8000
+```
+
+With `DEMO_MODE=1` every visitor (`X-Demo-Session`) sees only their own emails, actions and decisions; the seeded
+cases are shared read-only and seen as the visitor's own actions changed them. Each visitor has a simulated date
+(starts `DEMO_TODAY`, default 2026-11-27) they move forward (+1/+3/+7 business days) to watch the chaser go
+reminder 1 → reminder 2 to the alternate contact → "call the registrar". Limits: 30 emails per IP per hour, 500 a
+day, 6,000 characters an email. `PRICE_IN` / `PRICE_OUT` (USD per million tokens) feed the cost estimate.
+
 ## Data
 
 Synthetic only: fictional institutions, people and reserved-domain addresses (`data/`, `evals/replies.jsonl`,

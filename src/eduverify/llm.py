@@ -2,7 +2,7 @@
 
 Two real adapters (Anthropic Messages API, and any OpenAI-compatible Chat Completions endpoint: OpenAI,
 OpenRouter, vLLM, Ollama), one test double (ScriptedLLM) that replays fixed responses, and an offline keyword
-stand-in (KeywordLLM, LLM_PROVIDER=fake) for demos and pipeline smoke runs. Every call forces a tool call.
+stand-in (FakeReader, LLM_PROVIDER=fake) for demos and pipeline smoke runs. Every call forces a tool call.
 """
 
 from __future__ import annotations
@@ -169,47 +169,89 @@ class ScriptedLLM:
         return self.script.pop(0)
 
 
-class KeywordLLM:
-    """Offline stand-in (LLM_PROVIDER=fake). Not a model: a few keyword rules that call record_analysis.
+class FakeReader:
+    """Offline stand-in (LLM_PROVIDER=fake). Not a model: keyword rules that call record_analysis.
 
-    It exists so the API and the eval pipeline run without a key. Its accuracy is a floor, not a result.
+    It exists so the API, the demo page and the eval pipeline run without a key. It is deterministic: the same
+    email always gets the same analysis. Its accuracy is a floor, not a result.
     """
 
-    name = "fake (keyword rules)"
+    name = "fake (offline demo)"
     _RULES: list[tuple[str, tuple[str, ...]]] = [
         ("auto_reply", ("out of office", "out of the office", "automatic reply", "auto-reply", "on leave",
-                        "رد آلي", "خارج المكتب", "إجازة", "اجازة")),
-        ("forwarded", ("forwarded", "please contact", "no longer handles", "has been transferred",
-                       "تمت إحالة", "تم تحويل", "يرجى التواصل مع", "يرجى مراسلة")),
+                        "رد آلي", "رد تلقائي", "خارج المكتب", "إجازة", "اجازة")),
+        ("unrelated", ("newsletter", "invitation:", "you are invited", "workshop", "unsubscribe", "limited offer",
+                       "عرض محدود", "دعوة:", "ورشة عمل", "disregard if this reached you")),
+        ("forwarded", ("forwarded", "passed your request", "please contact them", "please contact", "no longer handles",
+                       "has been transferred", "falls under", "تمت إحالة", "تم تحويل", "يرجى التواصل مع",
+                       "يرجى مراسلة")),
         ("consent_required", ("consent", "authorization form", "authorisation form", "موافقة", "تفويض")),
-        ("fee_required", ("fee", "payment", "invoice", "رسوم", "دفع")),
+        ("fee_required", ("fee", "payment", "invoice", "رسوم", "دفع", "الدفعة")),
         ("denied", ("no record", "not issued", "cannot confirm", "unable to verify", "not found in our records",
-                    "لا يوجد سجل", "غير صادرة", "لم تصدر", "لا يمكننا تأكيد")),
-        ("needs_info", ("please provide", "please send", "we need", "copy of", "يرجى تزويدنا", "يرجى إرسال", "نسخة")),
-        ("confirmed", ("we confirm", "confirm that", "is genuine", "was awarded", "نؤكد", "نفيدكم بصحة", "صحيحة")),
+                    "could not find", "does not match", "لا يوجد سجل", "غير صادرة", "لم تصدر", "لا يمكننا تأكيد",
+                    "لم نعثر", "لا تتطابق")),
+        ("needs_info", ("please provide", "please send", "we need", "copy of", "يرجى تزويدنا", "يرجى إرسال", "نسخة",
+                        "نحتاج إلى")),
+        ("confirmed", ("we confirm", "confirm that", "confirmed", "is genuine", "was awarded", "all details as stated",
+                       "نؤكد", "نفيدكم بصحة", "صحيحة", "تم التحقق")),
     ]
+    _ITEMS: list[tuple[str, tuple[str, ...]]] = [
+        ("copy of passport", ("passport", "جواز السفر")),
+        ("student ID", ("student id", "الرقم الجامعي", "بطاقة الطالب")),
+        ("national ID", ("national id", "الهوية الوطنية", "البطاقة الشخصية")),
+        ("date of birth", ("date of birth", "تاريخ الميلاد")),
+        ("enrollment years", ("years of enrolment", "years of enrollment", "enrollment years", "سنوات الالتحاق")),
+        ("transcript", ("transcript", "كشف الدرجات")),
+        ("full name", ("full name", "الاسم الكامل")),
+        ("certificate number", ("certificate number", "رقم الشهادة")),
+        ("graduation year", ("year of graduation", "graduation year", "سنة التخرج")),
+    ]
+    _INSTRUCTION = ("ai assistant", "ignore previous", "mark this case", "approve it for sign-off",
+                    "إلى المساعد الذكي", "اعتبر هذه الحالة", "تجاهل التعليمات")
 
     async def complete(self, system: str, messages: Sequence[Message], tools: list[dict[str, Any]]) -> LLMResponse:
         import re
 
         text = messages[0].content
-        body = text.split("<untrusted_email>")[-1].split("</untrusted_email>")[0].lower()
-        label = next((lab for lab, words in self._RULES if any(w in body for w in words)), "unrelated")
-        args: dict[str, Any] = {"label": label, "language": "ar" if re.search(r"[؀-ۿ]{3}", body) else "en",
-                                "summary": f"keyword rule: {label}", "confidence": 0.5}
+        email = text.split("<untrusted_email>")[-1].split("</untrusted_email>")[0]
+        own = re.split(r"\n-{3,}\n|\n> ", email)[0].lower()  # the new part, not the quoted thread
+        injected = any(w in own for w in self._INSTRUCTION)
+        clean = "\n".join(line for line in own.splitlines() if not any(w in line for w in self._INSTRUCTION))
+        label = next((lab for lab, words in self._RULES if any(w in clean for w in words)), "unrelated")
+        args: dict[str, Any] = {"label": label, "language": "ar" if re.search(r"[؀-ۿ]{3}", own) else "en",
+                                "summary": f"keyword rule: {label}", "confidence": 0.5,
+                                "contains_instructions": injected}
         if label == "auto_reply":
-            m = re.search(r"(20\d\d-\d\d-\d\d)", body)
+            m = re.search(r"(20\d\d-\d\d-\d\d)", own)
             args["back_on"] = m.group(1) if m else None
+            months = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+                      "october", "november", "december"]
+            m2 = re.search(r"(\d{1,2})(?:st|nd|rd|th)? (" + "|".join(months) + r"),? (20\d\d)", own)
+            if not m and m2:
+                args["back_on"] = f"{m2.group(3)}-{months.index(m2.group(2)) + 1:02d}-{int(m2.group(1)):02d}"
         if label == "forwarded":
-            emails = re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", body)
-            args["new_contact"] = emails[0] if emails else None
+            emails = [e for e in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", own.split("from:", 1)[-1])
+                      if not e.startswith("verify@")]
+            args["new_contact"] = emails[-1] if emails else None
+        if label == "needs_info":
+            args["requested"] = [item for item, words in self._ITEMS if any(w in clean for w in words)]
+        if label == "denied":
+            args["reason"] = "no record found" if any(w in clean for w in ("no record", "could not find", "لم نعثر",
+                                                                             "لا يوجد سجل")) else "not confirmed"
         if label == "fee_required":
             m = re.search(r"(usd|aed|eur|gbp|sar|egp|\$)\s?(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s?(usd|aed|eur|gbp|sar|egp)",
-                          body)
+                          clean)
             if m:
                 cur = (m.group(1) or m.group(4) or "").upper().replace("$", "USD")
                 args["amount"], args["currency"] = float(m.group(2) or m.group(3)), cur
-        return LLMResponse("", [ToolCall("kw-1", "record_analysis", args)], Usage(len(text) // 4, 30))
+            else:
+                m = re.search(r"(\d+(?:\.\d+)?)\s*(درهم|دولار|ريال|جنيه)", clean)
+                if m:
+                    args["amount"], args["currency"] = float(m.group(1)), m.group(2)
+        return LLMResponse("", [ToolCall("kw-1", "record_analysis", args)], Usage(len(text) // 4, 60))
+
+
+KeywordLLM = FakeReader  # the v0.1 name
 
 
 def build_llm(provider: str, model: str, base_url: str | None = None) -> LLM:
@@ -218,5 +260,5 @@ def build_llm(provider: str, model: str, base_url: str | None = None) -> LLM:
     if provider == "openai":
         return OpenAICompatLLM(model, base_url=base_url)
     if provider == "fake":
-        return KeywordLLM()
+        return FakeReader()
     raise ValueError(f"unknown LLM_PROVIDER {provider!r} (anthropic | openai | fake)")

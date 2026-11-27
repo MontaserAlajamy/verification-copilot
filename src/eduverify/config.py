@@ -24,6 +24,10 @@ class Settings(BaseModel):
     polish_drafts: bool = False  # let the model polish draft wording (required fields are re-checked after)
     match_threshold: float = Field(default=0.85, ge=0.5, le=1.0)
     today: str | None = None  # ISO date override for demos and evals ("what is due on this day")
+    demo_mode: bool = False  # public "try it" page: per-visitor isolation (X-Demo-Session), clock, rate limits
+    demo_today: str = "2026-11-27"  # each demo visitor's simulated date starts here
+    price_in: float = 0.0  # USD per million input tokens (cost estimate only)
+    price_out: float = 0.0  # USD per million output tokens
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -38,4 +42,8 @@ class Settings(BaseModel):
             polish_drafts=_flag(env.get("POLISH_DRAFTS", "")),
             match_threshold=float(env.get("MATCH_THRESHOLD", "0.85")),
             today=env.get("TODAY") or None,
+            demo_mode=_flag(env.get("DEMO_MODE", "")),
+            demo_today=env.get("DEMO_TODAY") or "2026-11-27",
+            price_in=float(env.get("PRICE_IN", "0") or 0),
+            price_out=float(env.get("PRICE_OUT", "0") or 0),
         )
