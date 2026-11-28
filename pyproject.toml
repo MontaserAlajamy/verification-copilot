@@ -17,15 +17,20 @@ dependencies = [
     "openai>=1.50",
     "pillow>=13.0.0",
     "python-multipart>=0.0.34",
+    "mcp>=1.20",
 ]
 
 [project.optional-dependencies]
 pdf = [
     "pypdfium2>=5.15.2",
 ]
+aws = [
+    "boto3>=1.35",
+]
 
 [dependency-groups]
 dev = [
+    "moto[s3]>=5",
     "pypdfium2>=5.15.2",
     "pytest>=8",
     "pytest-asyncio>=0.24",

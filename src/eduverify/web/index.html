@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="app.css?v=1">
 <link rel="stylesheet" href="flow.css?v=1">
 <link rel="stylesheet" href="docs.css?v=1">
+<link rel="stylesheet" href="kg.css?v=1">
 </head>
 <body>
 <a class="skip" href="#samples-h">Skip to the sample replies</a>
@@ -28,6 +29,7 @@
     </div>
     <nav class="links" aria-label="Page">
       <button type="button" class="linkbtn" id="reset">Reset demo</button>
+      <a href="#kg">Knowledge graph</a>
       <a href="#how">How it works</a>
     </nav>
   </div>
@@ -119,6 +121,9 @@
   <div class="drawer-body" id="drawer-body"></div>
 </aside>
 
+<!-- ============================================================ KNOWLEDGE GRAPH (kg.js builds it) -->
+<section id="kg" class="kg" aria-labelledby="kg-h" tabindex="-1"></section>
+
 <!-- ============================================================ HOW IT WORKS -->
 <section id="how" class="how" aria-labelledby="how-h" tabindex="-1">
   <h2 id="how-h">How it works</h2>
@@ -135,5 +140,6 @@
 <script src="flow.js?v=1"></script>
 <script src="docs.js?v=1"></script>
 <script src="app.js?v=2"></script>
+<script src="kg.js?v=1"></script>
 </body>
 </html>

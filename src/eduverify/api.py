@@ -28,7 +28,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
 
-from . import __version__, chaser, documents, seed, service
+from . import __version__, chaser, documents, routes_kg, seed, service
+from .a2a import routes as a2a_routes
 from .config import ROOT, Settings
 from .db import (
     Action,
@@ -46,10 +47,12 @@ from .db import (
 )
 from .db import Request as SentRequest
 from .extractor import MAX_BYTES, DocumentError, prepare_image, rasterise_pdf, sniff
+from .graph import KgEdge
 from .llm import LLM, build_llm
 from .reader import LABELS, EmailIn
 from .service import scoped
-from .storage import LocalStorage, Storage
+from .storage import Storage
+from .storage_s3 import make_storage
 
 WEB_DIR = Path(__file__).resolve().parent / "web"
 SESSION_RE = re.compile(r"[A-Za-z0-9_-]{8,64}")
@@ -217,7 +220,7 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
     settings = settings or Settings.from_env()
     limiter = limiter or RateLimiter()
     doc_limiter = doc_limiter or RateLimiter(per_ip=20, global_cap=300, noun="documents")
-    storage = storage or LocalStorage(settings.storage_dir)
+    storage = storage or make_storage(settings.storage_dir)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -531,7 +534,7 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
             removed = 0
             keys = set((await s.scalars(select(Document.storage_key).where(
                 Document.owner == owner, Document.storage_key.is_not(None)))).all())
-            for model in (CaseEvent, SentRequest, Action, ReplyAnalysis, Message, CaseOverlay, Document):
+            for model in (CaseEvent, SentRequest, Action, ReplyAnalysis, Message, CaseOverlay, Document, KgEdge):
                 res = await s.execute(delete(model).where(model.owner == owner))
                 removed += res.rowcount or 0
             still = set((await s.scalars(select(Document.storage_key).where(Document.storage_key.in_(keys)))).all()) \
@@ -717,6 +720,10 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
             data = rasterise_pdf(data)
         return Response(data, media_type=sniff(data) or "application/octet-stream",
                         headers={"Cache-Control": "private, max-age=3600"})
+
+    app.include_router(routes_kg.make_router(get_owner, today))  # institution knowledge graph: /v1/kg/...
+    app.include_router(a2a_routes.build_router(  # A2A agents: /.well-known/agent-card.json, /a2a/{agent}
+        get_llm, get_vision, storage, get_owner, limiter, doc_limiter, client_ip, now_for))
 
     if WEB_DIR.is_dir():  # the chase board page; mounted last so the API routes win
         app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

@@ -5,6 +5,7 @@
   python -m eduverify.evals chaser [--on 2026-11-27]          no model: the scheduler on the synthetic cases
   python -m eduverify.evals documents --model <id> [--limit N] [--only DOC-0001] [--min 0.8] [--min-recall 0.8]
          [--price-in 0.1 --price-out 0.5] [--history]          --provider fake = offline CI gate (FakeVision)
+  python -m eduverify.evals a2a --model <id> --vision-model <id>   the same through the A2A orchestrator
 
 The replies eval runs every email in evals/replies.jsonl through the real pipeline (match -> reader -> policy ->
 action) on a fresh database seeded from data/, and scores label, case match, next action and details, plus two
@@ -492,7 +493,12 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--price-in", type=float, default=0.0, help="USD per million input tokens")
     d.add_argument("--price-out", type=float, default=0.0, help="USD per million output tokens")
     d.add_argument("--history", action="store_true", help="also keep this run in evals/history/")
+    from .a2a import evals as a2a_evals  # the replies + documents through the A2A orchestrator
+
+    a2a_evals.add_args(sub.add_parser("a2a"))
     args = ap.parse_args(argv)
+    if args.kind == "a2a":
+        return a2a_evals.run_cli(args)
 
     if args.kind == "chaser":
         rep = eval_chaser(on=date.fromisoformat(args.on) if args.on else None)

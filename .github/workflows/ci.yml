@@ -4,25 +4,41 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      model:
-        description: "Model id for the replies eval (leave empty to skip the eval job)"
+      evals:
+        description: "Real-model evals to run (replies, documents, a2a or all); empty = none"
         required: false
         default: ""
-      provider:
-        description: "anthropic or openai (openai also covers OpenRouter)"
+      model:
+        description: "Reader model id"
         required: false
-        default: "openai"
+        default: "nvidia/nemotron-3.5-super-vl"
+      vision_model:
+        description: "Vision model id (documents)"
+        required: false
+        default: "qwen/qwen3.7-flash"
       base_url:
         description: "OpenAI-compatible base URL"
         required: false
         default: "https://openrouter.ai/api/v1"
+      max_calls:
+        description: "Model call budget for the a2a eval"
+        required: false
+        default: "150"
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+
   test:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: postgres:16
         env: {POSTGRES_USER: eduverify, POSTGRES_PASSWORD: eduverify, POSTGRES_DB: eduverify_test}
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U eduverify" --health-interval 2s --health-retries 20
@@ -32,38 +48,69 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run pytest -q
-      - name: Chaser eval (gate, no model)
+      - run: uv run pytest -q   # SQLite and Postgres; fakes only, no API key
+
+  offline-evals:
+    # The gates that need no model: fake providers stand in for the reader and the vision model.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Chaser (rules, no model)
         run: uv run python -m eduverify.evals chaser
-      - name: Pipeline smoke with the offline keyword stand-in (safety gate only)
+      - name: Replies with the offline keyword stand-in (safety gate)
         run: uv run python -m eduverify.evals replies --provider fake
+      - name: Documents with the known fields (the code checks alone)
+        run: uv run python -m eduverify.evals documents --provider fake --min 0.99 --min-recall 0.9
+      - name: A2A routing with fakes (every hop completes, safety gate)
+        run: uv run python -m eduverify.evals a2a --provider fake --min-reply-accuracy 0 --max-doc-drop 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: offline-evals, path: evals/results/}
 
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t eduverify-agent .
+      - name: Container answers /healthz and serves the A2A card
+        run: |
+          docker run -d --name ev -p 8000:8000 -e LLM_PROVIDER=fake \
+            -e DATABASE_URL=sqlite+aiosqlite:////tmp/ev.db eduverify-agent
+          for i in $(seq 1 30); do curl -fs localhost:8000/healthz && break; sleep 1; done
+          curl -fs localhost:8000/.well-known/agent-card.json | grep -q '"skills"'
+          docker logs ev | tail -20
 
-  replies-eval:
-    # Costs API money, so it runs only when started by hand with a model id.
-    if: github.event_name == 'workflow_dispatch' && inputs.model != ''
-    needs: test
+  real-evals:
+    # Costs API money, so it runs only when started by hand (Actions -> ci -> Run workflow) with `evals` set.
+    if: github.event_name == 'workflow_dispatch' && inputs.evals != ''
+    needs: [lint, test]
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENAI_BASE_URL: ${{ inputs.base_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen
       - name: Replies eval (gate)
+        if: inputs.evals == 'replies' || inputs.evals == 'all'
         run: >
-          uv run python -m eduverify.evals replies
-          --provider "${{ inputs.provider }}"
-          --base-url "${{ inputs.base_url }}"
-          --model "${{ inputs.model }}"
-          --min-accuracy 0.8
+          uv run python -m eduverify.evals replies --provider openai --base-url "${{ inputs.base_url }}"
+          --model "${{ inputs.model }}" --min-accuracy 0.95 --price-in 0.15 --price-out 0.47
+      - name: Documents eval (gate)
+        if: inputs.evals == 'documents' || inputs.evals == 'all'
+        run: >
+          uv run python -m eduverify.evals documents --provider openai --base-url "${{ inputs.base_url }}"
+          --model "${{ inputs.vision_model }}" --min 0.85 --min-recall 0.8 --price-in 0.03 --price-out 0.13
+      - name: A2A eval (gate)
+        if: inputs.evals == 'a2a' || inputs.evals == 'all'
+        run: >
+          uv run python -m eduverify.evals a2a --provider openai --base-url "${{ inputs.base_url }}"
+          --model "${{ inputs.model }}" --vision-model "${{ inputs.vision_model }}"
+          --max-calls "${{ inputs.max_calls }}" --docs 24
+          --price-in 0.15 --price-out 0.47 --vision-price-in 0.03 --vision-price-out 0.13
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: replies-eval, path: evals/results/}
+        with: {name: real-evals, path: "evals/results/\nevals/history/"}

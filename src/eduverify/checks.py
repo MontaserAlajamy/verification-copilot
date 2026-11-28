@@ -24,6 +24,11 @@ from .db import Case, Institution
 from .extractor import KEY_FIELDS, DocumentFields, cert_key, lookalike_key
 from .matching import ar_tokens, en_tokens, is_arabic, name_score, norm_ar
 
+try:  # the institution knowledge graph (names with old names, accreditation by year, formats, ambiguity)
+    from . import graph as _kg
+except ImportError:  # without it the checks keep their own resolver and flags
+    _kg = None
+
 Decision = Literal["consistent_with_case", "needs_a_person"]
 DECISIONS: tuple[str, ...] = ("consistent_with_case", "needs_a_person")
 ISSUE_TYPES: tuple[str, ...] = ("name_mismatch", "not_matching_case", "impossible_dates", "cert_number_format",
@@ -265,6 +270,13 @@ def check_document(doc: DocumentFields, case: Case, institutions: Sequence[Insti
     insts = {i.id: i for i in institutions}
     res = resolve_institution(doc.institution_name_printed, institutions)
     inst = insts.get(res.institution_id) if res.institution_id else None
+    if inst is None and _kg is not None and doc.institution_name_printed:  # the graph also knows old names/variants
+        gres = _kg.graph_for(institutions, cert_formats).resolve(doc.institution_name_printed,
+                                                                 year=doc.graduation_year)
+        if gres.resolved and gres.institution_id in insts:
+            inst = insts[gres.institution_id]
+            res = Resolution(inst.id, gres.confidence, gres.matched_name, gres.kind.replace("_", " "), None,
+                             "knowledge graph: " + gres.explanation)
     comps: list[Comparison] = []
     flags: list[Flag] = []
     conf = doc.confidence.get
@@ -346,6 +358,16 @@ def check_document(doc: DocumentFields, case: Case, institutions: Sequence[Insti
     if inst is None and doc.institution_name_printed:
         flags.append(Flag("institution_unresolved", f"the printed name \"{doc.institution_name_printed}\" is not "
                                                     f"one we know for sure ({res.reason})", ["institution"]))
+
+    if _kg is not None:  # flags only the graph can raise; a type already raised above is not repeated
+        raised = {f.type for f in flags}
+        g = _kg.graph_for(institutions, cert_formats)
+        for gf in _kg.red_flags(g, institution_id=inst.id if inst else None,
+                                printed_name=doc.institution_name_printed, graduation_year=doc.graduation_year,
+                                certificate_number=case.certificate_number if lookalike else doc.certificate_number):
+            if gf["type"] not in raised:
+                flags.append(Flag(gf["type"], gf["reason"], gf["fields"]))
+                raised.add(gf["type"])
 
     weak = []
     for f in KEY_FIELDS:
