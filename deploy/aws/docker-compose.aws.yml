@@ -1,0 +1,39 @@
+# Production compose on the EC2 instance (/opt/eduverify). Image comes from ECR.
+# /opt/eduverify/.env holds ECR_IMAGE, STORAGE=s3, S3_BUCKET, LLM keys, POSTGRES_PASSWORD (see deploy/aws/README.md).
+x-logging: &logging
+  driver: awslogs
+  options:
+    awslogs-region: ${AWS_REGION:-me-central-1}
+    awslogs-group: /eduverify/app
+    awslogs-create-group: "false"
+    tag: "{{.Name}}"
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eduverify
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: eduverify
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduverify"]
+      interval: 5s
+      retries: 20
+    logging: *logging
+  api:
+    image: ${ECR_IMAGE:?set ECR_IMAGE in .env}
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://eduverify:${POSTGRES_PASSWORD}@db:5432/eduverify
+      DATA_DIR: /app/data
+      STORAGE: s3
+    # Nginx/Caddy/Cloudflare reach the app on the host's port 80; keep 8000 closed in the security group.
+    ports: ["80:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    logging: *logging
+volumes:
+  pgdata:
