@@ -1,0 +1,606 @@
+{
+  "date": "2026-11-28",
+  "seed": 7,
+  "institutions": 30,
+  "sets": {
+    "names": {
+      "n": 126,
+      "correct": 126,
+      "abstain": 0,
+      "wrong": 0,
+      "accuracy": 1.0,
+      "abstain_rate": 0.0,
+      "wrong_rate": 0.0,
+      "ambiguous": 0,
+      "rows": []
+    },
+    "noisy": {
+      "n": 40,
+      "correct": 39,
+      "abstain": 1,
+      "wrong": 0,
+      "accuracy": 0.975,
+      "abstain_rate": 0.025,
+      "wrong_rate": 0.0,
+      "ambiguous": 0,
+      "rows": [
+        {
+          "text": "Indus Crescent Uinversity",
+          "expected": "INST-22",
+          "kind": "typo",
+          "got": "INST-22",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Indus Crescent Uinversity\" ≈ \"Indus Crescent University\" -[name]-> Indus Crescent University -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "New Fusstat University",
+          "expected": "INST-06",
+          "kind": "typo",
+          "got": "INST-06",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"New Fusstat University\" ≈ \"New Fustat University\" -[name]-> New Fustat University -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "Jabal Amman Intittue",
+          "expected": "INST-16",
+          "kind": "typo",
+          "got": "INST-16",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Jabal Amman Intittue\" ≈ \"Jabal Amman Institute\" -[name]-> Jabal Amman Institute -[LOCATED_IN]-> Jordan"
+        },
+        {
+          "text": "Mindaano Sunrise College",
+          "expected": "INST-30",
+          "kind": "typo",
+          "got": "INST-30",
+          "status": "resolved",
+          "confidence": 0.971,
+          "outcome": "correct",
+          "why": "\"Mindaano Sunrise College\" ≈ \"Mindanao Sunrise College\" -[name]-> Mindanao Sunrise College -[LOCATED_IN]-> Philippines"
+        },
+        {
+          "text": "Karnak Poytechnic University",
+          "expected": "INST-08",
+          "kind": "typo",
+          "got": "INST-08",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Karnak Poytechnic University\" ≈ \"Karnak Polytechnic University\" -[name]-> Karnak Polytechnic University -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "Visayas Bay Instityte of Tcehnology",
+          "expected": "INST-29",
+          "kind": "typo",
+          "got": "INST-29",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Visayas Bay Instityte of Tcehnology\" ≈ \"Visayas Bay Institute of Technology\" -[name]-> Visayas Bay Institute of Technology -[LOCATED_IN]-> Philippines"
+        },
+        {
+          "text": "Al Salam Institute for Sciences, Kharroum",
+          "expected": "INST-10",
+          "kind": "typo",
+          "got": "INST-10",
+          "status": "resolved",
+          "confidence": 0.966,
+          "outcome": "correct",
+          "why": "\"Al Salam Institute for Sciences, Kharroum\" ≈ \"Al Salam Institute for Sciences, Khartoum\" -[name]-> Al Salam Institute for Sciences, Khartoum -[LOCATED_IN]-> Sudan"
+        },
+        {
+          "text": "Al Waha Univesrity",
+          "expected": "INST-01",
+          "kind": "typo",
+          "got": "INST-01",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Al Waha Univesrity\" ≈ \"Al Waha University\" -[name]-> Al Waha University -[LOCATED_IN]-> UAE"
+        },
+        {
+          "text": "Cyene Valley Colleee",
+          "expected": "INST-14",
+          "kind": "typo",
+          "got": "INST-14",
+          "status": "resolved",
+          "confidence": 0.906,
+          "outcome": "correct",
+          "why": "\"Cyene Valley Colleee\" ≈ \"Cyrene Valley College\" -[name]-> Cyrene Valley College -[LOCATED_IN]-> Libya"
+        },
+        {
+          "text": "Kordofan Acaciia University",
+          "expected": "INST-09",
+          "kind": "typo",
+          "got": "INST-09",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Kordofan Acaciia University\" ≈ \"Kordofan Acacia University\" -[name]-> Kordofan Acacia University -[LOCATED_IN]-> Sudan"
+        },
+        {
+          "text": "Luzun Pearl University",
+          "expected": "INST-28",
+          "kind": "translit",
+          "got": "INST-28",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Luzun Pearl University\" ≈ \"Luzon Pearl University\" -[name]-> Luzon Pearl University -[LOCATED_IN]-> Philippines"
+        },
+        {
+          "text": "Margalla Heights Institote",
+          "expected": "INST-23",
+          "kind": "translit",
+          "got": "INST-23",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Margalla Heights Institote\" ≈ \"Margalla Heights Institute\" -[name]-> Margalla Heights Institute -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "Westerley Bosiness School",
+          "expected": "INST-27",
+          "kind": "translit",
+          "got": "INST-27",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Westerley Bosiness School\" ≈ \"Westerley Business School\" -[name]-> Westerley Business School -[LOCATED_IN]-> UK"
+        },
+        {
+          "text": "Petra Crest Universiti",
+          "expected": "INST-15",
+          "kind": "translit",
+          "got": "INST-15",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Petra Crest Universiti\" ≈ \"Petra Crest University\" -[name]-> Petra Crest University -[LOCATED_IN]-> Jordan"
+        },
+        {
+          "text": "Karaqoram Bridge University",
+          "expected": "INST-24",
+          "kind": "translit",
+          "got": "INST-24",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Karaqoram Bridge University\" ≈ \"Karakoram Bridge University\" -[name]-> Karakoram Bridge University -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "Nurthmoor University",
+          "expected": "INST-25",
+          "kind": "translit",
+          "got": "INST-25",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Nurthmoor University\" ≈ \"Northmoor University\" -[name]-> Northmoor University -[LOCATED_IN]-> UK"
+        },
+        {
+          "text": "Kaveri Delta Cullege of Commerce",
+          "expected": "INST-20",
+          "kind": "translit",
+          "got": "INST-20",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Kaveri Delta Cullege of Commerce\" ≈ \"Kaveri Delta College of Commerce\" -[name]-> Kaveri Delta College of Commerce -[LOCATED_IN]-> India"
+        },
+        {
+          "text": "Sinai Heights Institote of Commerce",
+          "expected": "INST-07",
+          "kind": "translit",
+          "got": "INST-07",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Sinai Heights Institote of Commerce\" ≈ \"Sinai Heights Institute of Commerce\" -[name]-> Sinai Heights Institute of Commerce -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "Rift Valleey Technical College",
+          "expected": "INST-17",
+          "kind": "old_name_typo",
+          "got": "INST-17",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Rift Valleey Technical College\" ≈ \"Rift Valley Technical College (until 2016)\" -[old name, until 2016]-> Jordan Rift Technical College -[LOCATED_IN]-> Jordan"
+        },
+        {
+          "text": "Sandcrest Technical Collegge",
+          "expected": "INST-04",
+          "kind": "old_name_typo",
+          "got": "INST-04",
+          "status": "resolved",
+          "confidence": 0.975,
+          "outcome": "correct",
+          "why": "\"Sandcrest Technical Collegge\" ≈ \"Sandcrest Technical College (until 2018)\" -[old name, until 2018]-> Sandcrest Institute of Technology -[LOCATED_IN]-> UAE"
+        },
+        {
+          "text": "Himavt Distance University",
+          "expected": "INST-21",
+          "kind": "old_name_typo",
+          "got": "INST-21",
+          "status": "resolved",
+          "confidence": 0.935,
+          "outcome": "correct",
+          "why": "\"Himavt Distance University\" ≈ \"Himavat Distance University (until 2014)\" -[old name, until 2014]-> Himavat Open University -[LOCATED_IN]-> India"
+        },
+        {
+          "text": "جَامة فنار طرابلس",
+          "expected": "INST-13",
+          "kind": "arabic",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.783,
+          "outcome": "abstain",
+          "why": "closest is \"جامعة فنار طرابلس\" at 0.78, below 0.86"
+        },
+        {
+          "text": "جامعه دلتا الهلال",
+          "expected": "INST-05",
+          "kind": "arabic",
+          "got": "INST-05",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"جامعه دلتا الهلال\" -[Arabic name]-> Delta Crescent University -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "جَامعة الساحل المرجاني - بورتسدان",
+          "expected": "INST-11",
+          "kind": "arabic",
+          "got": "INST-11",
+          "status": "resolved",
+          "confidence": 0.977,
+          "outcome": "correct",
+          "why": "\"جَامعة الساحل المرجاني بورتسدان\" ≈ \"جامعة الساحل المرجاني - بورتسودان\" -[Arabic name]-> Coral Coast University of Port Sudan -[LOCATED_IN]-> Sudan"
+        },
+        {
+          "text": "جامعة اندوس كريسنت",
+          "expected": "INST-22",
+          "kind": "arabic",
+          "got": "INST-22",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"جامعة اندوس كريسنت\" -[Arabic name]-> Indus Crescent University -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "جامعه الفسطط الجديده",
+          "expected": "INST-06",
+          "kind": "arabic",
+          "got": "INST-06",
+          "status": "resolved",
+          "confidence": 0.955,
+          "outcome": "correct",
+          "why": "\"جامعه الفسطط الجديده\" ≈ \"جامعة الفسطاط الجديدة\" -[Arabic name]-> New Fustat University -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "معهد جبل عمان العالى",
+          "expected": "INST-16",
+          "kind": "arabic",
+          "got": "INST-16",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"معهد جبل عمان العالى\" -[Arabic name]-> Jabal Amman Institute -[LOCATED_IN]-> Jordan"
+        },
+        {
+          "text": "كلية شروق مينداناو",
+          "expected": "INST-30",
+          "kind": "arabic",
+          "got": "INST-30",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"كلية شروق مينداناو\" -[Arabic name]-> Mindanao Sunrise College -[LOCATED_IN]-> Philippines"
+        },
+        {
+          "text": "جامعة الكرنك التقنىة",
+          "expected": "INST-08",
+          "kind": "arabic",
+          "got": "INST-08",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"جامعة الكرنك التقنىة\" -[Arabic name]-> Karnak Polytechnic University -[LOCATED_IN]-> Egypt"
+        },
+        {
+          "text": "Visayas Bay Institute of Technplogy معهد خليج فيسايا للتكنولوجيا",
+          "expected": "INST-29",
+          "kind": "bilingual",
+          "got": "INST-29",
+          "status": "resolved",
+          "confidence": 0.99,
+          "outcome": "correct",
+          "why": "\"معهد خليج فيسايا للتكنولوجيا\" -[Arabic name]-> Visayas Bay Institute of Technology -[LOCATED_IN]-> Philippines; the Arabic and the English parts agree"
+        },
+        {
+          "text": "Al Salam Instiute for Sciences, Khartoum معهد السلام للعلوم - الخرطوم",
+          "expected": "INST-10",
+          "kind": "bilingual",
+          "got": "INST-10",
+          "status": "resolved",
+          "confidence": 0.99,
+          "outcome": "correct",
+          "why": "\"معهد السلام للعلوم الخرطوم\" -[Arabic name]-> Al Salam Institute for Sciences, Khartoum -[LOCATED_IN]-> Sudan; the Arabic and the English parts agree"
+        },
+        {
+          "text": "Al Waha Univeristy جامعة الواحة",
+          "expected": "INST-01",
+          "kind": "bilingual",
+          "got": "INST-01",
+          "status": "resolved",
+          "confidence": 0.99,
+          "outcome": "correct",
+          "why": "\"جامعة الواحة\" -[Arabic name]-> Al Waha University -[LOCATED_IN]-> UAE; the Arabic and the English parts agree"
+        },
+        {
+          "text": "Cyrene Valley Collee كلية وادي قورينا",
+          "expected": "INST-14",
+          "kind": "bilingual",
+          "got": "INST-14",
+          "status": "resolved",
+          "confidence": 0.99,
+          "outcome": "correct",
+          "why": "\"كلية وادي قورينا\" -[Arabic name]-> Cyrene Valley College -[LOCATED_IN]-> Libya; the Arabic and the English parts agree"
+        },
+        {
+          "text": "Kordofan Acacia Univ.",
+          "expected": "INST-09",
+          "kind": "abbreviated",
+          "got": "INST-09",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"Kordofan Acacia Univ.\" -[name]-> Kordofan Acacia University -[LOCATED_IN]-> Sudan"
+        },
+        {
+          "text": "Luzon Pearl Univ.",
+          "expected": "INST-28",
+          "kind": "abbreviated",
+          "got": "INST-28",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"Luzon Pearl Univ.\" -[name]-> Luzon Pearl University -[LOCATED_IN]-> Philippines"
+        },
+        {
+          "text": "Margalla Heights Inst.",
+          "expected": "INST-23",
+          "kind": "abbreviated",
+          "got": "INST-23",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"Margalla Heights Inst.\" -[name]-> Margalla Heights Institute -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "Petra Crest Univ.",
+          "expected": "INST-15",
+          "kind": "abbreviated",
+          "got": "INST-15",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"Petra Crest Univ.\" -[name]-> Petra Crest University -[LOCATED_IN]-> Jordan"
+        },
+        {
+          "text": "KARAKORAM BRIDGE UNIVERSITY",
+          "expected": "INST-24",
+          "kind": "lower_dotted",
+          "got": "INST-24",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"KARAKORAM BRIDGE UNIVERSITY\" -[name]-> Karakoram Bridge University -[LOCATED_IN]-> Pakistan"
+        },
+        {
+          "text": "NORTHMOOR UNIVERSITY",
+          "expected": "INST-25",
+          "kind": "lower_dotted",
+          "got": "INST-25",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"NORTHMOOR UNIVERSITY\" -[name]-> Northmoor University -[LOCATED_IN]-> UK"
+        },
+        {
+          "text": "KAVERI DELTA COLLEGE of COMMERCE",
+          "expected": "INST-20",
+          "kind": "lower_dotted",
+          "got": "INST-20",
+          "status": "resolved",
+          "confidence": 1.0,
+          "outcome": "correct",
+          "why": "\"KAVERI DELTA COLLEGE of COMMERCE\" -[name]-> Kaveri Delta College of Commerce -[LOCATED_IN]-> India"
+        }
+      ]
+    },
+    "unknown": {
+      "n": 10,
+      "correct": 0,
+      "abstain": 10,
+      "wrong": 0,
+      "accuracy": 0.0,
+      "abstain_rate": 1.0,
+      "wrong_rate": 0.0,
+      "ambiguous": 0,
+      "false_resolutions": 0,
+      "rows": [
+        {
+          "text": "Northern Lights University",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.608,
+          "outcome": "abstain",
+          "why": "closest is \"Tripoli Lighthouse University\" at 0.61, below 0.86"
+        },
+        {
+          "text": "Cairo Imperial College",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.691,
+          "outcome": "abstain",
+          "why": "closest is \"Cyrene Valley College\" at 0.69, below 0.86"
+        },
+        {
+          "text": "Harbour Point Institute of Design",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.477,
+          "outcome": "abstain",
+          "why": "closest is \"Sinai Heights Inst.\" at 0.48, below 0.86"
+        },
+        {
+          "text": "Silverleaf Academy of Arts",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.483,
+          "outcome": "abstain",
+          "why": "closest is \"WBS Westerley\" at 0.48, below 0.86"
+        },
+        {
+          "text": "Ramla Valley Technical University",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.55,
+          "outcome": "abstain",
+          "why": "closest is \"Rift Valley Technical College (until 2016)\" at 0.55, below 0.86"
+        },
+        {
+          "text": "جامعة النخيل الذهبية",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.433,
+          "outcome": "abstain",
+          "why": "closest is \"جامعة الكرنك التقنية\" at 0.43, below 0.86"
+        },
+        {
+          "text": "كلية الأفق الجديد",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.5,
+          "outcome": "abstain",
+          "why": "closest is \"جامعة الفسطاط الجديدة\" at 0.50, below 0.86"
+        },
+        {
+          "text": "Meridian Gate Business School",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.464,
+          "outcome": "abstain",
+          "why": "closest is \"Cyrene Valley College\" at 0.46, below 0.86"
+        },
+        {
+          "text": "Sunbridge Open College",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.5,
+          "outcome": "abstain",
+          "why": "closest is \"Mindanao Sunrise College\" at 0.50, below 0.86"
+        },
+        {
+          "text": "معهد القمر للعلوم",
+          "expected": null,
+          "kind": "unknown",
+          "got": null,
+          "status": "unresolved",
+          "confidence": 0.0,
+          "outcome": "abstain",
+          "why": "no known name is close to \"معهد القمر للعلوم\""
+        }
+      ]
+    }
+  },
+  "by_kind": {
+    "names": {
+      "official_en": {
+        "n": 30,
+        "correct": 30
+      },
+      "official_ar": {
+        "n": 30,
+        "correct": 30
+      },
+      "alias": {
+        "n": 57,
+        "correct": 57
+      },
+      "arabic_alias": {
+        "n": 2,
+        "correct": 2
+      },
+      "old_name": {
+        "n": 7,
+        "correct": 7
+      }
+    },
+    "noisy": {
+      "typo": {
+        "n": 10,
+        "correct": 10
+      },
+      "translit": {
+        "n": 8,
+        "correct": 8
+      },
+      "old_name_typo": {
+        "n": 3,
+        "correct": 3
+      },
+      "arabic": {
+        "n": 8,
+        "correct": 7
+      },
+      "bilingual": {
+        "n": 4,
+        "correct": 4
+      },
+      "abbreviated": {
+        "n": 4,
+        "correct": 4
+      },
+      "lower_dotted": {
+        "n": 3,
+        "correct": 3
+      }
+    }
+  },
+  "noisy_sweep_30_seeds": {
+    "n": 1200,
+    "correct": 1116,
+    "abstain": 84,
+    "wrong": 0,
+    "accuracy": 0.93,
+    "abstain_rate": 0.07,
+    "seeds": 30
+  }
+}
