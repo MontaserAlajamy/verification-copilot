@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Sqlite": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5166",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "Database__Provider": "Sqlite" }
+    },
+    "SqlServer": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5166",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "Database__Provider": "SqlServer" }
+    }
+  }
+}
