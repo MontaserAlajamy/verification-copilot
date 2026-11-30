@@ -1,0 +1,149 @@
+# How the Verification Copilot talks to a CRM. The default below is the mock CRM of CONTRACT.md
+# (integrations/crm/dotnet-crm, ASP.NET Core with EF Core, snake_case JSON like the contract).
+#
+# To connect a different CRM, copy this file, point CRM_MAPPING at the copy and change only what differs:
+#   1. `crm.base_url_env` / `auth`: which environment variables hold the base URL and the API key or token
+#      (values never go in this file: keep them in a secrets manager and inject them as env vars).
+#   2. `endpoints`: the paths of the CRM's own API ({case_id}, {institution_id} are filled in).
+#   3. `fields`: for each object, `copilot name: CRM JSON path`. A dotted path reads nested JSON
+#      ("applicant.name.en"); for objects the Copilot writes (note, suggestion, draft) the path is where the value is
+#      written. A field the CRM lacks can be left out unless it is marked required in mapping.py.
+#   4. `constants`: fixed values the CRM expects (the note author, the note kind, the starting suggestion status).
+#   5. `kinds`: rename the Copilot's suggestion kinds to the CRM's own (missing ones pass through unchanged).
+# No code changes: the loader (src/eduverify/crm/mapping.py) validates the file at start-up and the
+# integration's health endpoint reports a mapping error in plain words.
+
+version: 1
+
+crm:
+  base_url_env: CRM_BASE_URL          # e.g. https://crm.example.ae (TLS in production)
+  default_base_url: http://localhost:5166
+  timeout_s: 10
+  retry:
+    attempts: 4                        # 1 try + 3 retries, only on 429 / 5xx / network errors
+    backoff_s: 0.5                     # 0.5 s, 1 s, 2 s (a Retry-After header wins, capped at max_backoff_s)
+    max_backoff_s: 10
+  # documents are only fetched from these hosts (the CRM itself), never from any URL a webhook names
+  download_hosts: []                   # empty = the host of the base URL only
+
+auth:
+  type: api_key                        # api_key | bearer | none
+  header: X-Api-Key                    # api_key only
+  token_env: CRM_API_KEY               # the key or bearer token
+
+webhook:
+  secret_env: CRM_WEBHOOK_SECRET       # shared secret for X-Signature: sha256=<hex HMAC-SHA256 of the raw body>
+  signature_header: X-Signature
+  event_id_header: X-Event-Id
+  timestamp_header: X-Timestamp        # optional: unix seconds or ISO; when sent it must be inside the window
+  replay_window_s: 300
+  event_types:
+    email_received: email.received
+    document_uploaded: document.uploaded
+
+endpoints:
+  case: /api/cases/{case_id}
+  search: /api/cases                   # GET ?{search_param}=<text>
+  search_param: search
+  institution: /api/institutions/{institution_id}
+  notes: /api/cases/{case_id}/notes
+  suggestions: /api/cases/{case_id}/suggestions
+  health: /health                      # any answer below 500 counts as reachable
+
+# list responses: where the array is ("" = the body is the array; "items" = {"items": [...]})
+list_path: ""
+
+fields:
+  case:
+    crm_id: case_id                    # the CRM's own key, used in its URLs (the mock uses the reference itself)
+    reference: reference               # "EV-2026-0001": what institutions quote
+    holder_name_en: holder_name_en
+    holder_name_ar: holder_name_ar
+    institution_id: institution_id
+    institution_name: institution_name # optional: used when the institution cannot be fetched
+    degree: degree
+    major: major
+    graduation_year: graduation_year
+    certificate_number: certificate_number
+    opened_at: opened_at
+  institution:
+    id: id
+    name_en: name_en
+    name_ar: name_ar
+    country: country
+    verification_email: verification_email
+    alt_contact_email: alt_contact_email
+    typical_response_days: typical_response_days
+    accredited: accredited
+    aliases: aliases
+  # inbound webhook bodies (CONTRACT.md section 1)
+  email:
+    crm_email_id: email.crm_email_id
+    crm_case_id: email.crm_case_id
+    from: email.from
+    to: email.to
+    subject: email.subject
+    body: email.body
+    received_at: email.received_at
+    attachments: email.attachments
+  document:
+    crm_document_id: document.crm_document_id
+    crm_case_id: document.crm_case_id
+    file_name: document.file_name
+    mime: document.mime
+    download_url: document.download_url
+  # what the Copilot writes back (CONTRACT.md section 2)
+  note:
+    author: author
+    body: body
+    kind: kind
+  suggestion:
+    suggestion_id: suggestion_id
+    kind: kind
+    rule: rule
+    draft: draft
+    status: status
+  draft:
+    to: to
+    subject: subject
+    body: body
+    language: language
+  # staff decision (CONTRACT.md section 3)
+  decision:
+    decision: decision
+    decided_by: decided_by
+    draft: draft
+
+constants:
+  note_author: Verification Copilot
+  note_kind: ai_analysis
+  suggestion_status: pending
+
+kinds: {}                              # e.g. {send_consent_form: ConsentFormRequest}
+
+# optional read-only SQL adapter (CASE_SOURCE=sql): views the CRM's DBA creates for a read-only login
+sql:
+  url_env: CRM_SQL_URL                 # mssql+aioodbc://... | postgresql+asyncpg://... | sqlite+aiosqlite:///...
+  cases_view: v_copilot_cases
+  institutions_view: v_copilot_institutions
+  # column names in the views; the same Copilot names as fields.case / fields.institution
+  case_columns:
+    crm_id: case_id
+    reference: reference
+    holder_name_en: applicant_name_en
+    holder_name_ar: applicant_name_ar
+    institution_id: institution_id
+    degree: degree
+    major: major
+    graduation_year: graduation_year
+    certificate_number: certificate_number
+  institution_columns:
+    id: institution_id
+    name_en: name_en
+    name_ar: name_ar
+    country: country
+    verification_email: verification_email
+    alt_contact_email: alt_contact_email
+    typical_response_days: typical_response_days
+    accredited: accredited
+  search_limit: 20

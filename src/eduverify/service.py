@@ -151,8 +151,11 @@ def _match_event(case_id: str | None, method: str, conf: float, candidates: list
 
 async def ingest(s: AsyncSession, llm: LLM, email: EmailIn, external_id: str | None = None, threshold: float = 0.85,
                  polish_llm: LLM | None = None, now: datetime | None = None, owner: str | None = None,
-                 on_event: OnEvent | None = None, prices: tuple[float, float] = (0.0, 0.0)) -> IngestResult:
-    """`prices`: USD per million input / output tokens, for the cost estimate in the `done` event."""
+                 on_event: OnEvent | None = None, prices: tuple[float, float] = (0.0, 0.0),
+                 case_ids: list[str] | None = None) -> IngestResult:
+    """`prices`: USD per million input / output tokens, for the cost estimate in the `done` event.
+
+    `case_ids`: match only among these cases (a CRM case source's search results); None = every case."""
     emit = on_event or _quiet
     t0 = time.perf_counter()
     now = now or utcnow()
@@ -162,6 +165,9 @@ async def ingest(s: AsyncSession, llm: LLM, email: EmailIn, external_id: str | N
                 "attachments": list(email.attachments)})
     received = _parse_received(email.received_at, now)
     cases, insts, _ = await _load(s, owner)
+    if case_ids is not None:
+        keep = set(case_ids)
+        cases = [c for c in cases if c.id in keep]
     by_id = {c.id: c for c in cases}
     m = match_email(email.sender, email.subject, email.body, cases, list(insts.values()), threshold)
     await emit(_match_event(m.case_id, m.method, m.confidence, m.candidates, by_id, insts, text, "code"))

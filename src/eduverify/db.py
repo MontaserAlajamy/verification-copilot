@@ -10,6 +10,8 @@ CaseEvent    the case timeline
 CaseOverlay  demo mode: one visitor's view of a shared case (status set by their own actions)
 DemoVisitor  demo mode: a visitor's simulated "today"
 Document     an uploaded certificate/transcript: where the file is, what the model read, what the checks found
+CrmEvent     a CRM webhook (by its event_id, so a duplicate is a no-op) and how its processing went
+CrmSuggestion a suggestion the Copilot posted to the CRM, so a staff decision there finds its Action
 
 Demo isolation: rows a visitor creates carry `owner` (their X-Demo-Session). The seeded cases, institutions and
 first requests have owner NULL and are shared read-only; each visitor sees them as changed by their own actions.
@@ -198,6 +200,39 @@ class Document(Base):
     input_tokens: Mapped[int] = mapped_column(Integer, default=0)
     output_tokens: Mapped[int] = mapped_column(Integer, default=0)
     latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
+class CrmEvent(Base):
+    """One CRM webhook. status: queued | processing | done | failed (retried) | dead (gave up, see `error`)."""
+
+    __tablename__ = "crm_events"
+    event_id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    job_id: Mapped[str] = mapped_column(String(64))
+    type: Mapped[str] = mapped_column(String(40))
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    status: Mapped[str] = mapped_column(String(16), default="queued", index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    error: Mapped[str] = mapped_column(Text, default="")
+    progress: Mapped[dict] = mapped_column(JSON, default=dict)  # steps already done (note posted, ...) for retries
+    received_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+    processed_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+    latency_ms: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class CrmSuggestion(Base):
+    """A suggestion posted to the CRM. The decision comes back from a person in the CRM; nothing is sent here."""
+
+    __tablename__ = "crm_suggestions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)  # the suggestion_id the CRM knows
+    event_id: Mapped[str] = mapped_column(String(120), index=True)
+    crm_case_id: Mapped[str] = mapped_column(String(120))
+    case_id: Mapped[str | None] = mapped_column(String(32), nullable=True)  # the Copilot's case (the reference)
+    action_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    kind: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(16), default="pending")  # pending | approved | rejected | edited
+    decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
 
 

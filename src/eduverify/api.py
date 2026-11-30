@@ -31,6 +31,7 @@ from sqlalchemy import delete, func, select
 from . import __version__, chaser, documents, routes_kg, seed, service
 from .a2a import routes as a2a_routes
 from .config import ROOT, Settings
+from .crm import routes as crm_routes
 from .db import (
     Action,
     Case,
@@ -216,7 +217,9 @@ def add_weekdays(d: date, n: int) -> date:
 
 def create_app(settings: Settings | None = None, llm: LLM | None = None,
                limiter: RateLimiter | None = None, vision: LLM | None = None,
-               doc_limiter: RateLimiter | None = None, storage: Storage | None = None) -> FastAPI:
+               doc_limiter: RateLimiter | None = None, storage: Storage | None = None,
+               crm_transport: Any = None, crm_retry_delays: tuple[float, ...] | None = None) -> FastAPI:
+    """`crm_transport`: an httpx transport for the CRM client (tests use an in-process fake CRM)."""
     settings = settings or Settings.from_env()
     limiter = limiter or RateLimiter()
     doc_limiter = doc_limiter or RateLimiter(per_ip=20, global_cap=300, noun="documents")
@@ -239,34 +242,66 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
         app.state.doc_samples = documents.pick_samples(list(app.state.manifest.values()))
         app.state.cert_formats = documents.load_cert_formats(settings.data_dir)
         app.state.thumbs = {}
+        await start_crm(app, sessions)
         try:
             yield
         finally:
+            await stop_crm(app)
             await engine.dispose()
 
     app = FastAPI(title="Education Verification Copilot", version=__version__, lifespan=lifespan)
     app.state.settings = settings
 
+    def resolve_llm() -> LLM:
+        if app.state.llm is None:
+            app.state.llm = build_llm(settings.llm_provider, settings.llm_model, settings.openai_base_url)
+        return app.state.llm
+
+    def resolve_vision() -> LLM:
+        if app.state.vision is None:
+            if settings.llm_provider == "fake":
+                app.state.vision = documents.build_fake_vision(settings.data_dir)
+            else:
+                app.state.vision = build_llm(settings.llm_provider, settings.vision_model or settings.llm_model,
+                                             settings.openai_base_url)
+        return app.state.vision
+
     def get_llm(request: Request) -> LLM:
-        if request.app.state.llm is None:
-            try:
-                request.app.state.llm = build_llm(settings.llm_provider, settings.llm_model, settings.openai_base_url)
-            except Exception as e:  # missing key or model
-                raise HTTPException(503, f"LLM not configured: {e}") from e
-        return request.app.state.llm
+        try:
+            return resolve_llm()
+        except Exception as e:  # missing key or model
+            raise HTTPException(503, f"LLM not configured: {e}") from e
 
     def get_vision(request: Request) -> LLM:
-        if request.app.state.vision is None:
-            if settings.llm_provider == "fake":
-                request.app.state.vision = documents.build_fake_vision(settings.data_dir)
-            else:
-                try:
-                    request.app.state.vision = build_llm(settings.llm_provider,
-                                                         settings.vision_model or settings.llm_model,
-                                                         settings.openai_base_url)
-                except Exception as e:
-                    raise HTTPException(503, f"Vision model not configured: {e}") from e
-        return request.app.state.vision
+        try:
+            return resolve_vision()
+        except Exception as e:
+            raise HTTPException(503, f"Vision model not configured: {e}") from e
+
+    async def start_crm(app: FastAPI, sessions: Any) -> None:
+        """The CRM integration (webhooks in, REST out). A bad mapping does not stop the API: health reports it."""
+        from .crm.setup import build_deps
+        from .crm.worker import RETRY_DELAYS_S, CrmWorker
+
+        app.state.crm_worker, app.state.crm_error = None, ""
+        try:
+            deps = build_deps(settings, sessions, llm=resolve_llm, vision=resolve_vision, storage=storage,
+                              transport=crm_transport)
+        except Exception as e:  # MappingError, unknown CASE_SOURCE, missing SQL URL
+            app.state.crm_error = f"{type(e).__name__}: {e}"
+            return
+        worker = CrmWorker(sessions, deps, retry_delays=crm_retry_delays or RETRY_DELAYS_S)
+        await worker.start()
+        app.state.crm_worker = worker
+
+    async def stop_crm(app: FastAPI) -> None:
+        worker = getattr(app.state, "crm_worker", None)
+        if worker is not None:
+            await worker.stop()
+            await worker.deps.client.aclose()
+            aclose = getattr(worker.deps.source, "aclose", None)
+            if aclose is not None:
+                await aclose()
 
     def model_label() -> str:
         if settings.llm_provider == "fake":
@@ -722,6 +757,7 @@ def create_app(settings: Settings | None = None, llm: LLM | None = None,
                         headers={"Cache-Control": "private, max-age=3600"})
 
     app.include_router(routes_kg.make_router(get_owner, today))  # institution knowledge graph: /v1/kg/...
+    app.include_router(crm_routes.make_router())  # CRM webhooks in, decisions, health: /v1/integrations/crm/...
     app.include_router(a2a_routes.build_router(  # A2A agents: /.well-known/agent-card.json, /a2a/{agent}
         get_llm, get_vision, storage, get_owner, limiter, doc_limiter, client_ip, now_for))
 

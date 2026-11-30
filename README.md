@@ -138,6 +138,16 @@ uv run python -m eduverify.evals a2a --model <reader> --vision-model <vision> \
 
 Measured (2026-11-28, `evals/history/2026-11-28-a2a-*`): **120 replies** through orchestrator → Outreach with nvidia/nemotron-3.5-super-vl: **0.992 fully correct** (119/120; direct pipeline 1.0), case match 1.0, 0 unsafe sign-offs, 0 of 2 injected instructions obeyed, every task `completed`, p50 1.4 s / p95 2.4 s per reply, $0.11. **24 documents** (a spread over every planted issue, quality and language; the call budget did not cover all 60) through orchestrator → Intake → Checker with qwen/qwen3.7-flash: field accuracy **0.896 vs 0.906** for the direct pipeline on the same 24 (−0.01, inside the 0.02 gate), institution 24/24, planted issues 6/6 found (2 false alarms), 10 sent to the human queue, p50 17 s / p95 35 s, $0.008. 145 model calls, $0.12 in all.
 
+## CRM integration
+
+The Copilot plugs into a company CRM (ASP.NET + EF Core on SQL Server, or anything else) over HTTP only: signed
+webhooks in (`POST /v1/integrations/crm/events`: `email.received`, `document.uploaded`), REST calls out (read the case,
+post a note and a pending suggestion), staff decide in the CRM (`POST /v1/integrations/crm/suggestions/{id}/decision`),
+`GET /v1/integrations/crm/health`. `CASE_SOURCE=local|http|sql` picks where cases come from;
+`integrations/crm/mapping.yaml` maps another CRM's names without code; `python -m eduverify.crm.worker --drain` works
+off a backlog. Contract: `integrations/crm/CONTRACT.md`; design, security, operations and an end-to-end run against
+the .NET mock CRM: [docs/CRM_INTEGRATION.md](docs/CRM_INTEGRATION.md).
+
 ## AWS
 
 Run it on one EC2 box with documents in a private S3 bucket: `STORAGE=s3 S3_BUCKET=<bucket>` (optional `S3_PREFIX`,

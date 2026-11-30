@@ -30,6 +30,8 @@ class Settings(BaseModel):
     price_out: float = 0.0  # USD per million output tokens
     storage_dir: Path = ROOT / "storage"  # uploaded documents (LocalStorage; S3 later)
     vision_model: str = ""  # the model that reads documents; empty = llm_model
+    case_source: str = "local"  # local | http (the CRM's REST API) | sql (read-only views); see docs/CRM_INTEGRATION.md
+    crm_mapping: Path | None = None  # integrations/crm/mapping.yaml when None
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -50,4 +52,6 @@ class Settings(BaseModel):
             price_out=float(env.get("PRICE_OUT", "0") or 0),
             storage_dir=Path(env.get("STORAGE_DIR", str(ROOT / "storage"))),
             vision_model=env.get("VISION_MODEL", ""),
+            case_source=(env.get("CASE_SOURCE") or "local").strip().lower(),
+            crm_mapping=Path(env["CRM_MAPPING"]) if env.get("CRM_MAPPING") else None,
         )
