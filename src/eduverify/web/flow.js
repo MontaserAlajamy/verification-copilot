@@ -12,7 +12,7 @@
   const THINK_MIN = 460;                // ms the "thinking" state shows even when the model was instant
   const CATCHUP_LAG = 12000;            // ms behind the real events before playback speeds up
   const REPLAY_GAP_MAX = 2000;          // long waits are compressed to this in a replay
-  const TONES = { sky: "#1d4ed8", risk: "#be185d", ok: "#15803d", wait: "#b45309", err: "#dc2626", mute: "#64748b" };
+  const TONES = { sky: "#1f3a5f", risk: "#7a1f2b", ok: "#2e6b45", wait: "#9a6a12", err: "#b3261e", mute: "#5d6a60" };
   const reducedMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const reduced = () => reducedMQ.matches;
 
@@ -216,7 +216,7 @@
     s("feMergeNode", { in: "b" }, m);
     s("feMergeNode", { in: "SourceGraphic" }, m);
     const bg = s("pattern", { id: "fl-dots", width: "20", height: "20", patternUnits: "userSpaceOnUse" }, defs);
-    s("circle", { cx: "1", cy: "1", r: "1", fill: "#cbd5e1", opacity: "0.45" }, bg);
+    s("circle", { cx: "1", cy: "1", r: "1", fill: "#c3ccbd", opacity: "0.45" }, bg);
     s("rect", { x: 0, y: 0, width: L.vb[0], height: L.vb[1], fill: "url(#fl-dots)", class: "fl-grid" }, svg);
 
     const gEdges = s("g", { class: "fl-edges" }, svg);
@@ -238,8 +238,8 @@
   function buildNode(parent, id, b) {
     const sp = SPEC[id];
     const g = s("g", { class: "fn" + (sp.risk ? " fn-risk" : "") + (sp.tag === "code" ? " fn-code" : "") + (sp.tag === "model" ? " fn-model" : ""), "data-node": id }, parent);
-    const box = s("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 11, class: "fn-box" }, g);
-    s("rect", { x: b.x + 12, y: b.y + 11, width: 26, height: 26, rx: 7, class: "fn-tile" }, g);
+    const box = s("rect", { x: b.x, y: b.y, width: b.w, height: b.h, rx: 4, class: "fn-box" }, g);
+    s("rect", { x: b.x + 12, y: b.y + 11, width: 26, height: 26, rx: 3, class: "fn-tile" }, g);
     s("path", { d: ICONS[sp.icon], class: "fn-icon", transform: `translate(${b.x + 15},${b.y + 14}) scale(0.833)` }, g);
     const title = s("text", { x: b.x + 46, y: b.y + 29, class: "fn-title", "font-size": 14.5 }, g);
     const node = { g, box, title, b, lines: [], tag: null };

@@ -451,7 +451,7 @@
         if (flow) flow.decision({ kind: a.kind, approved: approve, isEmail: !!d });
         note.textContent = approve ? (d ? (res.status === "edited" ? "Approved with your edits. " : "Approved. ") + "Ready to send by a person from their own mailbox: nothing is sent from here."
           : "Approved and recorded with your name.") : "Rejected.";
-        box.classList.add("decided");
+        box.classList.add("decided", approve ? "approved" : "rejected");
         setTimeout(onDone, 900);
       } catch (e) { note.textContent = e.message; ok.disabled = no.disabled = false; }
     }
