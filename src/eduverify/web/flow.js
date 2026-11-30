@@ -12,7 +12,7 @@
   const THINK_MIN = 460;                // ms the "thinking" state shows even when the model was instant
   const CATCHUP_LAG = 12000;            // ms behind the real events before playback speeds up
   const REPLAY_GAP_MAX = 2000;          // long waits are compressed to this in a replay
-  const TONES = { sky: "#8fd3ff", risk: "#ff5c8a", ok: "#3fb950", wait: "#f2b84b", err: "#ff7b72", mute: "#9fb6cc" };
+  const TONES = { sky: "#1d4ed8", risk: "#be185d", ok: "#15803d", wait: "#b45309", err: "#dc2626", mute: "#64748b" };
   const reducedMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const reduced = () => reducedMQ.matches;
 
@@ -216,7 +216,7 @@
     s("feMergeNode", { in: "b" }, m);
     s("feMergeNode", { in: "SourceGraphic" }, m);
     const bg = s("pattern", { id: "fl-dots", width: "20", height: "20", patternUnits: "userSpaceOnUse" }, defs);
-    s("circle", { cx: "1", cy: "1", r: "1", fill: "#2a4a6b", opacity: "0.45" }, bg);
+    s("circle", { cx: "1", cy: "1", r: "1", fill: "#cbd5e1", opacity: "0.45" }, bg);
     s("rect", { x: 0, y: 0, width: L.vb[0], height: L.vb[1], fill: "url(#fl-dots)", class: "fl-grid" }, svg);
 
     const gEdges = s("g", { class: "fl-edges" }, svg);

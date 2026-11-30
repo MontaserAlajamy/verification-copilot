@@ -14,13 +14,13 @@
   ];
   // case states -> colour (the same deep-sea palette as the chase board)
   const STATE = {
-    awaiting_reply: ["#f2b84b", "Awaiting reply"], waiting_auto_reply: ["#9fb6cc", "Out of office"],
-    needs_documents: ["#8fd3ff", "Needs documents"], needs_consent: ["#8fd3ff", "Needs consent"],
-    fee_pending: ["#c9a7ff", "Fee pending"], forwarded: ["#c9a7ff", "Forwarded"],
-    ready_for_signoff: ["#3fb950", "Ready for sign-off"], review_denial: ["#ff7b72", "Review denial"],
-    needs_person: ["#ff5c8a", "Needs a person"], verified: ["#3fb950", "Verified"], not_verified: ["#ff7b72", "Not verified"],
+    awaiting_reply: ["#b45309", "Awaiting reply"], waiting_auto_reply: ["#64748b", "Out of office"],
+    needs_documents: ["#1d4ed8", "Needs documents"], needs_consent: ["#1d4ed8", "Needs consent"],
+    fee_pending: ["#6d28d9", "Fee pending"], forwarded: ["#6d28d9", "Forwarded"],
+    ready_for_signoff: ["#15803d", "Ready for sign-off"], review_denial: ["#dc2626", "Review denial"],
+    needs_person: ["#be185d", "Needs a person"], verified: ["#15803d", "Verified"], not_verified: ["#dc2626", "Not verified"],
   };
-  const TYPE_COLOR = { Institution: "#8fd3ff", Name: "#f4f8fc", Country: "#f2b84b", Contact: "#7fd6c8", CertFormat: "#9fb6cc" };
+  const TYPE_COLOR = { Institution: "#1d4ed8", Name: "#0f172a", Country: "#b45309", Contact: "#0f766e", CertFormat: "#64748b" };
   const TYPE_LABEL = { Name: "Name", Country: "Country", Accreditation: "Accreditation", Contact: "Contact", CertFormat: "Certificate format", Case: "Case" };
 
   // ---------------------------------------------------------------- tiny helpers
@@ -60,7 +60,7 @@
   const bdi = (text, cls) => el("bdi", { dir: "auto", class: cls, text: String(text == null ? "" : text) });
   const clip = (t, n) => (t.length > n ? t.slice(0, Math.max(1, n - 1)) + "…" : t);
   const stateName = (s) => (STATE[s] ? STATE[s][1] : String(s || "").replace(/_/g, " "));
-  const stateColor = (s) => (STATE[s] ? STATE[s][0] : "#9fb6cc");
+  const stateColor = (s) => (STATE[s] ? STATE[s][0] : "#64748b");
 
   // ---------------------------------------------------------------- the section's own markup
   const q = el("input", { id: "kg-q", type: "search", name: "q", maxlength: "200", dir: "auto", autocomplete: "off",
@@ -126,11 +126,11 @@
 
   function nodeStyle(it) {
     const n = it.n;
-    if (it.group === "Case") return { fill: stateColor(n.props.status), stroke: "#0a2540" };
-    if (it.group === "Accreditation") return { fill: n.props.status === "accredited" ? "#3fb950" : "#ff7b72", stroke: "#0a2540" };
-    if (it.group === "Contact") return { fill: it.e && it.e.type === "FORWARDED_TO" ? "#c9a7ff" : TYPE_COLOR.Contact, stroke: "#0a2540" };
-    if (it.group === "Name") return { fill: it.e && it.e.props.kind === "old_name" ? "none" : TYPE_COLOR.Name, stroke: it.e && it.e.props.kind === "old_name" ? "#f2b84b" : "#0a2540", dash: it.e && it.e.props.kind === "old_name" };
-    return { fill: TYPE_COLOR[it.group] || "#9fb6cc", stroke: "#0a2540" };
+    if (it.group === "Case") return { fill: stateColor(n.props.status), stroke: "#ffffff" };
+    if (it.group === "Accreditation") return { fill: n.props.status === "accredited" ? "#15803d" : "#dc2626", stroke: "#ffffff" };
+    if (it.group === "Contact") return { fill: it.e && it.e.type === "FORWARDED_TO" ? "#6d28d9" : TYPE_COLOR.Contact, stroke: "#ffffff" };
+    if (it.group === "Name") return { fill: it.e && it.e.props.kind === "old_name" ? "none" : TYPE_COLOR.Name, stroke: it.e && it.e.props.kind === "old_name" ? "#b45309" : "#ffffff", dash: it.e && it.e.props.kind === "old_name" };
+    return { fill: TYPE_COLOR[it.group] || "#64748b", stroke: "#ffffff" };
   }
 
   function describe(it) {
@@ -205,7 +205,7 @@
     stage.replaceChildren(root_);
 
     // legend: node colours, and (narrow) the numbered list the dots stand for
-    const keys = [["Institution", TYPE_COLOR.Institution], ["Name", TYPE_COLOR.Name], ["Old name", "#f2b84b", true], ["Country", TYPE_COLOR.Country], ["Accredited", "#3fb950"], ["Not accredited", "#ff7b72"], ["Contact", TYPE_COLOR.Contact], ["Learned contact", "#c9a7ff"]];
+    const keys = [["Institution", TYPE_COLOR.Institution], ["Name", TYPE_COLOR.Name], ["Old name", "#b45309", true], ["Country", TYPE_COLOR.Country], ["Accredited", "#15803d"], ["Not accredited", "#dc2626"], ["Contact", TYPE_COLOR.Contact], ["Learned contact", "#6d28d9"]];
     const seen = [...new Set(lay.items.filter((i) => i.group === "Case").map((i) => i.n.props.status))];
     fill(legend,
       el("ul", { class: "kg-keys", "aria-label": "Legend" },

@@ -7,7 +7,7 @@
 .flow-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .panel-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
-  padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); background: rgba(10, 37, 64, 0.35);
+  padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); background: #f8fafc;
 }
 .panel-head .card-h { margin: 0; }
 .present-title { display: none; font-weight: 650; font-size: 18px; letter-spacing: -0.01em; }
@@ -25,7 +25,7 @@
 .seg .ctl { border-radius: 0; margin-left: -1px; font-family: var(--mono); font-weight: 500; }
 .seg .ctl:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
 .seg .ctl:last-child { border-radius: 0 8px 8px 0; }
-.seg .ctl[aria-pressed="true"] { background: rgba(143, 211, 255, 0.14); border-color: var(--sky); color: var(--sky); position: relative; }
+.seg .ctl[aria-pressed="true"] { background: rgba(29, 78, 216, 0.14); border-color: var(--sky); color: var(--sky); position: relative; }
 .pane-flow { display: flex; flex-direction: column; min-height: 0; flex: 1; }
 
 /* caption: one sentence about what is happening now */
@@ -54,9 +54,9 @@
 body.flow-presenting { overflow: hidden; }
 .flow-card.presenting {
   position: fixed; inset: 0; z-index: 50; border: 0; border-radius: 0; background: var(--ground);
-  background-image: radial-gradient(1200px 700px at 50% 38%, rgba(143, 211, 255, 0.07), transparent 70%);
+  background-image: radial-gradient(1200px 700px at 50% 38%, rgba(29, 78, 216, 0.07), transparent 70%);
 }
-.presenting .panel-head { padding: 12px 28px; background: transparent; border-bottom-color: rgba(42, 74, 107, 0.6); }
+.presenting .panel-head { padding: 12px 28px; background: transparent; border-bottom-color: rgba(203, 213, 225, 0.6); }
 .presenting .present-title { display: block; }
 .presenting .panel-head .card-h { display: none; }
 .presenting .pane-flow { flex: 1; display: flex; }
@@ -67,7 +67,7 @@ body.flow-presenting { overflow: hidden; }
 .presenting .flow-svg { height: 100%; max-height: 100%; }
 .presenting .flow-dock {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 10px 28px 14px;
-  border-top: 1px solid rgba(42, 74, 107, 0.6); background: rgba(14, 49, 82, 0.55);
+  border-top: 1px solid rgba(203, 213, 225, 0.6); background: #f8fafc;
 }
 .presenting .flow-dock .samples { margin: 0; justify-content: center; max-width: 1400px; display: flex; flex-wrap: wrap; }
 .presenting .flow-dock .sample { min-height: 38px; padding: 6px 12px; font-size: 13px; }
@@ -76,15 +76,15 @@ body.flow-presenting { overflow: hidden; }
 /* ---------------------------------------------------------------- the diagram */
 .flow-svg text { font-family: var(--sans); fill: var(--text); }
 .flow-svg .fl-grid { opacity: 0.55; }
-.t-sky { --tc: #8fd3ff; }
-.t-risk { --tc: #ff5c8a; }
-.t-ok { --tc: #3fb950; }
-.t-wait { --tc: #f2b84b; }
-.t-err { --tc: #ff7b72; }
-.t-mute { --tc: #9fb6cc; }
+.t-sky { --tc: #1d4ed8; }
+.t-risk { --tc: #be185d; }
+.t-ok { --tc: #15803d; }
+.t-wait { --tc: #b45309; }
+.t-err { --tc: #dc2626; }
+.t-mute { --tc: #64748b; }
 
 /* edges */
-.fe-base { fill: none; stroke: #2a4a6b; stroke-width: 1.6; transition: stroke 0.5s, stroke-opacity 0.5s; }
+.fe-base { fill: none; stroke: #cbd5e1; stroke-width: 1.6; transition: stroke 0.5s, stroke-opacity 0.5s; }
 .fe-flow { fill: none; stroke: transparent; stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; }
 .fe.is-hot .fe-base { stroke: var(--tc); stroke-opacity: 0.4; }
 .fe.is-hot .fe-flow { stroke: var(--tc); stroke-opacity: 0.85; animation: fl-dash 0.7s linear infinite; }
@@ -92,66 +92,66 @@ body.flow-presenting { overflow: hidden; }
 
 /* nodes */
 .fn { transition: opacity 0.4s var(--ease-land); }
-.fn-box { fill: #0e3152; stroke: #2a4a6b; stroke-width: 1.3; transition: stroke 0.3s, fill 0.3s; }
-.fn-tile { fill: rgba(143, 211, 255, 0.1); }
+.fn-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.3; transition: stroke 0.3s, fill 0.3s; }
+.fn-tile { fill: rgba(29, 78, 216, 0.1); }
 .fn-icon { fill: none; stroke: var(--sky); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.fn-risk .fn-tile { fill: rgba(255, 92, 138, 0.13); }
+.fn-risk .fn-tile { fill: rgba(190, 24, 93, 0.13); }
 .fn-risk .fn-icon { stroke: var(--pink); }
 .fn-title { font-weight: 650; letter-spacing: -0.005em; }
-.fn-tagpill rect { fill: rgba(143, 211, 255, 0.08); stroke: rgba(143, 211, 255, 0.35); stroke-width: 1; }
+.fn-tagpill rect { fill: rgba(29, 78, 216, 0.08); stroke: rgba(29, 78, 216, 0.35); stroke-width: 1; }
 .flow-svg .fn-tagpill text { fill: var(--sky); font-family: var(--mono); font-weight: 600; letter-spacing: 0.06em; }
-.fn-tagpill.tag-model rect { fill: rgba(196, 160, 255, 0.1); stroke: rgba(196, 160, 255, 0.45); }
-.flow-svg .fn-tagpill.tag-model text { fill: #d2b8ff; }
-.fn-tagpill.tag-inbox rect { fill: transparent; stroke: rgba(159, 182, 204, 0.35); }
+.fn-tagpill.tag-model rect { fill: rgba(109, 40, 217, 0.1); stroke: rgba(109, 40, 217, 0.45); }
+.flow-svg .fn-tagpill.tag-model text { fill: #6d28d9; }
+.fn-tagpill.tag-inbox rect { fill: transparent; stroke: rgba(100, 116, 139, 0.35); }
 .flow-svg .fn-tagpill.tag-inbox text { fill: var(--muted); }
 .flow-svg .fn-line { fill: var(--text); }
 .flow-svg .fn-line.fn-mono { font-family: var(--mono); font-size: 12px; }
 .flow-svg .fn-line.c-ok { fill: var(--green); }
 .flow-svg .fn-line.c-err { fill: var(--red); }
-.flow-svg .fn-line.c-risk { fill: #ff8fb0; }
+.flow-svg .fn-line.c-risk { fill: #be185d; }
 .flow-svg .fn-line.c-sky { fill: var(--sky); }
 .flow-svg .fn-line.c-wait { fill: var(--amber); }
 .flow-svg .fn-line.c-mute { fill: var(--muted); }
 
 .running .fn { opacity: 0.5; }
 .running .fn.is-active, .running .fn.is-hold { opacity: 1; }
-.fn.is-active .fn-box { stroke: var(--sky); fill: #113a60; filter: drop-shadow(0 0 10px rgba(143, 211, 255, 0.42)); }
-.fn-risk.is-active .fn-box { stroke: var(--pink); filter: drop-shadow(0 0 10px rgba(255, 92, 138, 0.45)); }
-.fn.tone-ok .fn-box { stroke: rgba(63, 185, 80, 0.75); }
-.fn.tone-risk .fn-box { stroke: rgba(255, 92, 138, 0.85); fill: #2a2850; filter: drop-shadow(0 0 9px rgba(255, 92, 138, 0.35)); }
-.fn.tone-wait .fn-box { stroke: rgba(242, 184, 75, 0.8); }
-.fn.tone-err .fn-box { stroke: var(--red); filter: drop-shadow(0 0 8px rgba(255, 123, 114, 0.35)); }
-.fn.is-hold .fn-box { stroke: #d2b8ff; animation: fl-breathe 1.4s ease-in-out infinite; }
+.fn.is-active .fn-box { stroke: var(--sky); fill: #eff6ff; filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.42)); }
+.fn-risk.is-active .fn-box { stroke: var(--pink); filter: drop-shadow(0 0 10px rgba(190, 24, 93, 0.45)); }
+.fn.tone-ok .fn-box { stroke: rgba(21, 128, 61, 0.75); }
+.fn.tone-risk .fn-box { stroke: rgba(190, 24, 93, 0.85); fill: #fdf2f8; filter: drop-shadow(0 0 9px rgba(190, 24, 93, 0.35)); }
+.fn.tone-wait .fn-box { stroke: rgba(180, 83, 9, 0.8); }
+.fn.tone-err .fn-box { stroke: var(--red); filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.35)); }
+.fn.is-hold .fn-box { stroke: #6d28d9; animation: fl-breathe 1.4s ease-in-out infinite; }
 .fl-ping { fill: none; stroke-width: 2; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 
 /* run summary + legend */
 .fl-done { transition: opacity 0.4s; }
-.fl-done rect { fill: #0f3a45; stroke: rgba(63, 185, 80, 0.55); }
+.fl-done rect { fill: #f0fdf4; stroke: rgba(21, 128, 61, 0.55); }
 .flow-svg .fl-done text { fill: var(--green); font-family: var(--mono); }
-.flow-svg .fl-done .fl-done-2 { fill: #b9e8c3; }
-.fl-done.tone-risk rect { fill: #2a2850; stroke: rgba(255, 92, 138, 0.6); }
-.flow-svg .fl-done.tone-risk text { fill: #ff8fb0; }
-.flow-svg .fl-done.tone-risk .fl-done-2 { fill: #ffc2d3; }
-.fl-done.tone-wait rect { fill: #2b3a3f; stroke: rgba(242, 184, 75, 0.6); }
+.flow-svg .fl-done .fl-done-2 { fill: #166534; }
+.fl-done.tone-risk rect { fill: #fdf2f8; stroke: rgba(190, 24, 93, 0.6); }
+.flow-svg .fl-done.tone-risk text { fill: #be185d; }
+.flow-svg .fl-done.tone-risk .fl-done-2 { fill: #9d174d; }
+.fl-done.tone-wait rect { fill: #fffbeb; stroke: rgba(180, 83, 9, 0.6); }
 .flow-svg .fl-done.tone-wait text { fill: var(--amber); }
-.flow-svg .fl-done.tone-wait .fl-done-2 { fill: #f7dca6; }
-.fl-done.tone-sky rect { fill: #103a5e; stroke: rgba(143, 211, 255, 0.45); }
+.flow-svg .fl-done.tone-wait .fl-done-2 { fill: #92400e; }
+.fl-done.tone-sky rect { fill: #eff6ff; stroke: rgba(29, 78, 216, 0.45); }
 .flow-svg .fl-done.tone-sky text { fill: var(--sky); }
-.flow-svg .fl-done.tone-sky .fl-done-2 { fill: #c4e9ff; }
-.fl-done.tone-err rect { fill: rgba(255, 123, 114, 0.1); stroke: var(--red); }
+.flow-svg .fl-done.tone-sky .fl-done-2 { fill: #1e40af; }
+.fl-done.tone-err rect { fill: rgba(220, 38, 38, 0.1); stroke: var(--red); }
 .flow-svg .fl-done.tone-err text { fill: var(--red); }
 .flow-svg .fl-legend text { fill: var(--muted); }
 
 /* particles */
 .fp-trail { fill: none; stroke: var(--tc); stroke-linecap: round; }
 .fp-head { fill: #fff; stroke: var(--tc); stroke-width: 2.4; }
-.fp-chip rect { fill: #0a2540; stroke: var(--tc); stroke-width: 1.2; }
+.fp-chip rect { fill: #ffffff; stroke: var(--tc); stroke-width: 1.2; }
 .flow-svg .fp-chip text { fill: var(--tc); font-family: var(--mono); font-weight: 600; }
 
 @keyframes fl-dash { to { stroke-dashoffset: -9; } }
 @keyframes fl-breathe {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(196, 160, 255, 0.25)); }
-  50% { filter: drop-shadow(0 0 14px rgba(196, 160, 255, 0.7)); }
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(109, 40, 217, 0.25)); }
+  50% { filter: drop-shadow(0 0 14px rgba(109, 40, 217, 0.7)); }
 }
 
 @media (max-width: 760px) {
@@ -169,7 +169,7 @@ body.flow-presenting { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fe.is-hot .fe-flow { animation: none; stroke-dasharray: none; }
-  .fn.is-hold .fn-box { animation: none; filter: drop-shadow(0 0 10px rgba(196, 160, 255, 0.5)); }
+  .fn.is-hold .fn-box { animation: none; filter: drop-shadow(0 0 10px rgba(109, 40, 217, 0.5)); }
 }
 
 /* the columns are sticky (each a stacking context): lift the presenting flow's column above its siblings */
