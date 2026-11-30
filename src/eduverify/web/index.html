@@ -6,10 +6,10 @@
 <title>Verification Copilot: chase board</title>
 <meta name="description" content="Reads university replies, matches them to cases and drafts the follow-ups. A person approves every step.">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="app.css?v=20">
-<link rel="stylesheet" href="flow.css?v=20">
-<link rel="stylesheet" href="docs.css?v=20">
-<link rel="stylesheet" href="kg.css?v=20">
+<link rel="stylesheet" href="app.css?v=30">
+<link rel="stylesheet" href="flow.css?v=30">
+<link rel="stylesheet" href="docs.css?v=30">
+<link rel="stylesheet" href="kg.css?v=30">
 </head>
 <body>
 <a class="skip" href="#samples-h">Skip to the sample replies</a>
@@ -29,17 +29,26 @@
     </div>
     <nav class="links" aria-label="Page">
       <button type="button" class="linkbtn" id="reset">Reset demo</button>
-      <a href="#kg">Knowledge graph</a>
-      <a href="#how">How it works</a>
+      <a href="#kg" class="m-only">Knowledge graph</a>
+      <a href="#how" class="m-only">How it works</a>
     </nav>
   </div>
 </header>
 
-<main class="grid">
-  <!-- ============================================================ INBOX -->
-  <section class="col inbox-col" aria-labelledby="inbox-h">
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <a href="#workstation" class="rail-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4zM9 19h6M12 15v4"/></svg>Workstation</a>
+    <a href="#pipeline" class="rail-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg>Chase pipeline</a>
+    <a href="#kg" class="rail-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Knowledge graph</a>
+    <a href="#how" class="rail-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8M8 18h5"/></svg>How it works</a>
+    <div class="rail-note"><b>Synthetic data only</b><span>Fictional universities, people and documents. Nothing is ever sent.</span></div>
+  </nav>
+
+  <div class="stage">
+    <main class="ws" id="workstation">
+      <section class="queue" aria-labelledby="inbox-h">
     <div class="card inbox-card">
-      <h2 id="inbox-h" class="card-h">Inbox</h2>
+      <div class="panel-head"><h2 id="inbox-h" class="card-h">Intake queue</h2><span class="hint-r">university replies</span></div>
       <h3 class="sub-h" id="samples-h" tabindex="-1">Try a reply from a university</h3>
       <div class="samples" id="samples" role="group" aria-labelledby="samples-h">
         <span class="empty">Loading samples…</span>
@@ -65,10 +74,8 @@
         <li class="empty">Nothing read yet.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- ============================================================ LIVE FLOW -->
-  <section class="col flow-col" aria-labelledby="flow-h">
+      </section>
+      <section class="flow-col" aria-labelledby="flow-h">
     <div class="card flow-card" id="flow-card">
       <div class="panel-head">
         <h2 class="card-h" id="flow-h">Live flow</h2>
@@ -92,20 +99,19 @@
         <div class="flow-dock" id="flow-dock"></div>
       </div>
     </div>
-  </section>
+      </section>
+    </main>
 
-  <!-- ============================================================ CHASE BOARD -->
-  <section class="col board-col" aria-labelledby="board-h">
+    <section class="pipeline" id="pipeline" aria-labelledby="board-h" tabindex="-1">
     <div class="card board-card">
       <div class="board-head">
-        <h2 id="board-h" class="card-h">Chase board</h2>
+        <h2 id="board-h" class="card-h">Chase pipeline</h2>
         <span class="board-date" id="board-date"></span>
       </div>
       <div class="tally" id="tally" aria-live="polite"></div>
       <div id="board" class="board"><p class="empty">Loading cases…</p></div>
     </div>
-  </section>
-</main>
+    </section>
 
 <!-- ============================================================ CASE DRAWER -->
 <div class="scrim" id="scrim" hidden></div>
@@ -137,9 +143,12 @@
   <p class="foot" id="foot">Synthetic data only: fictional universities, people and addresses. Your emails, decisions and date stay in your browser session.</p>
 </section>
 
-<script src="flow.js?v=20"></script>
-<script src="docs.js?v=20"></script>
-<script src="app.js?v=20"></script>
-<script src="kg.js?v=20"></script>
+  </div>
+</div>
+
+<script src="flow.js?v=30"></script>
+<script src="docs.js?v=30"></script>
+<script src="app.js?v=30"></script>
+<script src="kg.js?v=30"></script>
 </body>
 </html>

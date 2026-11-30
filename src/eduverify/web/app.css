@@ -312,7 +312,7 @@ body {
 .sub-h, .group-h { font-family: var(--serif); font-weight: 600; }
 .flow-card { position: relative; }
 .flow-card::before {
-  content: ""; position: absolute; inset: 60px 20% 20px; pointer-events: none; opacity: 0.07;
+  content: ""; position: absolute; inset: 60px 20% 20px; pointer-events: none; opacity: 0.035;
   background: url(rosette.svg) center / contain no-repeat;
 }
 
@@ -391,3 +391,88 @@ body {
   .pending.approved::after { width: 80px; height: 80px; font-size: 11px; }
 }
 .drawer h3.sec { font-family: var(--serif); font-weight: 600; font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+
+/* ---------------------------------------------------------------- workstation layout
+   rail (sections) | stage: intake queue + the live agent flow as the centre piece, then the chase pipeline as
+   kanban columns, then the knowledge graph and how it works. The case opens as a dossier drawer. */
+.top { position: relative; flex-wrap: nowrap; gap: 24px; padding-top: 14px; padding-bottom: 36px; }
+.top .brand { min-width: 0; }
+.top h1 { font-size: 26px; }
+.top h1::before { width: 38px; height: 38px; }
+.tag { font-size: 13.5px; margin-top: 2px; }
+.top-right { flex-wrap: nowrap; justify-content: flex-end; }
+.m-only { display: none !important; }
+
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+.rail {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+  padding: 18px 12px; border-right: 1px solid var(--line-2); background: rgba(251, 251, 246, 0.72);
+}
+.rail-a {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 3px; text-decoration: none;
+  color: #36413a; font-weight: 500; font-size: 14.5px; border-left: 3px solid transparent;
+}
+.rail-a svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rail-a:hover { background: #eef1e6; color: var(--ink); }
+.rail-a:first-child { background: var(--ink); color: #fbfbf6; }
+.rail-note { margin-top: auto; padding: 12px; border: 1px solid var(--line-2); border-radius: 3px; background: var(--paper); font-size: 12.5px; color: #46524a; display: grid; gap: 4px; }
+.rail-note b { font-family: var(--serif); font-weight: 600; font-size: 14px; color: var(--serial); }
+
+.stage { min-width: 0; padding: 18px 22px 48px; display: flex; flex-direction: column; gap: 18px; }
+.ws { display: grid; grid-template-columns: minmax(300px, 340px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.queue .inbox-card { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+.panel-head .hint-r { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.queue .panel-head { display: flex; align-items: baseline; gap: 8px; }
+.queue .panel-head .card-h { margin: 0 0 6px; }
+
+/* the live agent flow is the hero: as large as the screen allows, never cropped */
+.flow-col .flow-card { max-height: none; min-height: calc(100vh - 160px); display: flex; flex-direction: column; }
+.flow-col .pane-flow { flex: 1; display: flex; flex-direction: column; }
+.flow-col .flow-stage { flex: 1; justify-content: center; align-items: center; padding: 8px 18px 14px; }
+.flow-col .flow-svg { width: 100%; max-width: 1100px; max-height: calc(100vh - 250px); margin: 0 auto; }
+.flow-caption { font-size: 15.5px; }
+
+/* chase pipeline: each board group is a column */
+.pipeline:focus { outline: none; }
+.pipeline .board-card { max-height: none; overflow: visible; padding: 16px 18px 18px; }
+.pipeline .board-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.pipeline .board-head .card-h { margin: 0; }
+.pipeline .tally { order: 3; flex: 1 1 520px; max-width: 640px; margin: 0 0 0 auto; }
+#board { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; align-items: start; }
+#board > .empty { grid-column: 1 / -1; }
+#board .group { margin: 0; padding: 12px; background: #f1f4ec; border: 1px solid var(--line); border-top: 3px solid var(--line-2); border-radius: 3px; max-height: 620px; overflow-y: auto; }
+#board .group.ready { border-top-color: var(--gold); }
+#board .group.person { border-top-color: var(--serial); }
+#board .group.due { border-top-color: #9a6a12; }
+#board .group.waiting { border-top-color: var(--ink); }
+#board .group.done { border-top-color: #2e6b45; }
+
+.kg, .how { margin: 0; max-width: none; }
+
+@media (max-width: 1360px) {
+  .tag { display: none; }
+  .model { display: none; }
+}
+@media (max-width: 1180px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: none; }
+  .m-only { display: inline-flex !important; }
+  .top { flex-wrap: wrap; }
+  .top-right { flex-wrap: wrap; justify-content: flex-start; }
+  .ws { grid-template-columns: minmax(0, 1fr); }
+  .queue .inbox-card { position: static; max-height: none; }
+  .flow-col .flow-card { min-height: 0; }
+  .flow-col .flow-svg { max-height: none; }
+}
+@media (max-width: 760px) {
+  .stage { padding: 12px 12px 36px; gap: 12px; }
+  .tag { display: block; }
+  #board { grid-template-columns: minmax(0, 1fr); }
+  #board .group { max-height: none; }
+  .pipeline .tally { flex-basis: 100%; max-width: none; }
+}
+.ws > .queue, .ws > .flow-col { grid-area: auto; min-width: 0; }
+.pipeline .board-head { flex-wrap: nowrap; }
+.pipeline .board-date { order: 2; }
+.pipeline .tally { order: 3; flex: 0 1 620px; margin-left: auto; }
+@media (max-width: 1180px) { .pipeline .board-head { flex-wrap: wrap; } .pipeline .tally { flex: 1 1 100%; max-width: none; } }
